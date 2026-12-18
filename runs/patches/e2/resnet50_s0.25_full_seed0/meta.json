@@ -1,0 +1,19 @@
+{
+  "sources": [
+    "resnet50"
+  ],
+  "target": 859,
+  "scale": 0.25,
+  "side": 112,
+  "res": 112,
+  "tv": 0.0,
+  "seed": 0,
+  "steps": 1000,
+  "batch_size": 32,
+  "lr": 0.05,
+  "scale_jitter": 0.2,
+  "max_angle": 22.5,
+  "color_jitter": 0.1,
+  "best_step": 200,
+  "best_val_success": 1.0
+}

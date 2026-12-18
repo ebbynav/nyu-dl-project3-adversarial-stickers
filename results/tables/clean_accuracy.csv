@@ -1,0 +1,8 @@
+model,family,timm id,top1 (%)
+ResNet-50,CNN,resnet50.tv_in1k,64.3
+DenseNet-121,CNN,densenet121.tv_in1k,63.9
+ConvNeXt-T,CNN,convnext_tiny.fb_in1k,71.2
+EffNet-B0,CNN,efficientnet_b0.ra_in1k,67.5
+ViT-B/16,VIT,vit_base_patch16_224.augreg_in21k_ft_in1k,73.8
+DeiT-S,VIT,deit_small_patch16_224.fb_in1k,68.5
+Swin-T,VIT,swin_tiny_patch4_window7_224.ms_in1k,70.2
