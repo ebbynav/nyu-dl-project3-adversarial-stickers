@@ -6,6 +6,7 @@
 #
 #   bash scripts/run_e4.sh
 #   EVAL_ARGS="--batch-size 250" bash scripts/run_e4.sh     # A100
+# TRAIN_ONLY=1 skips the final evaluation, EVAL_ONLY=1 skips training (for parallel HPC jobs).
 set -euo pipefail
 cd "$(dirname "$0")/.."
 PY=${PY:-python}
@@ -17,17 +18,20 @@ SOURCES=${SOURCES:-"resnet50 vit_b16 mix4"}
 
 source scripts/ensembles.sh  # members <name>: ensemble name -> comma-separated models (bash 3.2-safe)
 
-for seed in $SEEDS; do
-    for src in $SOURCES; do
-        for r in $RESOLUTIONS; do
-            out=runs/patches/e4/${src}_s${SCALE}_r${r}_seed${seed}
-            if [ -f "$out/patch.pt" ]; then echo "skip $out"; continue; fi
-            $PY -m advpatch.train_patch --sources "$(members "$src")" --scale "$SCALE" --res "$r" --seed "$seed" \
-                --steps "$STEPS" --out "$out"
+if [ "${EVAL_ONLY:-0}" != 1 ]; then
+    for seed in $SEEDS; do
+        for src in $SOURCES; do
+            for r in $RESOLUTIONS; do
+                out=runs/patches/e4/${src}_s${SCALE}_r${r}_seed${seed}
+                if [ -f "$out/patch.pt" ]; then echo "skip $out"; continue; fi
+                $PY -m advpatch.train_patch --sources "$(members "$src")" --scale "$SCALE" --res "$r" --seed "$seed" \
+                    --steps "$STEPS" --out "$out"
+            done
         done
     done
-done
+fi
 
+[ "${TRAIN_ONLY:-0}" = 1 ] && exit 0
 # The full-resolution (r = 71) points are the matching E3 patches, evaluated again here so every E4 number
 # comes from one evaluation run.
 full=()

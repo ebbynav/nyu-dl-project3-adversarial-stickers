@@ -19,3 +19,7 @@ runs/**/*.pt
 
 # Course handouts are not ours to publish
 project*.pdf
+
+# NYU HPC transfer bundles
+hpc_upload/
+hpc_results_*.tar

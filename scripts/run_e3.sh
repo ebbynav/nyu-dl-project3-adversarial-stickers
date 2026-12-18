@@ -9,6 +9,7 @@
 #   bash scripts/run_e3.sh                                  # everything
 #   SEEDS="0" ENSEMBLES="" bash scripts/run_e3.sh           # a quick first pass
 #   EVAL_ARGS="--batch-size 250" bash scripts/run_e3.sh     # A100
+# TRAIN_ONLY=1 skips the final evaluation, EVAL_ONLY=1 skips training (for parallel HPC jobs).
 set -euo pipefail
 cd "$(dirname "$0")/.."
 PY=${PY:-python}
@@ -26,9 +27,12 @@ train() {  # train <name> <seed>
     $PY -m advpatch.train_patch --sources "$(members "$1")" --scale "$SCALE" --seed "$2" --steps "$STEPS" --out "$out"
 }
 
-for seed in $SEEDS; do
-    for name in $MODELS $ENSEMBLES; do train "$name" "$seed"; done
-done
+if [ "${EVAL_ONLY:-0}" != 1 ]; then
+    for seed in $SEEDS; do
+        for name in $MODELS $ENSEMBLES; do train "$name" "$seed"; done
+    done
+fi
 
+[ "${TRAIN_ONLY:-0}" = 1 ] && exit 0
 # shellcheck disable=SC2086
 $PY -m advpatch.evaluate --patches runs/patches/e3/*/patch.pt --out runs/eval/e3.json --skip-clean ${EVAL_ARGS:-}

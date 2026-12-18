@@ -62,6 +62,9 @@ def targeted_success(models, images_u8, patch, placements, target, device, batch
 def main(argv: list[str] | None = None) -> dict:
     args = parse_args(argv)
     device = get_device(args.device)
+    if device.type == "cuda":  # TF32 matmuls on A100: ~2x faster, well within the noise of patch training
+        torch.backends.cuda.matmul.allow_tf32 = True
+        torch.backends.cudnn.allow_tf32 = True
     sources = parse_models(args.sources)
     torch.manual_seed(args.seed)
     gen = torch.Generator().manual_seed(args.seed)

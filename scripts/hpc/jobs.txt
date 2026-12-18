@@ -1,0 +1,10 @@
+# Training jobs for NYU HPC (NAME|SHELL COMMAND, run in the project folder inside the container; see resubmit.sh).
+# prep runs first: download ImageNetV2, build the tensor caches and fetch the seven models' weights.
+# Patches already in the bundle (trained on the Mac) are skipped.
+prep|python -c "from advpatch.data import load_split_tensors as f; [f(s) for s in ('train', 'val', 'test')]" && python -c "from advpatch.models import MODEL_ZOO, load_model; [load_model(m) for m in MODEL_ZOO]"
+e3_singles|TRAIN_ONLY=1 SEEDS="0 1 2" ENSEMBLES="" bash scripts/run_e3.sh
+e3_ensembles|TRAIN_ONLY=1 MODELS="" bash scripts/run_e3.sh
+e4_single|TRAIN_ONLY=1 SOURCES="resnet50 vit_b16" bash scripts/run_e4.sh
+e4_mix4_s0|TRAIN_ONLY=1 SOURCES=mix4 SEEDS=0 bash scripts/run_e4.sh
+e4_mix4_s1|TRAIN_ONLY=1 SOURCES=mix4 SEEDS=1 bash scripts/run_e4.sh
+e4_mix4_s2|TRAIN_ONLY=1 SOURCES=mix4 SEEDS=2 bash scripts/run_e4.sh

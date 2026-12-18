@@ -1,0 +1,4 @@
+# Evaluation jobs, submitted after every training job in jobs.txt has an exit code of 0:
+#   JOBS=scripts/hpc/jobs_eval.txt bash scripts/hpc/resubmit.sh
+eval_e3|EVAL_ONLY=1 EVAL_ARGS="--batch-size 250" bash scripts/run_e3.sh
+eval_e4|EVAL_ONLY=1 EVAL_ARGS="--batch-size 250" bash scripts/run_e4.sh
