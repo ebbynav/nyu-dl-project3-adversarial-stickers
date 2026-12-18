@@ -37,7 +37,8 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     p.add_argument("--models", default="all")
     p.add_argument("--split", default="test", choices=["train", "val", "test"])
     p.add_argument("--target", type=int, default=TOASTER)
-    p.add_argument("--k", type=int, default=4, help="placements per image")
+    p.add_argument("--k", type=int, default=2, help="placements per image (2 x 2,997 = 5,994 trials per number)")
+    p.add_argument("--skip-clean", action="store_true", help="skip clean predictions (see runs/eval/clean_test.json)")
     p.add_argument("--max-angle", type=float, default=22.5)
     p.add_argument("--eval-seed", type=int, default=EVAL_SEED)
     p.add_argument("--limit", type=int, default=0, help="use only the first N images (0 = all)")
@@ -118,12 +119,13 @@ def main(argv: list[str] | None = None) -> dict:
     t0 = time.time()
     for name in model_names:
         model = load_model(name, device)
-        clean_pred, clean_prob = predict(model, images, device, args.batch_size, args.target)
-        results["clean"][name] = {
-            "top1": (clean_pred == labels).float().mean().item(),
-            "target_rate": (clean_pred == args.target).float().mean().item(),
-        }
-        arrays[f"clean/{name}"] = clean_pred.numpy().astype(np.int16)
+        if not args.skip_clean:
+            clean_pred, _ = predict(model, images, device, args.batch_size, args.target)
+            results["clean"][name] = {
+                "top1": (clean_pred == labels).float().mean().item(),
+                "target_rate": (clean_pred == args.target).float().mean().item(),
+            }
+            arrays[f"clean/{name}"] = clean_pred.numpy().astype(np.int16)
         for pid, tensor, meta in patches:
             block_preds, block_probs = [], []
             for j in range(args.k):
@@ -141,7 +143,8 @@ def main(argv: list[str] | None = None) -> dict:
                 "target_prob": prob.mean().item(),
             }
             arrays[f"{pid}/{name}"] = pred.numpy().astype(np.int16)
-        print(f"{name:12s} clean {results['clean'][name]['top1']:.3f}  ({time.time() - t0:.0f}s)", flush=True)
+        clean_note = f"clean {results['clean'][name]['top1']:.3f}  " if name in results["clean"] else ""
+        print(f"{name:12s} {clean_note}({time.time() - t0:.0f}s)", flush=True)
         del model
         if device.type == "mps":
             torch.mps.empty_cache()

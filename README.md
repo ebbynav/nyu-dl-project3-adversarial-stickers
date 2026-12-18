@@ -58,7 +58,7 @@ python -m advpatch.train_patch --sources resnet50 --scale 0.10 --seed 0 --out ru
 # ... the same against an ensemble, parameterized at 16x16 (low-frequency sticker)
 python -m advpatch.train_patch --sources resnet50,vit_b16 --scale 0.10 --res 16 --seed 0 --out runs/patches/e4/mix_r16_seed0
 
-# Evaluate patches on all seven models at fixed placements (4 per test image)
+# Evaluate patches on all seven models at fixed placements (2 per test image)
 python -m advpatch.evaluate --patches runs/patches/e2/*/patch.pt --out runs/eval/e2.json
 ```
 
@@ -70,9 +70,9 @@ On a 16 GB Mac use the default batch sizes; on an A100 pass `--batch-size 250` t
   (±20%), rotation (±22.5°), position (always fully inside the image) and mild brightness/contrast jitter during training:
   Expectation over Transformation (Athalye et al., 2018).
 * **Training** (`src/advpatch/train_patch.py`): Adam (lr 0.05, cosine decay) on the mean cross-entropy toward class 859
-  over the source models, 2,000 steps of 32 images; the best patch on the validation split (source models only) is kept.
+  over the source models, 1,000 steps of 32 images (validation every 200); the best patch on the validation split (source models only) is kept.
 * **Evaluation** (`src/advpatch/evaluate.py`): targeted success = fraction of (test image, placement) pairs classified as
-  toaster, over the 2,997 test images that are not toasters, 4 seeded placements each; identical placements for every
+  toaster, over the 2,997 test images that are not toasters, 2 seeded placements each; identical placements for every
   patch of a given size and every model.
 
 ## Repository layout

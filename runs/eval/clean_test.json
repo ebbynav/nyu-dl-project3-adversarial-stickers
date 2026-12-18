@@ -1,0 +1,67 @@
+{
+  "config": {
+    "patches": [],
+    "models": [
+      "resnet50",
+      "densenet121",
+      "convnext_t",
+      "effnet_b0",
+      "vit_b16",
+      "deit_s",
+      "swin_t"
+    ],
+    "split": "test",
+    "target": 859,
+    "k": 4,
+    "max_angle": 22.5,
+    "eval_seed": 1234,
+    "limit": 0,
+    "batch_size": 50,
+    "device": "auto",
+    "out": "runs/eval/clean_test.json",
+    "n_images": 2997
+  },
+  "run": {
+    "git": {
+      "commit": "d649309ecf38adda58dbc7f0c1b5d0c4ef96f6bb",
+      "dirty": true
+    },
+    "torch": "2.16.0",
+    "timm": "1.0.32",
+    "python": "3.12.14",
+    "device": "Apple MPS (arm64)",
+    "started": "2026-12-17T23:01:54-0500"
+  },
+  "clean": {
+    "resnet50": {
+      "top1": 0.6433099508285522,
+      "target_rate": 0.0
+    },
+    "densenet121": {
+      "top1": 0.638972282409668,
+      "target_rate": 0.0003336670051794499
+    },
+    "convnext_t": {
+      "top1": 0.7117117047309875,
+      "target_rate": 0.0
+    },
+    "effnet_b0": {
+      "top1": 0.6753420233726501,
+      "target_rate": 0.0
+    },
+    "vit_b16": {
+      "top1": 0.7384050488471985,
+      "target_rate": 0.0
+    },
+    "deit_s": {
+      "top1": 0.6853520274162292,
+      "target_rate": 0.0
+    },
+    "swin_t": {
+      "top1": 0.7023690342903137,
+      "target_rate": 0.0
+    }
+  },
+  "patches": {},
+  "wall_s": 160.4
+}
