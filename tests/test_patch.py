@@ -6,7 +6,7 @@ import pytest
 import torch
 from torch import nn
 
-from advpatch.models import NormalizedModel
+from advpatch.models import NormalizedModel, PatchifyConv
 from advpatch.patch import (
     Patch,
     Placement,
@@ -121,3 +121,18 @@ def test_normalized_model_applies_its_own_mean_and_std():
     x = torch.full((1, 3, 2, 2), 0.7)
     expected = torch.tensor([(0.7 - 0.5) / 0.2, (0.7 - 0.4) / 0.25, (0.7 - 0.3) / 0.5]).view(1, 3, 1, 1)
     torch.testing.assert_close(model(x), expected.expand(1, 3, 2, 2))
+
+
+@pytest.mark.parametrize("kernel,size", [(16, 224), (4, 224), (16, 230)])
+def test_patchify_conv_matches_conv2d_forward_and_input_gradient(kernel, size):
+    gen = torch.Generator().manual_seed(9)
+    conv = nn.Conv2d(3, 12, kernel_size=kernel, stride=kernel)
+    with torch.no_grad():
+        conv.weight.copy_(torch.randn(conv.weight.shape, generator=gen))
+    x = torch.rand(2, 3, size, size, generator=gen, requires_grad=True)
+    y = torch.rand(2, 3, size, size, generator=gen).copy_(x.detach()).requires_grad_(True)
+    out_conv, out_fast = conv(x), PatchifyConv(conv)(y)
+    torch.testing.assert_close(out_fast, out_conv, atol=1e-4, rtol=1e-4)
+    out_conv.sin().sum().backward()
+    out_fast.sin().sum().backward()
+    torch.testing.assert_close(y.grad, x.grad, atol=1e-4, rtol=1e-4)

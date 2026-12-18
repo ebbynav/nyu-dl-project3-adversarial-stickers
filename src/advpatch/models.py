@@ -56,6 +56,36 @@ class NormalizedModel(nn.Module):
         return self.net((pixels - self.mean) / self.std)
 
 
+class PatchifyConv(nn.Module):
+    """A Conv2d whose kernel equals its stride (and has no padding), computed as reshape + matmul.
+
+    For non-overlapping patches the two are the same linear map, so outputs agree up to float rounding.
+    We use it on Apple MPS only: there the input gradient of ViT's 16x16/stride-16 patch embedding takes a
+    pathologically slow path inside the full model (ViT-B/16: 19 s per training step at batch 32 versus
+    1.0 s with this module; DeiT-S: 10 s versus 0.32 s; identical predictions). Weights are shared, not copied.
+    """
+
+    def __init__(self, conv: nn.Conv2d):
+        super().__init__()
+        if conv.kernel_size != conv.stride or conv.padding not in ((0, 0), "valid") or conv.groups != 1:
+            raise ValueError("PatchifyConv needs kernel == stride, no padding and groups == 1")
+        if conv.dilation != (1, 1):
+            raise ValueError("PatchifyConv needs dilation 1")
+        self.weight = conv.weight
+        self.bias = conv.bias
+        self.kh, self.kw = conv.kernel_size
+
+    def forward(self, x: torch.Tensor) -> torch.Tensor:
+        b, c, h, w = x.shape
+        gh, gw = h // self.kh, w // self.kw
+        x = x[:, :, : gh * self.kh, : gw * self.kw]  # Conv2d drops leftover rows/columns the same way
+        patches = x.reshape(b, c, gh, self.kh, gw, self.kw).permute(0, 2, 4, 1, 3, 5).reshape(b, gh * gw, -1)
+        out = patches @ self.weight.reshape(self.weight.shape[0], -1).t()
+        if self.bias is not None:
+            out = out + self.bias
+        return out.transpose(1, 2).reshape(b, -1, gh, gw)
+
+
 def get_device(name: str = "auto") -> torch.device:
     """``auto`` picks CUDA, then Apple MPS, then CPU."""
     if name != "auto":
@@ -73,6 +103,9 @@ def load_model(name: str, device: torch.device | str = "cpu") -> NormalizedModel
         raise KeyError(f"unknown model {name!r}; choose from {sorted(MODEL_ZOO)}")
     net = timm.create_model(MODEL_ZOO[name], pretrained=True)
     cfg = net.pretrained_cfg
+    proj = getattr(getattr(net, "patch_embed", None), "proj", None)
+    if torch.device(device).type == "mps" and isinstance(proj, nn.Conv2d) and proj.kernel_size == proj.stride:
+        net.patch_embed.proj = PatchifyConv(proj)  # see PatchifyConv: works around a slow MPS kernel
     model = NormalizedModel(net, tuple(cfg["mean"]), tuple(cfg["std"]))
     return model.eval().requires_grad_(False).to(device)
 
