@@ -1,0 +1,21 @@
+# Environment and caches
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+*.egg-info/
+.DS_Store
+
+# Data (downloaded by src/advpatch/data.py; see README)
+data/
+
+# Raw run outputs: per-image prediction arrays and checkpoints are large.
+# Small JSON summaries and patch PNGs are committed (see runs/README.md).
+runs/**/*.npz
+runs/**/*.pt
+!runs/**/patch.pt
+
+# Course handouts are not ours to publish
+project*.pdf
