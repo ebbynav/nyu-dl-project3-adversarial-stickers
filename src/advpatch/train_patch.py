@@ -48,7 +48,7 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
 
 
 @torch.no_grad()
-def targeted_success(models, images_u8, patch, placements, target, device, batch_size=250) -> list[float]:
+def targeted_success(models, images_u8, patch, placements, target, device, batch_size=50) -> list[float]:
     """Fraction of images each model classifies as ``target`` with the patch applied."""
     hits = [0] * len(models)
     for start in range(0, len(images_u8), batch_size):

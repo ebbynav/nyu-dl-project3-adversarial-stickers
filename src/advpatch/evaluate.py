@@ -41,7 +41,7 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     p.add_argument("--max-angle", type=float, default=22.5)
     p.add_argument("--eval-seed", type=int, default=EVAL_SEED)
     p.add_argument("--limit", type=int, default=0, help="use only the first N images (0 = all)")
-    p.add_argument("--batch-size", type=int, default=250)
+    p.add_argument("--batch-size", type=int, default=50, help="50 suits a 16 GB Mac; use 250 on an A100")
     p.add_argument("--device", default="auto")
     p.add_argument("--out", type=Path, required=True, help="JSON summary; predictions go next to it (.npz)")
     return p.parse_args(argv)
