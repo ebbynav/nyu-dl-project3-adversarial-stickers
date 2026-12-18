@@ -114,9 +114,69 @@ def fig_e2_size_sweep() -> None:
     out.to_csv(TABLE_DIR / "e2_size_sweep.csv")
 
 
+BLUE_RAMP = ["#f4f9ff", "#cce3fd", "#9dc8f7", "#6aabf1", "#338ced", "#2370cd", "#1757ac", "#0e3d7e"]
+ORDER = ["resnet50", "densenet121", "effnet_b0", "convnext_t", "swin_t", "deit_s", "vit_b16"]
+ENSEMBLE_LABEL = {"cnn4": "4 CNNs", "vit3": "3 ViTs", "mix4": "R50+D121+ViT-B+DeiT-S"}
+
+
+def source_name(sources: tuple) -> str:
+    """Short source label: a single model's display name or an ensemble's name."""
+    members = {
+        ("resnet50", "densenet121", "convnext_t", "effnet_b0"): "cnn4",
+        ("vit_b16", "deit_s", "swin_t"): "vit3",
+        ("resnet50", "densenet121", "vit_b16", "deit_s"): "mix4",
+    }
+    if len(sources) == 1:
+        return sources[0]
+    return members.get(tuple(sources), "+".join(sources))
+
+
+def fig_e3_transfer() -> None:
+    """Transfer matrix: rows = sticker source, columns = evaluated model, mean success over seeds."""
+    from matplotlib.colors import LinearSegmentedColormap
+
+    results = load("e3")
+    if results is None:
+        return
+    df = patch_rows(results)
+    df["source"] = df["sources"].map(source_name)
+    mean = df.pivot_table(index="source", columns="target_model", values="success", aggfunc="mean")
+    std = df.pivot_table(index="source", columns="target_model", values="success", aggfunc="std")
+    seeds = df.groupby("source")["seed"].nunique()
+    rows = [m for m in ORDER if m in mean.index] + [e for e in ENSEMBLE_LABEL if e in mean.index]
+    cols = [m for m in ORDER if m in mean.columns]
+    mean, std = mean.loc[rows, cols], std.reindex(index=rows, columns=cols)
+
+    cmap = LinearSegmentedColormap.from_list("blue", BLUE_RAMP)
+    fig, ax = plt.subplots(figsize=(5.2, 0.42 * len(rows) + 1.2))
+    ax.imshow(100 * mean.values, cmap=cmap, vmin=0, vmax=100, aspect="auto")
+    for i, src in enumerate(rows):
+        for j, tgt in enumerate(cols):
+            v = 100 * mean.loc[src, tgt]
+            colour = "white" if v >= 55 else TEXT
+            ax.text(j, i, f"{v:.0f}", ha="center", va="center", fontsize=7.5, color=colour)
+    ax.set_xticks(range(len(cols)), [DISPLAY[c] for c in cols], rotation=35, ha="right")
+    ylabels = [(DISPLAY.get(r) or ENSEMBLE_LABEL[r]) + f" (n={seeds[r]})" for r in rows]
+    ax.set_yticks(range(len(rows)), ylabels)
+    ax.set_xlabel("Evaluated on")
+    ax.set_ylabel("Sticker trained on")
+    ax.grid(False)
+    for spine in ax.spines.values():
+        spine.set_visible(False)
+    n_single = sum(r in ORDER for r in rows)
+    if n_single < len(rows):
+        ax.axhline(n_single - 0.5, color="white", linewidth=3)
+    ax.set_title("Targeted success (%) of 10%-area toaster stickers", loc="left")
+    save(fig, "e3_transfer_matrix")
+    TABLE_DIR.mkdir(parents=True, exist_ok=True)
+    (100 * mean).round(1).to_csv(TABLE_DIR / "e3_transfer_mean.csv")
+    (100 * std).round(1).to_csv(TABLE_DIR / "e3_transfer_std.csv")
+
+
 def main() -> None:
     table_clean()
     fig_e2_size_sweep()
+    fig_e3_transfer()
 
 
 if __name__ == "__main__":

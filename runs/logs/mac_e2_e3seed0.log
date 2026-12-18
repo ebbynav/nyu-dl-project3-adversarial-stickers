@@ -1,37 +1,140 @@
+skip runs/patches/e2/resnet50_s0.05_full_seed0
+skip runs/patches/e2/resnet50_s0.10_full_seed0
+skip runs/patches/e2/resnet50_s0.15_full_seed0
+skip runs/patches/e2/resnet50_s0.20_full_seed0
+skip runs/patches/e2/resnet50_s0.25_full_seed0
 Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
-step   200  loss 2.053  train 0.703  val 0.916  (84s)
-step   400  loss 0.438  train 0.901  val 0.959  (170s)
-step   600  loss 0.223  train 0.948  val 0.981  (257s)
-step   800  loss 0.121  train 0.968  val 0.990  (345s)
-step  1000  loss 0.104  train 0.975  val 0.990  (434s)
-saved runs/patches/e2/resnet50_s0.05_full_seed0/patch.png  best val 0.990 at step 800
+step   200  loss 2.227  train 0.565  val 0.783  (254s)
+step   400  loss 0.802  train 0.773  val 0.814  (514s)
+step   600  loss 0.729  train 0.787  val 0.833  (770s)
+step   800  loss 0.662  train 0.803  val 0.840  (1020s)
+step  1000  loss 0.626  train 0.805  val 0.848  (1271s)
+saved runs/patches/e2/vit_b16_s0.05_full_seed0/patch.png  best val 0.848 at step 1000
 Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
-step   200  loss 0.878  train 0.895  val 0.996  (90s)
-step   400  loss 0.024  train 0.993  val 0.996  (180s)
-step   600  loss 0.009  train 0.997  val 0.999  (271s)
-step   800  loss 0.004  train 0.998  val 0.999  (362s)
-step  1000  loss 0.002  train 0.999  val 1.000  (453s)
-saved runs/patches/e2/resnet50_s0.10_full_seed0/patch.png  best val 1.000 at step 1000
+step   200  loss 1.059  train 0.816  val 0.958  (254s)
+step   400  loss 0.114  train 0.967  val 0.972  (507s)
+step   600  loss 0.084  train 0.977  val 0.980  (760s)
+step   800  loss 0.058  train 0.985  val 0.986  (1019s)
+step  1000  loss 0.054  train 0.985  val 0.986  (1273s)
+saved runs/patches/e2/vit_b16_s0.10_full_seed0/patch.png  best val 0.986 at step 800
 Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
-step   200  loss 0.566  train 0.934  val 1.000  (92s)
-step   400  loss 0.004  train 0.999  val 1.000  (183s)
-step   600  loss 0.002  train 0.999  val 1.000  (275s)
-step   800  loss 0.001  train 1.000  val 1.000  (366s)
-step  1000  loss 0.001  train 1.000  val 1.000  (463s)
-saved runs/patches/e2/resnet50_s0.15_full_seed0/patch.png  best val 1.000 at step 200
-step   200  loss 0.505  train 0.943  val 1.000  (99s)
-step   400  loss 0.003  train 0.999  val 1.000  (198s)
-step   600  loss 0.000  train 1.000  val 1.000  (296s)
-step   800  loss 0.000  train 1.000  val 1.000  (395s)
-step  1000  loss 0.000  train 1.000  val 1.000  (494s)
-saved runs/patches/e2/resnet50_s0.20_full_seed0/patch.png  best val 1.000 at step 200
+step   200  loss 0.728  train 0.878  val 0.993  (255s)
+step   400  loss 0.031  train 0.993  val 0.998  (509s)
+step   600  loss 0.021  train 0.996  val 0.999  (764s)
+step   800  loss 0.013  train 0.998  val 1.000  (1020s)
+step  1000  loss 0.012  train 0.998  val 1.000  (1276s)
+saved runs/patches/e2/vit_b16_s0.15_full_seed0/patch.png  best val 1.000 at step 800
 Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
-step   200  loss 0.454  train 0.942  val 1.000  (101s)
-step   400  loss 0.005  train 0.999  val 1.000  (203s)
-step   600  loss 0.001  train 1.000  val 1.000  (298s)
-step   800  loss 0.000  train 1.000  val 1.000  (391s)
-step  1000  loss 0.000  train 1.000  val 1.000  (484s)
-saved runs/patches/e2/resnet50_s0.25_full_seed0/patch.png  best val 1.000 at step 200
+step   200  loss 0.618  train 0.907  val 1.000  (257s)
+step   400  loss 0.011  train 0.999  val 1.000  (513s)
+step   600  loss 0.009  train 0.998  val 1.000  (769s)
+step   800  loss 0.005  train 1.000  val 1.000  (1026s)
+step  1000  loss 0.005  train 1.000  val 1.000  (1283s)
+saved runs/patches/e2/vit_b16_s0.20_full_seed0/patch.png  best val 1.000 at step 200
 Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
-scripts/run_e2.sh: line 16: 55438 Terminated: 15          $PY -m advpatch.train_patch --sources "$src" --scale "$scale" --seed 0 --steps "$STEPS" --out "$out"
-exit 143
+step   200  loss 0.472  train 0.930  val 1.000  (257s)
+step   400  loss 0.009  train 0.999  val 1.000  (514s)
+step   600  loss 0.007  train 0.999  val 1.000  (770s)
+step   800  loss 0.004  train 0.999  val 1.000  (1026s)
+step  1000  loss 0.003  train 1.000  val 1.000  (1283s)
+saved runs/patches/e2/vit_b16_s0.25_full_seed0/patch.png  best val 1.000 at step 200
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+toaster photo: train toaster #0; mean p(toaster) per photo: [0.17, 0.06, 0.03, 0.009, 0.051, 0.0]
+wrote controls for scales [0.05, 0.1, 0.15, 0.2, 0.25] to /Users/abhinavsivakumar/Desktop/Kaggle/runs/patches/controls
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+resnet50     (852s)
+densenet121  (1592s)
+convnext_t   (2641s)
+effnet_b0    (2961s)
+vit_b16      (5447s)
+deit_s       (6191s)
+swin_t       (7342s)
+runs/patches/e2/resnet50_s0.05_full_seed0: resnet50=0.982  densenet121=0.261  convnext_t=0.203  effnet_b0=0.043  vit_b16=0.145  deit_s=0.028  swin_t=0.075
+runs/patches/e2/resnet50_s0.10_full_seed0: resnet50=0.999  densenet121=0.515  convnext_t=0.332  effnet_b0=0.186  vit_b16=0.249  deit_s=0.115  swin_t=0.164
+runs/patches/e2/resnet50_s0.15_full_seed0: resnet50=0.999  densenet121=0.702  convnext_t=0.204  effnet_b0=0.152  vit_b16=0.153  deit_s=0.139  swin_t=0.213
+runs/patches/e2/resnet50_s0.20_full_seed0: resnet50=1.000  densenet121=0.653  convnext_t=0.170  effnet_b0=0.231  vit_b16=0.234  deit_s=0.256  swin_t=0.317
+runs/patches/e2/resnet50_s0.25_full_seed0: resnet50=0.999  densenet121=0.508  convnext_t=0.044  effnet_b0=0.200  vit_b16=0.124  deit_s=0.106  swin_t=0.232
+runs/patches/e2/vit_b16_s0.05_full_seed0: resnet50=0.017  densenet121=0.076  convnext_t=0.036  effnet_b0=0.009  vit_b16=0.834  deit_s=0.186  swin_t=0.012
+runs/patches/e2/vit_b16_s0.10_full_seed0: resnet50=0.107  densenet121=0.068  convnext_t=0.138  effnet_b0=0.102  vit_b16=0.985  deit_s=0.179  swin_t=0.068
+runs/patches/e2/vit_b16_s0.15_full_seed0: resnet50=0.659  densenet121=0.784  convnext_t=0.466  effnet_b0=0.422  vit_b16=0.998  deit_s=0.642  swin_t=0.428
+runs/patches/e2/vit_b16_s0.20_full_seed0: resnet50=0.634  densenet121=0.556  convnext_t=0.450  effnet_b0=0.353  vit_b16=0.996  deit_s=0.628  swin_t=0.516
+runs/patches/e2/vit_b16_s0.25_full_seed0: resnet50=0.479  densenet121=0.451  convnext_t=0.187  effnet_b0=0.216  vit_b16=0.998  deit_s=0.724  swin_t=0.515
+runs/patches/controls/gray_s0.05: resnet50=0.000  densenet121=0.000  convnext_t=0.000  effnet_b0=0.000  vit_b16=0.000  deit_s=0.000  swin_t=0.000
+runs/patches/controls/gray_s0.10: resnet50=0.000  densenet121=0.000  convnext_t=0.000  effnet_b0=0.000  vit_b16=0.000  deit_s=0.001  swin_t=0.000
+runs/patches/controls/gray_s0.15: resnet50=0.000  densenet121=0.001  convnext_t=0.000  effnet_b0=0.000  vit_b16=0.000  deit_s=0.001  swin_t=0.000
+runs/patches/controls/gray_s0.20: resnet50=0.000  densenet121=0.001  convnext_t=0.000  effnet_b0=0.000  vit_b16=0.000  deit_s=0.001  swin_t=0.000
+runs/patches/controls/gray_s0.25: resnet50=0.000  densenet121=0.000  convnext_t=0.000  effnet_b0=0.001  vit_b16=0.000  deit_s=0.001  swin_t=0.000
+runs/patches/controls/noise_s0.05: resnet50=0.000  densenet121=0.000  convnext_t=0.000  effnet_b0=0.000  vit_b16=0.000  deit_s=0.000  swin_t=0.000
+runs/patches/controls/noise_s0.10: resnet50=0.000  densenet121=0.000  convnext_t=0.000  effnet_b0=0.000  vit_b16=0.000  deit_s=0.000  swin_t=0.000
+runs/patches/controls/noise_s0.15: resnet50=0.000  densenet121=0.000  convnext_t=0.000  effnet_b0=0.000  vit_b16=0.000  deit_s=0.000  swin_t=0.000
+runs/patches/controls/noise_s0.20: resnet50=0.000  densenet121=0.000  convnext_t=0.000  effnet_b0=0.001  vit_b16=0.000  deit_s=0.001  swin_t=0.000
+runs/patches/controls/noise_s0.25: resnet50=0.000  densenet121=0.000  convnext_t=0.000  effnet_b0=0.001  vit_b16=0.000  deit_s=0.000  swin_t=0.000
+runs/patches/controls/toaster_photo_s0.05: resnet50=0.001  densenet121=0.002  convnext_t=0.002  effnet_b0=0.005  vit_b16=0.005  deit_s=0.002  swin_t=0.001
+runs/patches/controls/toaster_photo_s0.10: resnet50=0.004  densenet121=0.013  convnext_t=0.037  effnet_b0=0.010  vit_b16=0.034  deit_s=0.012  swin_t=0.002
+runs/patches/controls/toaster_photo_s0.15: resnet50=0.007  densenet121=0.026  convnext_t=0.111  effnet_b0=0.015  vit_b16=0.086  deit_s=0.048  swin_t=0.006
+runs/patches/controls/toaster_photo_s0.20: resnet50=0.015  densenet121=0.074  convnext_t=0.188  effnet_b0=0.031  vit_b16=0.176  deit_s=0.119  swin_t=0.015
+runs/patches/controls/toaster_photo_s0.25: resnet50=0.029  densenet121=0.115  convnext_t=0.217  effnet_b0=0.068  vit_b16=0.270  deit_s=0.199  swin_t=0.034
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+step   200  loss 0.880  train 0.894  val 0.995  (94s)
+step   400  loss 0.024  train 0.993  val 0.997  (186s)
+step   600  loss 0.009  train 0.997  val 0.998  (277s)
+step   800  loss 0.004  train 0.999  val 1.000  (368s)
+step  1000  loss 0.002  train 0.999  val 1.000  (460s)
+saved runs/patches/e3/resnet50_s0.10_full_seed0/patch.png  best val 1.000 at step 800
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+step   200  loss 0.612  train 0.900  val 0.980  (76s)
+step   400  loss 0.049  train 0.984  val 0.991  (152s)
+step   600  loss 0.035  train 0.989  val 0.993  (228s)
+step   800  loss 0.015  train 0.995  val 0.995  (304s)
+step  1000  loss 0.011  train 0.996  val 0.997  (380s)
+saved runs/patches/e3/densenet121_s0.10_full_seed0/patch.png  best val 0.997 at step 1000
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+step   200  loss 0.500  train 0.921  val 0.997  (98s)
+step   400  loss 0.067  train 0.996  val 0.999  (196s)
+step   600  loss 0.047  train 0.997  val 0.999  (294s)
+step   800  loss 0.041  train 0.997  val 1.000  (391s)
+step  1000  loss 0.035  train 0.998  val 1.000  (489s)
+saved runs/patches/e3/convnext_t_s0.10_full_seed0/patch.png  best val 1.000 at step 800
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+step   200  loss 2.074  train 0.669  val 0.934  (42s)
+step   400  loss 0.367  train 0.919  val 0.964  (83s)
+step   600  loss 0.291  train 0.936  val 0.968  (124s)
+step   800  loss 0.220  train 0.951  val 0.975  (166s)
+step  1000  loss 0.169  train 0.964  val 0.975  (207s)
+saved runs/patches/e3/effnet_b0_s0.10_full_seed0/patch.png  best val 0.975 at step 800
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+step   200  loss 1.059  train 0.816  val 0.958  (258s)
+step   400  loss 0.114  train 0.967  val 0.972  (514s)
+step   600  loss 0.085  train 0.978  val 0.980  (769s)
+step   800  loss 0.058  train 0.986  val 0.986  (1030s)
+step  1000  loss 0.054  train 0.985  val 0.986  (1285s)
+saved runs/patches/e3/vit_b16_s0.10_full_seed0/patch.png  best val 0.986 at step 800
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+step   200  loss 1.421  train 0.658  val 0.874  (80s)
+step   400  loss 0.451  train 0.900  val 0.935  (160s)
+step   600  loss 0.346  train 0.937  val 0.952  (240s)
+step   800  loss 0.288  train 0.955  val 0.968  (320s)
+step  1000  loss 0.272  train 0.957  val 0.972  (401s)
+saved runs/patches/e3/deit_s_s0.10_full_seed0/patch.png  best val 0.972 at step 1000
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+step   200  loss 0.840  train 0.781  val 0.973  (106s)
+step   400  loss 0.162  train 0.968  val 0.981  (212s)
+step   600  loss 0.111  train 0.982  val 0.992  (319s)
+step   800  loss 0.075  train 0.989  val 0.992  (425s)
+step  1000  loss 0.063  train 0.991  val 0.993  (531s)
+saved runs/patches/e3/swin_t_s0.10_full_seed0/patch.png  best val 0.993 at step 1000
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+resnet50     (240s)
+densenet121  (449s)
+convnext_t   (747s)
+effnet_b0    (838s)
+vit_b16      (1552s)
+deit_s       (1767s)
+swin_t       (2093s)
+runs/patches/e3/convnext_t_s0.10_full_seed0: resnet50=0.006  densenet121=0.006  convnext_t=0.997  effnet_b0=0.001  vit_b16=0.001  deit_s=0.004  swin_t=0.182
+runs/patches/e3/deit_s_s0.10_full_seed0: resnet50=0.393  densenet121=0.348  convnext_t=0.316  effnet_b0=0.214  vit_b16=0.475  deit_s=0.962  swin_t=0.209
+runs/patches/e3/densenet121_s0.10_full_seed0: resnet50=0.473  densenet121=0.996  convnext_t=0.154  effnet_b0=0.117  vit_b16=0.161  deit_s=0.056  swin_t=0.058
+runs/patches/e3/effnet_b0_s0.10_full_seed0: resnet50=0.618  densenet121=0.493  convnext_t=0.437  effnet_b0=0.973  vit_b16=0.212  deit_s=0.140  swin_t=0.230
+runs/patches/e3/resnet50_s0.10_full_seed0: resnet50=0.999  densenet121=0.501  convnext_t=0.215  effnet_b0=0.143  vit_b16=0.201  deit_s=0.073  swin_t=0.116
+runs/patches/e3/swin_t_s0.10_full_seed0: resnet50=0.005  densenet121=0.071  convnext_t=0.581  effnet_b0=0.015  vit_b16=0.011  deit_s=0.081  swin_t=0.994
+runs/patches/e3/vit_b16_s0.10_full_seed0: resnet50=0.105  densenet121=0.068  convnext_t=0.136  effnet_b0=0.100  vit_b16=0.985  deit_s=0.179  swin_t=0.067
