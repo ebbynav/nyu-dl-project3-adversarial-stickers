@@ -267,12 +267,12 @@ def fig_e4_lowres() -> None:
             ("unseen CNNs (mean)", [m for m in CNNS if m not in src], BLUE, "--"),
             ("unseen ViTs (mean)", [m for m in VITS if m not in src], ORANGE, "--"),
         ]
-        for label, targets, color, style in groups:
+        for offset, (label, targets, color, style) in zip((0.0, -0.08, 0.08), groups):  # dodge overlapping bars
             if not targets:
                 continue
             per_seed = d[d["target_model"].isin(targets)].groupby(["res", "seed"])["success"].mean()
             stats = per_seed.groupby("res").agg(["mean", "std", "count"]).reindex(resolutions)
-            x = [xpos[r] for r in stats.index]
+            x = [xpos[r] + offset for r in stats.index]
             ax.errorbar(x, 100 * stats["mean"], yerr=100 * stats["std"].fillna(0), fmt=style, marker="o",
                         color=color, capsize=2.5, label=label)
             for r, row in stats.iterrows():
