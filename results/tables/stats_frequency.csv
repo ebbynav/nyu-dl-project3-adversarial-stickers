@@ -50,3 +50,6 @@ runs/patches/recipe/resnet50_a1_s0.10_full_seed2,resnet50_a1,71,2,99.2492,6.5315
 runs/patches/recipe/resnet50_tv2_s0.10_full_seed0,resnet50_tv2,71,0,98.4651,10.2436,0.148
 runs/patches/recipe/resnet50_tv2_s0.10_full_seed1,resnet50_tv2,71,1,99.4328,9.7208,0.1712
 runs/patches/recipe/resnet50_tv2_s0.10_full_seed2,resnet50_tv2,71,2,99.2826,15.5822,0.1415
+runs/patches/recipe/vit_s_augreg_s0.10_full_seed0,vit_s_augreg,71,0,97.998,30.3859,0.1442
+runs/patches/recipe/vit_s_augreg_s0.10_full_seed1,vit_s_augreg,71,1,97.6643,31.07,0.1484
+runs/patches/recipe/vit_s_augreg_s0.10_full_seed2,vit_s_augreg,71,2,98.0647,33.6364,0.1494

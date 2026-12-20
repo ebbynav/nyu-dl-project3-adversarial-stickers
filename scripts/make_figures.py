@@ -424,7 +424,7 @@ def fig_ensembles() -> None:
         print("skip: rec3/arch3 results not found")
         return
     targets = [t for t in HELD_OUT if t in set(df["target_model"])]
-    fig, ax = plt.subplots(figsize=(6.4, 2.6))
+    fig, ax = plt.subplots(figsize=(6.4, 2.9))
     table = []
     for k, (source, color, marker) in enumerate(ENSEMBLE_COMPARE):
         d = df[(df["source"] == source) & df["target_model"].isin(targets)]
@@ -439,7 +439,8 @@ def fig_ensembles() -> None:
     ax.set_xticks(range(len(targets)), [DISPLAY[t].replace(" (", "\n(") for t in targets])
     ax.set_ylabel("Targeted success (%)")
     ax.set_title("Held-out models: recipe-diverse vs architecture-diverse ensemble", loc="left")
-    ax.legend(loc="upper left", frameon=False, fontsize=7)
+    ax.legend(loc="upper center", bbox_to_anchor=(0.5, -0.24), ncol=3, frameon=False, fontsize=7,
+              handletextpad=0.2, columnspacing=1.2)
     ax.set_axisbelow(True)
     save(fig, "ensembles_recipe_vs_arch")
     TABLE_DIR.mkdir(parents=True, exist_ok=True)

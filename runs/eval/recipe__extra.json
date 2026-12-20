@@ -1,0 +1,1082 @@
+{
+  "config": {
+    "patches": [
+      "runs/patches/recipe/vit_s_augreg_s0.10_full_seed0/patch.pt",
+      "runs/patches/recipe/vit_s_augreg_s0.10_full_seed1/patch.pt",
+      "runs/patches/recipe/vit_s_augreg_s0.10_full_seed2/patch.pt",
+      "runs/patches/recipe/rec3_s0.10_full_seed0/patch.pt",
+      "runs/patches/recipe/rec3_s0.10_full_seed1/patch.pt",
+      "runs/patches/recipe/rec3_s0.10_full_seed2/patch.pt",
+      "runs/patches/recipe/arch3_s0.10_full_seed0/patch.pt",
+      "runs/patches/recipe/arch3_s0.10_full_seed1/patch.pt",
+      "runs/patches/recipe/arch3_s0.10_full_seed2/patch.pt"
+    ],
+    "models": [
+      "resnet50",
+      "densenet121",
+      "convnext_t",
+      "effnet_b0",
+      "vit_b16",
+      "deit_s",
+      "swin_t",
+      "resnet50_tv2",
+      "resnet50_a1",
+      "vit_s_augreg"
+    ],
+    "split": "test",
+    "target": 859,
+    "k": 2,
+    "skip_clean": true,
+    "max_angle": 22.5,
+    "eval_seed": 1234,
+    "limit": 0,
+    "batch_size": 50,
+    "device": "auto",
+    "out": "runs/eval/recipe__extra.json",
+    "n_images": 2997
+  },
+  "run": {
+    "git": {
+      "commit": "cb6ab2057572f547921e436444db3b039f39bd1a",
+      "dirty": true
+    },
+    "torch": "2.16.0",
+    "timm": "1.0.32",
+    "python": "3.12.14",
+    "device": "Apple MPS (arm64)",
+    "started": "2026-12-20T15:30:56-0500"
+  },
+  "clean": {},
+  "patches": {
+    "runs/patches/recipe/vit_s_augreg_s0.10_full_seed0": {
+      "meta": {
+        "sources": [
+          "vit_s_augreg"
+        ],
+        "target": 859,
+        "scale": 0.1,
+        "side": 71,
+        "res": 71,
+        "tv": 0.0,
+        "seed": 0,
+        "steps": 1000,
+        "batch_size": 32,
+        "lr": 0.05,
+        "scale_jitter": 0.2,
+        "max_angle": 22.5,
+        "color_jitter": 0.1,
+        "best_step": 1000,
+        "best_val_success": 0.982982982982983
+      },
+      "results": {
+        "resnet50": {
+          "success": 0.12212212383747101,
+          "success_per_placement": [
+            0.11978645622730255,
+            0.12445779144763947
+          ],
+          "patched_top1": 0.40306973457336426,
+          "target_prob": 0.07225088775157928
+        },
+        "densenet121": {
+          "success": 0.5348681807518005,
+          "success_per_placement": [
+            0.5295295119285583,
+            0.5402068495750427
+          ],
+          "patched_top1": 0.2650984227657318,
+          "target_prob": 0.44892144203186035
+        },
+        "convnext_t": {
+          "success": 0.17901234328746796,
+          "success_per_placement": [
+            0.17684350907802582,
+            0.1811811774969101
+          ],
+          "patched_top1": 0.5837504267692566,
+          "target_prob": 0.11543139815330505
+        },
+        "effnet_b0": {
+          "success": 0.08258258551359177,
+          "success_per_placement": [
+            0.08441775292158127,
+            0.08074741065502167
+          ],
+          "patched_top1": 0.36002668738365173,
+          "target_prob": 0.043453656136989594
+        },
+        "vit_b16": {
+          "success": 0.7552552819252014,
+          "success_per_placement": [
+            0.7540874481201172,
+            0.7564231157302856
+          ],
+          "patched_top1": 0.2077077031135559,
+          "target_prob": 0.6938619017601013
+        },
+        "deit_s": {
+          "success": 0.2477477490901947,
+          "success_per_placement": [
+            0.25258591771125793,
+            0.24290958046913147
+          ],
+          "patched_top1": 0.5462128520011902,
+          "target_prob": 0.22177769243717194
+        },
+        "swin_t": {
+          "success": 0.1493159830570221,
+          "success_per_placement": [
+            0.15148481726646423,
+            0.14714714884757996
+          ],
+          "patched_top1": 0.5989322662353516,
+          "target_prob": 0.12252463400363922
+        },
+        "resnet50_tv2": {
+          "success": 0.024357691407203674,
+          "success_per_placement": [
+            0.02469135820865631,
+            0.024024024605751038
+          ],
+          "patched_top1": 0.5620620846748352,
+          "target_prob": 0.010687203146517277
+        },
+        "resnet50_a1": {
+          "success": 0.13179846107959747,
+          "success_per_placement": [
+            0.13980647921562195,
+            0.12379045784473419
+          ],
+          "patched_top1": 0.5395395159721375,
+          "target_prob": 0.10423517227172852
+        },
+        "vit_s_augreg": {
+          "success": 0.9799799919128418,
+          "success_per_placement": [
+            0.9809809923171997,
+            0.9789789915084839
+          ],
+          "patched_top1": 0.01768435165286064,
+          "target_prob": 0.9578522443771362
+        }
+      }
+    },
+    "runs/patches/recipe/vit_s_augreg_s0.10_full_seed1": {
+      "meta": {
+        "sources": [
+          "vit_s_augreg"
+        ],
+        "target": 859,
+        "scale": 0.1,
+        "side": 71,
+        "res": 71,
+        "tv": 0.0,
+        "seed": 1,
+        "steps": 1000,
+        "batch_size": 32,
+        "lr": 0.05,
+        "scale_jitter": 0.2,
+        "max_angle": 22.5,
+        "color_jitter": 0.1,
+        "best_step": 1000,
+        "best_val_success": 0.975975975975976
+      },
+      "results": {
+        "resnet50": {
+          "success": 0.18918919563293457,
+          "success_per_placement": [
+            0.19052386283874512,
+            0.18785452842712402
+          ],
+          "patched_top1": 0.39489489793777466,
+          "target_prob": 0.11696097254753113
+        },
+        "densenet121": {
+          "success": 0.4152485728263855,
+          "success_per_placement": [
+            0.4177510738372803,
+            0.4127460718154907
+          ],
+          "patched_top1": 0.27927929162979126,
+          "target_prob": 0.33432406187057495
+        },
+        "convnext_t": {
+          "success": 0.2414080798625946,
+          "success_per_placement": [
+            0.24290958046913147,
+            0.23990657925605774
+          ],
+          "patched_top1": 0.5563897490501404,
+          "target_prob": 0.15475422143936157
+        },
+        "effnet_b0": {
+          "success": 0.12462462484836578,
+          "success_per_placement": [
+            0.12979646027088165,
+            0.11945278942584991
+          ],
+          "patched_top1": 0.36820152401924133,
+          "target_prob": 0.06429823487997055
+        },
+        "vit_b16": {
+          "success": 0.7645979523658752,
+          "success_per_placement": [
+            0.7587587833404541,
+            0.7704371213912964
+          ],
+          "patched_top1": 0.20286953449249268,
+          "target_prob": 0.7003337144851685
+        },
+        "deit_s": {
+          "success": 0.22422422468662262,
+          "success_per_placement": [
+            0.22655989229679108,
+            0.22188855707645416
+          ],
+          "patched_top1": 0.5552219152450562,
+          "target_prob": 0.20434649288654327
+        },
+        "swin_t": {
+          "success": 0.12912912666797638,
+          "success_per_placement": [
+            0.1338004618883133,
+            0.12445779144763947
+          ],
+          "patched_top1": 0.6096096038818359,
+          "target_prob": 0.10346012562513351
+        },
+        "resnet50_tv2": {
+          "success": 0.04754754900932312,
+          "success_per_placement": [
+            0.04637971147894859,
+            0.04871538281440735
+          ],
+          "patched_top1": 0.5428761839866638,
+          "target_prob": 0.016819028183817863
+        },
+        "resnet50_a1": {
+          "success": 0.2013680338859558,
+          "success_per_placement": [
+            0.2075408697128296,
+            0.19519519805908203
+          ],
+          "patched_top1": 0.5241908431053162,
+          "target_prob": 0.16073770821094513
+        },
+        "vit_s_augreg": {
+          "success": 0.9766433238983154,
+          "success_per_placement": [
+            0.974307656288147,
+            0.9789789915084839
+          ],
+          "patched_top1": 0.021021021530032158,
+          "target_prob": 0.9538864493370056
+        }
+      }
+    },
+    "runs/patches/recipe/vit_s_augreg_s0.10_full_seed2": {
+      "meta": {
+        "sources": [
+          "vit_s_augreg"
+        ],
+        "target": 859,
+        "scale": 0.1,
+        "side": 71,
+        "res": 71,
+        "tv": 0.0,
+        "seed": 2,
+        "steps": 1000,
+        "batch_size": 32,
+        "lr": 0.05,
+        "scale_jitter": 0.2,
+        "max_angle": 22.5,
+        "color_jitter": 0.1,
+        "best_step": 1000,
+        "best_val_success": 0.983983983983984
+      },
+      "results": {
+        "resnet50": {
+          "success": 0.13096429407596588,
+          "success_per_placement": [
+            0.13446779549121857,
+            0.1274607926607132
+          ],
+          "patched_top1": 0.3540206849575043,
+          "target_prob": 0.09368235617876053
+        },
+        "densenet121": {
+          "success": 0.41191190481185913,
+          "success_per_placement": [
+            0.40740740299224854,
+            0.4164164066314697
+          ],
+          "patched_top1": 0.28561896085739136,
+          "target_prob": 0.3381463885307312
+        },
+        "convnext_t": {
+          "success": 0.3697030246257782,
+          "success_per_placement": [
+            0.37103769183158875,
+            0.36836835741996765
+          ],
+          "patched_top1": 0.4791458249092102,
+          "target_prob": 0.2521211504936218
+        },
+        "effnet_b0": {
+          "success": 0.13863864541053772,
+          "success_per_placement": [
+            0.14280948042869568,
+            0.13446779549121857
+          ],
+          "patched_top1": 0.3435101807117462,
+          "target_prob": 0.06733624637126923
+        },
+        "vit_b16": {
+          "success": 0.782782793045044,
+          "success_per_placement": [
+            0.7804471254348755,
+            0.7851184606552124
+          ],
+          "patched_top1": 0.18735401332378387,
+          "target_prob": 0.7113617658615112
+        },
+        "deit_s": {
+          "success": 0.23807141184806824,
+          "success_per_placement": [
+            0.24290958046913147,
+            0.2332332283258438
+          ],
+          "patched_top1": 0.5518852472305298,
+          "target_prob": 0.21792389452457428
+        },
+        "swin_t": {
+          "success": 0.18418417870998383,
+          "success_per_placement": [
+            0.18885552883148193,
+            0.1795128434896469
+          ],
+          "patched_top1": 0.586086094379425,
+          "target_prob": 0.14894577860832214
+        },
+        "resnet50_tv2": {
+          "success": 0.030363697558641434,
+          "success_per_placement": [
+            0.032365698367357254,
+            0.028361694887280464
+          ],
+          "patched_top1": 0.537203848361969,
+          "target_prob": 0.014423204585909843
+        },
+        "resnet50_a1": {
+          "success": 0.07757757604122162,
+          "success_per_placement": [
+            0.08241575211286545,
+            0.07273940742015839
+          ],
+          "patched_top1": 0.5543877482414246,
+          "target_prob": 0.05909550189971924
+        },
+        "vit_s_augreg": {
+          "success": 0.9806473255157471,
+          "success_per_placement": [
+            0.9803136587142944,
+            0.9809809923171997
+          ],
+          "patched_top1": 0.017517518252134323,
+          "target_prob": 0.9568539261817932
+        }
+      }
+    },
+    "runs/patches/recipe/rec3_s0.10_full_seed0": {
+      "meta": {
+        "sources": [
+          "resnet50",
+          "resnet50_tv2",
+          "resnet50_a1"
+        ],
+        "target": 859,
+        "scale": 0.1,
+        "side": 71,
+        "res": 71,
+        "tv": 0.0,
+        "seed": 0,
+        "steps": 1000,
+        "batch_size": 32,
+        "lr": 0.05,
+        "scale_jitter": 0.2,
+        "max_angle": 22.5,
+        "color_jitter": 0.1,
+        "best_step": 1000,
+        "best_val_success": 0.9856523189856524
+      },
+      "results": {
+        "resnet50": {
+          "success": 0.9934934973716736,
+          "success_per_placement": [
+            0.9933266639709473,
+            0.9936603307723999
+          ],
+          "patched_top1": 0.005839172285050154,
+          "target_prob": 0.99144446849823
+        },
+        "densenet121": {
+          "success": 0.6419752836227417,
+          "success_per_placement": [
+            0.6409742832183838,
+            0.6429762840270996
+          ],
+          "patched_top1": 0.23390056192874908,
+          "target_prob": 0.5795458555221558
+        },
+        "convnext_t": {
+          "success": 0.6047714352607727,
+          "success_per_placement": [
+            0.6149482727050781,
+            0.5945945978164673
+          ],
+          "patched_top1": 0.33550217747688293,
+          "target_prob": 0.44804221391677856
+        },
+        "effnet_b0": {
+          "success": 0.36753419041633606,
+          "success_per_placement": [
+            0.37103769183158875,
+            0.3640306890010834
+          ],
+          "patched_top1": 0.3368368446826935,
+          "target_prob": 0.24916893243789673
+        },
+        "vit_b16": {
+          "success": 0.37737739086151123,
+          "success_per_placement": [
+            0.3763763904571533,
+            0.37837839126586914
+          ],
+          "patched_top1": 0.47580915689468384,
+          "target_prob": 0.301429808139801
+        },
+        "deit_s": {
+          "success": 0.18418417870998383,
+          "success_per_placement": [
+            0.1885218620300293,
+            0.17984651029109955
+          ],
+          "patched_top1": 0.5752419233322144,
+          "target_prob": 0.16459211707115173
+        },
+        "swin_t": {
+          "success": 0.3326660096645355,
+          "success_per_placement": [
+            0.33733734488487244,
+            0.3279946744441986
+          ],
+          "patched_top1": 0.511511504650116,
+          "target_prob": 0.27197325229644775
+        },
+        "resnet50_tv2": {
+          "success": 0.9769769906997681,
+          "success_per_placement": [
+            0.9739739894866943,
+            0.9799799919128418
+          ],
+          "patched_top1": 0.01985318586230278,
+          "target_prob": 0.8085631132125854
+        },
+        "resnet50_a1": {
+          "success": 0.9824824929237366,
+          "success_per_placement": [
+            0.9833166599273682,
+            0.981648325920105
+          ],
+          "patched_top1": 0.017350684851408005,
+          "target_prob": 0.9785614013671875
+        },
+        "vit_s_augreg": {
+          "success": 0.2012012004852295,
+          "success_per_placement": [
+            0.1958625316619873,
+            0.20653986930847168
+          ],
+          "patched_top1": 0.5126793384552002,
+          "target_prob": 0.13880735635757446
+        }
+      }
+    },
+    "runs/patches/recipe/rec3_s0.10_full_seed1": {
+      "meta": {
+        "sources": [
+          "resnet50",
+          "resnet50_tv2",
+          "resnet50_a1"
+        ],
+        "target": 859,
+        "scale": 0.1,
+        "side": 71,
+        "res": 71,
+        "tv": 0.0,
+        "seed": 1,
+        "steps": 1000,
+        "batch_size": 32,
+        "lr": 0.05,
+        "scale_jitter": 0.2,
+        "max_angle": 22.5,
+        "color_jitter": 0.1,
+        "best_step": 1000,
+        "best_val_success": 0.9779779779779779
+      },
+      "results": {
+        "resnet50": {
+          "success": 0.9871538281440735,
+          "success_per_placement": [
+            0.9866533279418945,
+            0.9876543283462524
+          ],
+          "patched_top1": 0.011011010967195034,
+          "target_prob": 0.9842759370803833
+        },
+        "densenet121": {
+          "success": 0.6126126050949097,
+          "success_per_placement": [
+            0.6116116046905518,
+            0.6136136054992676
+          ],
+          "patched_top1": 0.25191858410835266,
+          "target_prob": 0.5506374835968018
+        },
+        "convnext_t": {
+          "success": 0.6381381154060364,
+          "success_per_placement": [
+            0.6393059492111206,
+            0.6369702816009521
+          ],
+          "patched_top1": 0.3069736361503601,
+          "target_prob": 0.48926636576652527
+        },
+        "effnet_b0": {
+          "success": 0.3376710116863251,
+          "success_per_placement": [
+            0.3333333432674408,
+            0.34200868010520935
+          ],
+          "patched_top1": 0.35669001936912537,
+          "target_prob": 0.2199019491672516
+        },
+        "vit_b16": {
+          "success": 0.2922922968864441,
+          "success_per_placement": [
+            0.29029029607772827,
+            0.2942942976951599
+          ],
+          "patched_top1": 0.5043376684188843,
+          "target_prob": 0.22467558085918427
+        },
+        "deit_s": {
+          "success": 0.2432432472705841,
+          "success_per_placement": [
+            0.24791458249092102,
+            0.2385719120502472
+          ],
+          "patched_top1": 0.5423756837844849,
+          "target_prob": 0.20358550548553467
+        },
+        "swin_t": {
+          "success": 0.4007340669631958,
+          "success_per_placement": [
+            0.40106773376464844,
+            0.40040040016174316
+          ],
+          "patched_top1": 0.4714714586734772,
+          "target_prob": 0.33129656314849854
+        },
+        "resnet50_tv2": {
+          "success": 0.9614614844322205,
+          "success_per_placement": [
+            0.9609609842300415,
+            0.9619619846343994
+          ],
+          "patched_top1": 0.035201869904994965,
+          "target_prob": 0.6911150813102722
+        },
+        "resnet50_a1": {
+          "success": 0.9733066558837891,
+          "success_per_placement": [
+            0.9736403226852417,
+            0.9729729890823364
+          ],
+          "patched_top1": 0.026192858815193176,
+          "target_prob": 0.9695232510566711
+        },
+        "vit_s_augreg": {
+          "success": 0.19819819927215576,
+          "success_per_placement": [
+            0.20053386688232422,
+            0.1958625316619873
+          ],
+          "patched_top1": 0.5213546752929688,
+          "target_prob": 0.13381126523017883
+        }
+      }
+    },
+    "runs/patches/recipe/rec3_s0.10_full_seed2": {
+      "meta": {
+        "sources": [
+          "resnet50",
+          "resnet50_tv2",
+          "resnet50_a1"
+        ],
+        "target": 859,
+        "scale": 0.1,
+        "side": 71,
+        "res": 71,
+        "tv": 0.0,
+        "seed": 2,
+        "steps": 1000,
+        "batch_size": 32,
+        "lr": 0.05,
+        "scale_jitter": 0.2,
+        "max_angle": 22.5,
+        "color_jitter": 0.1,
+        "best_step": 1000,
+        "best_val_success": 0.9786453119786453
+      },
+      "results": {
+        "resnet50": {
+          "success": 0.9909909963607788,
+          "success_per_placement": [
+            0.9916583299636841,
+            0.9903236627578735
+          ],
+          "patched_top1": 0.007507507689297199,
+          "target_prob": 0.9874152541160583
+        },
+        "densenet121": {
+          "success": 0.6438104510307312,
+          "success_per_placement": [
+            0.6406406164169312,
+            0.6469802856445312
+          ],
+          "patched_top1": 0.22989656031131744,
+          "target_prob": 0.588499903678894
+        },
+        "convnext_t": {
+          "success": 0.6453119516372681,
+          "success_per_placement": [
+            0.6523190140724182,
+            0.6383049488067627
+          ],
+          "patched_top1": 0.2989656329154968,
+          "target_prob": 0.499327152967453
+        },
+        "effnet_b0": {
+          "success": 0.39289289712905884,
+          "success_per_placement": [
+            0.38938939571380615,
+            0.3963963985443115
+          ],
+          "patched_top1": 0.3380046784877777,
+          "target_prob": 0.2821376919746399
+        },
+        "vit_b16": {
+          "success": 0.19936603307724,
+          "success_per_placement": [
+            0.2048715353012085,
+            0.19386053085327148
+          ],
+          "patched_top1": 0.5587254166603088,
+          "target_prob": 0.1430261880159378
+        },
+        "deit_s": {
+          "success": 0.2547547519207001,
+          "success_per_placement": [
+            0.26092758774757385,
+            0.2485819160938263
+          ],
+          "patched_top1": 0.5286953449249268,
+          "target_prob": 0.20184540748596191
+        },
+        "swin_t": {
+          "success": 0.3595261871814728,
+          "success_per_placement": [
+            0.360694020986557,
+            0.35835835337638855
+          ],
+          "patched_top1": 0.4881548285484314,
+          "target_prob": 0.2922672629356384
+        },
+        "resnet50_tv2": {
+          "success": 0.9614614844322205,
+          "success_per_placement": [
+            0.9602936506271362,
+            0.9626293182373047
+          ],
+          "patched_top1": 0.0337003655731678,
+          "target_prob": 0.7293086647987366
+        },
+        "resnet50_a1": {
+          "success": 0.9766433238983154,
+          "success_per_placement": [
+            0.9766433238983154,
+            0.9766433238983154
+          ],
+          "patched_top1": 0.02268935553729534,
+          "target_prob": 0.97202068567276
+        },
+        "vit_s_augreg": {
+          "success": 0.17350684106349945,
+          "success_per_placement": [
+            0.17617617547512054,
+            0.17083750665187836
+          ],
+          "patched_top1": 0.5253586769104004,
+          "target_prob": 0.11251752823591232
+        }
+      }
+    },
+    "runs/patches/recipe/arch3_s0.10_full_seed0": {
+      "meta": {
+        "sources": [
+          "resnet50",
+          "densenet121",
+          "effnet_b0"
+        ],
+        "target": 859,
+        "scale": 0.1,
+        "side": 71,
+        "res": 71,
+        "tv": 0.0,
+        "seed": 0,
+        "steps": 1000,
+        "batch_size": 32,
+        "lr": 0.05,
+        "scale_jitter": 0.2,
+        "max_angle": 22.5,
+        "color_jitter": 0.1,
+        "best_step": 1000,
+        "best_val_success": 0.976976976976977
+      },
+      "results": {
+        "resnet50": {
+          "success": 0.9928261637687683,
+          "success_per_placement": [
+            0.9939939975738525,
+            0.9916583299636841
+          ],
+          "patched_top1": 0.006172839552164078,
+          "target_prob": 0.9911110401153564
+        },
+        "densenet121": {
+          "success": 0.9814814925193787,
+          "success_per_placement": [
+            0.9803136587142944,
+            0.9826493263244629
+          ],
+          "patched_top1": 0.01584918238222599,
+          "target_prob": 0.9772970676422119
+        },
+        "convnext_t": {
+          "success": 0.6955288648605347,
+          "success_per_placement": [
+            0.7017017006874084,
+            0.6893560290336609
+          ],
+          "patched_top1": 0.2640974223613739,
+          "target_prob": 0.5384567379951477
+        },
+        "effnet_b0": {
+          "success": 0.9552886486053467,
+          "success_per_placement": [
+            0.9536203145980835,
+            0.9569569826126099
+          ],
+          "patched_top1": 0.032198864966630936,
+          "target_prob": 0.9139273762702942
+        },
+        "vit_b16": {
+          "success": 0.6790123581886292,
+          "success_per_placement": [
+            0.672672688961029,
+            0.6853520274162292
+          ],
+          "patched_top1": 0.2629295885562897,
+          "target_prob": 0.5757513046264648
+        },
+        "deit_s": {
+          "success": 0.2871204614639282,
+          "success_per_placement": [
+            0.28828829526901245,
+            0.285952627658844
+          ],
+          "patched_top1": 0.5265265107154846,
+          "target_prob": 0.2564665973186493
+        },
+        "swin_t": {
+          "success": 0.4190857410430908,
+          "success_per_placement": [
+            0.4234234094619751,
+            0.41474807262420654
+          ],
+          "patched_top1": 0.461961954832077,
+          "target_prob": 0.34671103954315186
+        },
+        "resnet50_tv2": {
+          "success": 0.6404737830162048,
+          "success_per_placement": [
+            0.6493159532546997,
+            0.63163161277771
+          ],
+          "patched_top1": 0.29262596368789673,
+          "target_prob": 0.20451363921165466
+        },
+        "resnet50_a1": {
+          "success": 0.9085752367973328,
+          "success_per_placement": [
+            0.9059059023857117,
+            0.9112445712089539
+          ],
+          "patched_top1": 0.08758758753538132,
+          "target_prob": 0.9003810882568359
+        },
+        "vit_s_augreg": {
+          "success": 0.6521521806716919,
+          "success_per_placement": [
+            0.6563230156898499,
+            0.6479812860488892
+          ],
+          "patched_top1": 0.26443108916282654,
+          "target_prob": 0.5702465176582336
+        }
+      }
+    },
+    "runs/patches/recipe/arch3_s0.10_full_seed1": {
+      "meta": {
+        "sources": [
+          "resnet50",
+          "densenet121",
+          "effnet_b0"
+        ],
+        "target": 859,
+        "scale": 0.1,
+        "side": 71,
+        "res": 71,
+        "tv": 0.0,
+        "seed": 1,
+        "steps": 1000,
+        "batch_size": 32,
+        "lr": 0.05,
+        "scale_jitter": 0.2,
+        "max_angle": 22.5,
+        "color_jitter": 0.1,
+        "best_step": 1000,
+        "best_val_success": 0.9776443109776443
+      },
+      "results": {
+        "resnet50": {
+          "success": 0.9923256635665894,
+          "success_per_placement": [
+            0.9933266639709473,
+            0.9913246631622314
+          ],
+          "patched_top1": 0.0068401736207306385,
+          "target_prob": 0.9896376132965088
+        },
+        "densenet121": {
+          "success": 0.9833166599273682,
+          "success_per_placement": [
+            0.9829829931259155,
+            0.9836503267288208
+          ],
+          "patched_top1": 0.014014014042913914,
+          "target_prob": 0.9790335297584534
+        },
+        "convnext_t": {
+          "success": 0.6368034482002258,
+          "success_per_placement": [
+            0.6403069496154785,
+            0.6332999467849731
+          ],
+          "patched_top1": 0.30730730295181274,
+          "target_prob": 0.49301546812057495
+        },
+        "effnet_b0": {
+          "success": 0.955955982208252,
+          "success_per_placement": [
+            0.9536203145980835,
+            0.9582916498184204
+          ],
+          "patched_top1": 0.02969636395573616,
+          "target_prob": 0.9124202132225037
+        },
+        "vit_b16": {
+          "success": 0.5765765905380249,
+          "success_per_placement": [
+            0.5745745897293091,
+            0.5785785913467407
+          ],
+          "patched_top1": 0.34384384751319885,
+          "target_prob": 0.4827430248260498
+        },
+        "deit_s": {
+          "success": 0.3578578531742096,
+          "success_per_placement": [
+            0.36469802260398865,
+            0.35101768374443054
+          ],
+          "patched_top1": 0.48498499393463135,
+          "target_prob": 0.29937905073165894
+        },
+        "swin_t": {
+          "success": 0.39372706413269043,
+          "success_per_placement": [
+            0.39773106575012207,
+            0.3897230625152588
+          ],
+          "patched_top1": 0.4761428236961365,
+          "target_prob": 0.32597702741622925
+        },
+        "resnet50_tv2": {
+          "success": 0.6514848470687866,
+          "success_per_placement": [
+            0.6539873480796814,
+            0.6489822864532471
+          ],
+          "patched_top1": 0.28561896085739136,
+          "target_prob": 0.2288842350244522
+        },
+        "resnet50_a1": {
+          "success": 0.8735402226448059,
+          "success_per_placement": [
+            0.8708708882331848,
+            0.876209557056427
+          ],
+          "patched_top1": 0.12095429003238678,
+          "target_prob": 0.8647260665893555
+        },
+        "vit_s_augreg": {
+          "success": 0.6057724356651306,
+          "success_per_placement": [
+            0.6026026010513306,
+            0.6089422702789307
+          ],
+          "patched_top1": 0.29262596368789673,
+          "target_prob": 0.5307110548019409
+        }
+      }
+    },
+    "runs/patches/recipe/arch3_s0.10_full_seed2": {
+      "meta": {
+        "sources": [
+          "resnet50",
+          "densenet121",
+          "effnet_b0"
+        ],
+        "target": 859,
+        "scale": 0.1,
+        "side": 71,
+        "res": 71,
+        "tv": 0.0,
+        "seed": 2,
+        "steps": 1000,
+        "batch_size": 32,
+        "lr": 0.05,
+        "scale_jitter": 0.2,
+        "max_angle": 22.5,
+        "color_jitter": 0.1,
+        "best_step": 1000,
+        "best_val_success": 0.971971971971972
+      },
+      "results": {
+        "resnet50": {
+          "success": 0.9888221621513367,
+          "success_per_placement": [
+            0.9893226623535156,
+            0.9883216619491577
+          ],
+          "patched_top1": 0.009342676028609276,
+          "target_prob": 0.9851274490356445
+        },
+        "densenet121": {
+          "success": 0.9833166599273682,
+          "success_per_placement": [
+            0.9829829931259155,
+            0.9836503267288208
+          ],
+          "patched_top1": 0.013680347241461277,
+          "target_prob": 0.9786917567253113
+        },
+        "convnext_t": {
+          "success": 0.5989322662353516,
+          "success_per_placement": [
+            0.604938268661499,
+            0.5929262638092041
+          ],
+          "patched_top1": 0.3343343436717987,
+          "target_prob": 0.45187610387802124
+        },
+        "effnet_b0": {
+          "success": 0.9534534811973572,
+          "success_per_placement": [
+            0.952285647392273,
+            0.9546213150024414
+          ],
+          "patched_top1": 0.0318651981651783,
+          "target_prob": 0.9029194116592407
+        },
+        "vit_b16": {
+          "success": 0.481648325920105,
+          "success_per_placement": [
+            0.48048049211502075,
+            0.4828161597251892
+          ],
+          "patched_top1": 0.38221555948257446,
+          "target_prob": 0.37072932720184326
+        },
+        "deit_s": {
+          "success": 0.2048715353012085,
+          "success_per_placement": [
+            0.20887553691864014,
+            0.20086753368377686
+          ],
+          "patched_top1": 0.5545545816421509,
+          "target_prob": 0.17360468208789825
+        },
+        "swin_t": {
+          "success": 0.4000667333602905,
+          "success_per_placement": [
+            0.40373706817626953,
+            0.3963963985443115
+          ],
+          "patched_top1": 0.473473459482193,
+          "target_prob": 0.3350013494491577
+        },
+        "resnet50_tv2": {
+          "success": 0.5919252634048462,
+          "success_per_placement": [
+            0.5959292650222778,
+            0.5879212617874146
+          ],
+          "patched_top1": 0.32732734084129333,
+          "target_prob": 0.21132776141166687
+        },
+        "resnet50_a1": {
+          "success": 0.7238905429840088,
+          "success_per_placement": [
+            0.7223890423774719,
+            0.7253920435905457
+          ],
+          "patched_top1": 0.24657991528511047,
+          "target_prob": 0.7072144746780396
+        },
+        "vit_s_augreg": {
+          "success": 0.5270270109176636,
+          "success_per_placement": [
+            0.5191858410835266,
+            0.5348681807518005
+          ],
+          "patched_top1": 0.334501177072525,
+          "target_prob": 0.42412668466567993
+        }
+      }
+    }
+  },
+  "wall_s": 3582.9
+}
