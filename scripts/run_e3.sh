@@ -18,7 +18,7 @@ PY=${PY:-python}
 STEPS=${STEPS:-1000}
 SCALE=${SCALE:-0.10}
 SEEDS=${SEEDS:-"0 1 2"}
-MODELS=${MODELS:-"resnet50 densenet121 convnext_t effnet_b0 vit_b16 deit_s swin_t"}
+MODELS=${MODELS-"resnet50 densenet121 convnext_t effnet_b0 vit_b16 deit_s swin_t"}  # MODELS="" -> ensembles only
 ENSEMBLES=${ENSEMBLES-"cnn4 vit3 mix4"}
 
 source scripts/ensembles.sh  # members <name>: ensemble name -> comma-separated models (bash 3.2-safe)

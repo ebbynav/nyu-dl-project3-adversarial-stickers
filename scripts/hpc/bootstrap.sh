@@ -5,7 +5,7 @@
 #
 #   tar -xOf p3_bundle.tar scripts/hpc/bootstrap.sh | bash
 #
-# Later bundles can be unpacked over the same folder: existing patches are skipped by the pipelines.
+# Later bundles can be unpacked over the same folder (they hold code only; results under runs/ are kept).
 # SUBMIT=0 skips submission.
 set -euo pipefail
 BUNDLE=${BUNDLE:-$PWD/p3_bundle.tar}

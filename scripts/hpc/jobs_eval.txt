@@ -1,4 +1,5 @@
 # Evaluation jobs, submitted after every training job in jobs.txt has an exit code of 0:
-#   JOBS=scripts/hpc/jobs_eval.txt bash scripts/hpc/resubmit.sh
-eval_e3|EVAL_ONLY=1 EVAL_ARGS="--batch-size 250" bash scripts/run_e3.sh
-eval_e4|EVAL_ONLY=1 EVAL_ARGS="--batch-size 250" bash scripts/run_e4.sh
+#   JOBS=scripts/hpc/jobs_eval.txt TIME=01:00:00 bash scripts/hpc/resubmit.sh
+# Each writes a part file that make_figures.py merges with the Mac's evaluations (same fixed placements).
+eval_e3_ens|EVAL_ONLY=1 EVAL_PATCHES="runs/patches/e3/cnn4_*/patch.pt runs/patches/e3/vit3_*/patch.pt runs/patches/e3/mix4_*/patch.pt" EVAL_OUT=runs/eval/e3__ensembles.json EVAL_ARGS="--batch-size 250" bash scripts/run_e3.sh
+eval_e4_mix4|EVAL_ONLY=1 EVAL_PATCHES="runs/patches/e4/mix4_*/patch.pt" EVAL_OUT=runs/eval/e4__mix4.json EVAL_ARGS="--batch-size 250" bash scripts/run_e4.sh
