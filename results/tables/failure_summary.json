@@ -1,0 +1,49 @@
+{
+  "whitebox_success_pct": 98.9,
+  "whitebox_trials": 125874,
+  "whitebox_failures": 1388,
+  "failures_keeping_true_label_pct": 84.9,
+  "classes_with_any_failure": 288,
+  "most_resistant_classes": [
+    [
+      "bearskin",
+      59.5
+    ],
+    [
+      "half track",
+      70.6
+    ],
+    [
+      "balloon",
+      79.4
+    ],
+    [
+      "slot",
+      80.2
+    ],
+    [
+      "sports car",
+      81.7
+    ],
+    [
+      "tow truck",
+      81.7
+    ],
+    [
+      "artichoke",
+      81.7
+    ],
+    [
+      "school bus",
+      83.3
+    ],
+    [
+      "stopwatch",
+      83.3
+    ],
+    [
+      "forklift",
+      84.1
+    ]
+  ]
+}

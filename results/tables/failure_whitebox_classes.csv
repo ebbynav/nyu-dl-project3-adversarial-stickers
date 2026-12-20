@@ -1,0 +1,1000 @@
+class_id,class,n_images,whitebox_success
+439,bearskin,3,59.5
+586,half track,3,70.6
+417,balloon,3,79.4
+800,slot,3,80.2
+817,sports car,3,81.7
+864,tow truck,3,81.7
+944,artichoke,3,81.7
+779,school bus,3,83.3
+826,stopwatch,3,83.3
+561,forklift,3,84.1
+398,abacus,3,86.5
+531,digital watch,3,86.5
+569,garbage truck,3,86.5
+555,fire engine,3,87.3
+740,power drill,3,87.3
+247,Saint Bernard,3,88.1
+405,airship,3,88.1
+535,disk brake,3,88.1
+700,paper towel,3,88.1
+710,pencil sharpener,3,88.9
+184,Irish terrier,3,89.7
+938,cauliflower,3,89.7
+0,tench,3,90.5
+319,dragonfly,3,90.5
+507,combination lock,3,90.5
+592,hard disc,3,90.5
+778,scale,3,90.5
+563,fountain pen,3,91.3
+604,hourglass,3,91.3
+627,limousine,3,91.3
+956,custard apple,3,91.3
+255,Leonberg,3,92.1
+701,parachute,3,92.1
+709,pencil box,3,92.1
+816,spindle,3,92.1
+188,wire-haired fox terrier,3,92.9
+216,clumber,3,92.9
+450,bobsled,3,92.9
+528,dial telephone,3,92.9
+551,face powder,3,92.9
+641,maraca,3,92.9
+685,odometer,3,92.9
+714,pick,3,92.9
+926,hot pot,3,92.9
+940,spaghetti squash,3,92.9
+158,toy terrier,3,93.7
+300,tiger beetle,3,93.7
+302,ground beetle,3,93.7
+408,amphibian,3,93.7
+426,barometer,3,93.7
+798,slide rule,3,93.7
+866,tractor,3,93.7
+875,trombone,3,93.7
+927,trifle,3,93.7
+362,badger,3,94.4
+436,beach wagon,3,94.4
+588,hamper,3,94.4
+725,pitcher,3,94.4
+736,pool table,3,94.4
+902,whistle,3,94.4
+125,hermit crab,3,95.2
+153,Maltese dog,3,95.2
+168,redbone,3,95.2
+170,Irish wolfhound,3,95.2
+219,cocker spaniel,3,95.2
+278,kit fox,3,95.2
+368,gibbon,3,95.2
+389,barracouta,3,95.2
+480,cash machine,3,95.2
+513,cornet,3,95.2
+537,dogsled,3,95.2
+593,harmonica,3,95.2
+618,ladle,3,95.2
+654,minibus,3,95.2
+674,mousetrap,3,95.2
+717,pickup,3,95.2
+796,ski mask,3,95.2
+805,soccer ball,3,95.2
+900,water tower,3,95.2
+924,guacamole,3,95.2
+117,chambered nautilus,3,96.0
+167,English foxhound,3,96.0
+179,Staffordshire bullterrier,3,96.0
+202,soft-coated wheaten terrier,3,96.0
+238,Greater Swiss Mountain dog,3,96.0
+244,Tibetan mastiff,3,96.0
+324,cabbage butterfly,3,96.0
+409,analog clock,3,96.0
+424,barbershop,3,96.0
+432,bassoon,3,96.0
+511,convertible,3,96.0
+570,gasmask,3,96.0
+572,goblet,3,96.0
+585,hair spray,3,96.0
+612,jinrikisha,3,96.0
+661,Model T,3,96.0
+704,parking meter,3,96.0
+707,pay-phone,3,96.0
+734,police van,3,96.0
+759,reflex camera,3,96.0
+763,revolver,3,96.0
+17,jay,3,96.8
+19,chickadee,3,96.8
+71,scorpion,3,96.8
+84,peacock,3,96.8
+199,Scotch terrier,3,96.8
+200,Tibetan terrier,3,96.8
+215,Brittany spaniel,3,96.8
+235,German shepherd,3,96.8
+290,jaguar,3,96.8
+337,beaver,3,96.8
+347,bison,3,96.8
+503,cocktail shaker,3,96.8
+558,flute,3,96.8
+560,football helmet,3,96.8
+737,pop bottle,3,96.8
+776,sax,3,96.8
+867,trailer truck,3,96.8
+943,cucumber,3,96.8
+9,ostrich,3,97.6
+29,axolotl,3,97.6
+100,black swan,3,97.6
+118,Dungeness crab,3,97.6
+129,spoonbill,3,97.6
+155,Shih-Tzu,3,97.6
+160,Afghan hound,3,97.6
+165,black-and-tan coonhound,3,97.6
+182,Border terrier,3,97.6
+212,English setter,3,97.6
+257,Great Pyrenees,3,97.6
+299,meerkat,3,97.6
+305,dung beetle,3,97.6
+307,weevil,3,97.6
+314,cockroach,3,97.6
+323,monarch,3,97.6
+334,porcupine,3,97.6
+399,abaya,3,97.6
+530,digital clock,3,97.6
+595,harvester,3,97.6
+597,holster,3,97.6
+640,manhole cover,3,97.6
+644,matchstick,3,97.6
+665,moped,3,97.6
+675,moving van,3,97.6
+690,oxcart,3,97.6
+751,racer,3,97.6
+753,radiator,3,97.6
+773,saltshaker,3,97.6
+823,stethoscope,3,97.6
+843,swing,3,97.6
+893,wallet,3,97.6
+909,wok,3,97.6
+941,acorn squash,3,97.6
+955,jackfruit,3,97.6
+992,agaric,3,97.6
+7,cock,3,98.4
+26,common newt,3,98.4
+34,leatherback turtle,3,98.4
+44,alligator lizard,3,98.4
+50,American alligator,3,98.4
+63,Indian cobra,3,98.4
+85,quail,3,98.4
+95,jacamar,3,98.4
+101,tusker,3,98.4
+138,bustard,3,98.4
+142,dowitcher,3,98.4
+149,dugong,3,98.4
+204,Lhasa,3,98.4
+208,Labrador retriever,3,98.4
+213,Irish setter,3,98.4
+228,komondor,3,98.4
+229,Old English sheepdog,3,98.4
+266,miniature poodle,3,98.4
+275,African hunting dog,3,98.4
+293,cheetah,3,98.4
+315,mantis,3,98.4
+317,leafhopper,3,98.4
+320,damselfly,3,98.4
+346,water buffalo,3,98.4
+376,proboscis monkey,3,98.4
+393,anemone fish,3,98.4
+418,ballpoint,3,98.4
+444,bicycle-built-for-two,3,98.4
+468,cab,3,98.4
+471,cannon,3,98.4
+473,can opener,3,98.4
+532,dining table,3,98.4
+538,dome,3,98.4
+544,Dutch oven,3,98.4
+603,horse cart,3,98.4
+637,mailbox,3,98.4
+653,milk can,3,98.4
+656,minivan,3,98.4
+657,missile,3,98.4
+688,oscilloscope,3,98.4
+712,Petri dish,3,98.4
+761,remote control,3,98.4
+768,rugby ball,3,98.4
+787,shield,3,98.4
+870,tricycle,3,98.4
+874,trolleybus,3,98.4
+918,crossword puzzle,3,98.4
+958,hay,3,98.4
+990,buckeye,3,98.4
+5,electric ray,3,99.2
+23,vulture,3,99.2
+37,box turtle,3,99.2
+56,king snake,3,99.2
+79,centipede,3,99.2
+83,prairie chicken,3,99.2
+88,macaw,3,99.2
+91,coucal,3,99.2
+94,hummingbird,3,99.2
+96,toucan,3,99.2
+98,red-breasted merganser,3,99.2
+112,conch,3,99.2
+120,fiddler crab,3,99.2
+121,king crab,3,99.2
+124,crayfish,3,99.2
+140,red-backed sandpiper,3,99.2
+156,Blenheim spaniel,3,99.2
+157,papillon,3,99.2
+169,borzoi,3,99.2
+190,Sealyham terrier,3,99.2
+220,Sussex spaniel,3,99.2
+222,kuvasz,3,99.2
+230,Shetland sheepdog,3,99.2
+249,malamute,3,99.2
+258,Samoyed,3,99.2
+263,Pembroke,3,99.2
+265,toy poodle,3,99.2
+284,Siamese cat,3,99.2
+304,leaf beetle,3,99.2
+306,rhinoceros beetle,3,99.2
+318,lacewing,3,99.2
+338,guinea pig,3,99.2
+349,bighorn,3,99.2
+355,llama,3,99.2
+363,armadillo,3,99.2
+365,orangutan,3,99.2
+367,chimpanzee,3,99.2
+371,patas,3,99.2
+419,Band Aid,3,99.2
+422,barbell,3,99.2
+456,bow,3,99.2
+481,cassette,3,99.2
+502,clog,3,99.2
+504,coffee mug,3,99.2
+505,coffeepot,3,99.2
+506,coil,3,99.2
+510,container ship,3,99.2
+574,golf ball,3,99.2
+581,grille,3,99.2
+606,iron,3,99.2
+609,jeep,3,99.2
+619,lampshade,3,99.2
+621,lawn mower,3,99.2
+625,lifeboat,3,99.2
+633,loupe,3,99.2
+634,lumbermill,3,99.2
+652,military uniform,3,99.2
+658,mitten,3,99.2
+667,mortarboard,3,99.2
+677,nail,3,99.2
+681,notebook,3,99.2
+687,organ,3,99.2
+729,plate rack,3,99.2
+742,printer,3,99.2
+764,rifle,3,99.2
+766,rotisserie,3,99.2
+772,safety pin,3,99.2
+782,screen,3,99.2
+783,screw,3,99.2
+786,sewing machine,3,99.2
+808,sombrero,3,99.2
+812,space shuttle,3,99.2
+813,spatula,3,99.2
+822,steel drum,3,99.2
+848,tape player,3,99.2
+849,teapot,3,99.2
+901,whiskey jug,3,99.2
+915,yurt,3,99.2
+932,pretzel,3,99.2
+960,chocolate sauce,3,99.2
+967,espresso,3,99.2
+988,acorn,3,99.2
+994,stinkhorn,3,99.2
+995,earthstar,3,99.2
+1,goldfish,3,100.0
+2,great white shark,3,100.0
+3,tiger shark,3,100.0
+4,hammerhead,3,100.0
+6,stingray,3,100.0
+8,hen,3,100.0
+10,brambling,3,100.0
+11,goldfinch,3,100.0
+12,house finch,3,100.0
+13,junco,3,100.0
+14,indigo bunting,3,100.0
+15,robin,3,100.0
+16,bulbul,3,100.0
+18,magpie,3,100.0
+20,water ouzel,3,100.0
+21,kite,3,100.0
+22,bald eagle,3,100.0
+24,great grey owl,3,100.0
+25,European fire salamander,3,100.0
+27,eft,3,100.0
+28,spotted salamander,3,100.0
+30,bullfrog,3,100.0
+31,tree frog,3,100.0
+32,tailed frog,3,100.0
+33,loggerhead,3,100.0
+35,mud turtle,3,100.0
+36,terrapin,3,100.0
+38,banded gecko,3,100.0
+39,common iguana,3,100.0
+40,American chameleon,3,100.0
+41,whiptail,3,100.0
+42,agama,3,100.0
+43,frilled lizard,3,100.0
+45,Gila monster,3,100.0
+46,green lizard,3,100.0
+47,African chameleon,3,100.0
+48,Komodo dragon,3,100.0
+49,African crocodile,3,100.0
+51,triceratops,3,100.0
+52,thunder snake,3,100.0
+53,ringneck snake,3,100.0
+54,hognose snake,3,100.0
+55,green snake,3,100.0
+57,garter snake,3,100.0
+58,water snake,3,100.0
+59,vine snake,3,100.0
+60,night snake,3,100.0
+61,boa constrictor,3,100.0
+62,rock python,3,100.0
+64,green mamba,3,100.0
+65,sea snake,3,100.0
+66,horned viper,3,100.0
+67,diamondback,3,100.0
+68,sidewinder,3,100.0
+69,trilobite,3,100.0
+70,harvestman,3,100.0
+72,black and gold garden spider,3,100.0
+73,barn spider,3,100.0
+74,garden spider,3,100.0
+75,black widow,3,100.0
+76,tarantula,3,100.0
+77,wolf spider,3,100.0
+78,tick,3,100.0
+80,black grouse,3,100.0
+81,ptarmigan,3,100.0
+82,ruffed grouse,3,100.0
+86,partridge,3,100.0
+87,African grey,3,100.0
+89,sulphur-crested cockatoo,3,100.0
+90,lorikeet,3,100.0
+92,bee eater,3,100.0
+93,hornbill,3,100.0
+97,drake,3,100.0
+99,goose,3,100.0
+102,echidna,3,100.0
+103,platypus,3,100.0
+104,wallaby,3,100.0
+105,koala,3,100.0
+106,wombat,3,100.0
+107,jellyfish,3,100.0
+108,sea anemone,3,100.0
+109,brain coral,3,100.0
+110,flatworm,3,100.0
+111,nematode,3,100.0
+113,snail,3,100.0
+114,slug,3,100.0
+115,sea slug,3,100.0
+116,chiton,3,100.0
+119,rock crab,3,100.0
+122,American lobster,3,100.0
+123,spiny lobster,3,100.0
+126,isopod,3,100.0
+127,white stork,3,100.0
+128,black stork,3,100.0
+130,flamingo,3,100.0
+131,little blue heron,3,100.0
+132,American egret,3,100.0
+133,bittern,3,100.0
+134,crane,3,100.0
+135,limpkin,3,100.0
+136,European gallinule,3,100.0
+137,American coot,3,100.0
+139,ruddy turnstone,3,100.0
+141,redshank,3,100.0
+143,oystercatcher,3,100.0
+144,pelican,3,100.0
+145,king penguin,3,100.0
+146,albatross,3,100.0
+147,grey whale,3,100.0
+148,killer whale,3,100.0
+150,sea lion,3,100.0
+151,Chihuahua,3,100.0
+152,Japanese spaniel,3,100.0
+154,Pekinese,3,100.0
+159,Rhodesian ridgeback,3,100.0
+161,basset,3,100.0
+162,beagle,3,100.0
+163,bloodhound,3,100.0
+164,bluetick,3,100.0
+166,Walker hound,3,100.0
+171,Italian greyhound,3,100.0
+172,whippet,3,100.0
+173,Ibizan hound,3,100.0
+174,Norwegian elkhound,3,100.0
+175,otterhound,3,100.0
+176,Saluki,3,100.0
+177,Scottish deerhound,3,100.0
+178,Weimaraner,3,100.0
+180,American Staffordshire terrier,3,100.0
+181,Bedlington terrier,3,100.0
+183,Kerry blue terrier,3,100.0
+185,Norfolk terrier,3,100.0
+186,Norwich terrier,3,100.0
+187,Yorkshire terrier,3,100.0
+189,Lakeland terrier,3,100.0
+191,Airedale,3,100.0
+192,cairn,3,100.0
+193,Australian terrier,3,100.0
+194,Dandie Dinmont,3,100.0
+195,Boston bull,3,100.0
+196,miniature schnauzer,3,100.0
+197,giant schnauzer,3,100.0
+198,standard schnauzer,3,100.0
+201,silky terrier,3,100.0
+203,West Highland white terrier,3,100.0
+205,flat-coated retriever,3,100.0
+206,curly-coated retriever,3,100.0
+207,golden retriever,3,100.0
+209,Chesapeake Bay retriever,3,100.0
+210,German short-haired pointer,3,100.0
+211,vizsla,3,100.0
+214,Gordon setter,3,100.0
+217,English springer,3,100.0
+218,Welsh springer spaniel,3,100.0
+221,Irish water spaniel,3,100.0
+223,schipperke,3,100.0
+224,groenendael,3,100.0
+225,malinois,3,100.0
+226,briard,3,100.0
+227,kelpie,3,100.0
+231,collie,3,100.0
+232,Border collie,3,100.0
+233,Bouvier des Flandres,3,100.0
+234,Rottweiler,3,100.0
+236,Doberman,3,100.0
+237,miniature pinscher,3,100.0
+239,Bernese mountain dog,3,100.0
+240,Appenzeller,3,100.0
+241,EntleBucher,3,100.0
+242,boxer,3,100.0
+243,bull mastiff,3,100.0
+245,French bulldog,3,100.0
+246,Great Dane,3,100.0
+248,Eskimo dog,3,100.0
+250,Siberian husky,3,100.0
+251,dalmatian,3,100.0
+252,affenpinscher,3,100.0
+253,basenji,3,100.0
+254,pug,3,100.0
+256,Newfoundland,3,100.0
+259,Pomeranian,3,100.0
+260,chow,3,100.0
+261,keeshond,3,100.0
+262,Brabancon griffon,3,100.0
+264,Cardigan,3,100.0
+267,standard poodle,3,100.0
+268,Mexican hairless,3,100.0
+269,timber wolf,3,100.0
+270,white wolf,3,100.0
+271,red wolf,3,100.0
+272,coyote,3,100.0
+273,dingo,3,100.0
+274,dhole,3,100.0
+276,hyena,3,100.0
+277,red fox,3,100.0
+279,Arctic fox,3,100.0
+280,grey fox,3,100.0
+281,tabby,3,100.0
+282,tiger cat,3,100.0
+283,Persian cat,3,100.0
+285,Egyptian cat,3,100.0
+286,cougar,3,100.0
+287,lynx,3,100.0
+288,leopard,3,100.0
+289,snow leopard,3,100.0
+291,lion,3,100.0
+292,tiger,3,100.0
+294,brown bear,3,100.0
+295,American black bear,3,100.0
+296,ice bear,3,100.0
+297,sloth bear,3,100.0
+298,mongoose,3,100.0
+301,ladybug,3,100.0
+303,long-horned beetle,3,100.0
+308,fly,3,100.0
+309,bee,3,100.0
+310,ant,3,100.0
+311,grasshopper,3,100.0
+312,cricket,3,100.0
+313,walking stick,3,100.0
+316,cicada,3,100.0
+321,admiral,3,100.0
+322,ringlet,3,100.0
+325,sulphur butterfly,3,100.0
+326,lycaenid,3,100.0
+327,starfish,3,100.0
+328,sea urchin,3,100.0
+329,sea cucumber,3,100.0
+330,wood rabbit,3,100.0
+331,hare,3,100.0
+332,Angora,3,100.0
+333,hamster,3,100.0
+335,fox squirrel,3,100.0
+336,marmot,3,100.0
+339,sorrel,3,100.0
+340,zebra,3,100.0
+341,hog,3,100.0
+342,wild boar,3,100.0
+343,warthog,3,100.0
+344,hippopotamus,3,100.0
+345,ox,3,100.0
+348,ram,3,100.0
+350,ibex,3,100.0
+351,hartebeest,3,100.0
+352,impala,3,100.0
+353,gazelle,3,100.0
+354,Arabian camel,3,100.0
+356,weasel,3,100.0
+357,mink,3,100.0
+358,polecat,3,100.0
+359,black-footed ferret,3,100.0
+360,otter,3,100.0
+361,skunk,3,100.0
+364,three-toed sloth,3,100.0
+366,gorilla,3,100.0
+369,siamang,3,100.0
+370,guenon,3,100.0
+372,baboon,3,100.0
+373,macaque,3,100.0
+374,langur,3,100.0
+375,colobus,3,100.0
+377,marmoset,3,100.0
+378,capuchin,3,100.0
+379,howler monkey,3,100.0
+380,titi,3,100.0
+381,spider monkey,3,100.0
+382,squirrel monkey,3,100.0
+383,Madagascar cat,3,100.0
+384,indri,3,100.0
+385,Indian elephant,3,100.0
+386,African elephant,3,100.0
+387,lesser panda,3,100.0
+388,giant panda,3,100.0
+390,eel,3,100.0
+391,coho,3,100.0
+392,rock beauty,3,100.0
+394,sturgeon,3,100.0
+395,gar,3,100.0
+396,lionfish,3,100.0
+397,puffer,3,100.0
+400,academic gown,3,100.0
+401,accordion,3,100.0
+402,acoustic guitar,3,100.0
+403,aircraft carrier,3,100.0
+404,airliner,3,100.0
+406,altar,3,100.0
+407,ambulance,3,100.0
+410,apiary,3,100.0
+411,apron,3,100.0
+412,ashcan,3,100.0
+413,assault rifle,3,100.0
+414,backpack,3,100.0
+415,bakery,3,100.0
+416,balance beam,3,100.0
+420,banjo,3,100.0
+421,bannister,3,100.0
+423,barber chair,3,100.0
+425,barn,3,100.0
+427,barrel,3,100.0
+428,barrow,3,100.0
+429,baseball,3,100.0
+430,basketball,3,100.0
+431,bassinet,3,100.0
+433,bathing cap,3,100.0
+434,bath towel,3,100.0
+435,bathtub,3,100.0
+437,beacon,3,100.0
+438,beaker,3,100.0
+440,beer bottle,3,100.0
+441,beer glass,3,100.0
+442,bell cote,3,100.0
+443,bib,3,100.0
+445,bikini,3,100.0
+446,binder,3,100.0
+447,binoculars,3,100.0
+448,birdhouse,3,100.0
+449,boathouse,3,100.0
+451,bolo tie,3,100.0
+452,bonnet,3,100.0
+453,bookcase,3,100.0
+454,bookshop,3,100.0
+455,bottlecap,3,100.0
+457,bow tie,3,100.0
+458,brass,3,100.0
+459,brassiere,3,100.0
+460,breakwater,3,100.0
+461,breastplate,3,100.0
+462,broom,3,100.0
+463,bucket,3,100.0
+464,buckle,3,100.0
+465,bulletproof vest,3,100.0
+466,bullet train,3,100.0
+467,butcher shop,3,100.0
+469,caldron,3,100.0
+470,candle,3,100.0
+472,canoe,3,100.0
+474,cardigan,3,100.0
+475,car mirror,3,100.0
+476,carousel,3,100.0
+477,carpenter's kit,3,100.0
+478,carton,3,100.0
+479,car wheel,3,100.0
+482,cassette player,3,100.0
+483,castle,3,100.0
+484,catamaran,3,100.0
+485,CD player,3,100.0
+486,cello,3,100.0
+487,cellular telephone,3,100.0
+488,chain,3,100.0
+489,chainlink fence,3,100.0
+490,chain mail,3,100.0
+491,chain saw,3,100.0
+492,chest,3,100.0
+493,chiffonier,3,100.0
+494,chime,3,100.0
+495,china cabinet,3,100.0
+496,Christmas stocking,3,100.0
+497,church,3,100.0
+498,cinema,3,100.0
+499,cleaver,3,100.0
+500,cliff dwelling,3,100.0
+501,cloak,3,100.0
+508,computer keyboard,3,100.0
+509,confectionery,3,100.0
+512,corkscrew,3,100.0
+514,cowboy boot,3,100.0
+515,cowboy hat,3,100.0
+516,cradle,3,100.0
+517,crane,3,100.0
+518,crash helmet,3,100.0
+519,crate,3,100.0
+520,crib,3,100.0
+521,Crock Pot,3,100.0
+522,croquet ball,3,100.0
+523,crutch,3,100.0
+524,cuirass,3,100.0
+525,dam,3,100.0
+526,desk,3,100.0
+527,desktop computer,3,100.0
+529,diaper,3,100.0
+533,dishrag,3,100.0
+534,dishwasher,3,100.0
+536,dock,3,100.0
+539,doormat,3,100.0
+540,drilling platform,3,100.0
+541,drum,3,100.0
+542,drumstick,3,100.0
+543,dumbbell,3,100.0
+545,electric fan,3,100.0
+546,electric guitar,3,100.0
+547,electric locomotive,3,100.0
+548,entertainment center,3,100.0
+549,envelope,3,100.0
+550,espresso maker,3,100.0
+552,feather boa,3,100.0
+553,file,3,100.0
+554,fireboat,3,100.0
+556,fire screen,3,100.0
+557,flagpole,3,100.0
+559,folding chair,3,100.0
+562,fountain,3,100.0
+564,four-poster,3,100.0
+565,freight car,3,100.0
+566,French horn,3,100.0
+567,frying pan,3,100.0
+568,fur coat,3,100.0
+571,gas pump,3,100.0
+573,go-kart,3,100.0
+575,golfcart,3,100.0
+576,gondola,3,100.0
+577,gong,3,100.0
+578,gown,3,100.0
+579,grand piano,3,100.0
+580,greenhouse,3,100.0
+582,grocery store,3,100.0
+583,guillotine,3,100.0
+584,hair slide,3,100.0
+587,hammer,3,100.0
+589,hand blower,3,100.0
+590,hand-held computer,3,100.0
+591,handkerchief,3,100.0
+594,harp,3,100.0
+596,hatchet,3,100.0
+598,home theater,3,100.0
+599,honeycomb,3,100.0
+600,hook,3,100.0
+601,hoopskirt,3,100.0
+602,horizontal bar,3,100.0
+605,iPod,3,100.0
+607,jack-o'-lantern,3,100.0
+608,jean,3,100.0
+610,jersey,3,100.0
+611,jigsaw puzzle,3,100.0
+613,joystick,3,100.0
+614,kimono,3,100.0
+615,knee pad,3,100.0
+616,knot,3,100.0
+617,lab coat,3,100.0
+620,laptop,3,100.0
+622,lens cap,3,100.0
+623,letter opener,3,100.0
+624,library,3,100.0
+626,lighter,3,100.0
+628,liner,3,100.0
+629,lipstick,3,100.0
+630,Loafer,3,100.0
+631,lotion,3,100.0
+632,loudspeaker,3,100.0
+635,magnetic compass,3,100.0
+636,mailbag,3,100.0
+638,maillot,3,100.0
+639,maillot,3,100.0
+642,marimba,3,100.0
+643,mask,3,100.0
+645,maypole,3,100.0
+646,maze,3,100.0
+647,measuring cup,3,100.0
+648,medicine chest,3,100.0
+649,megalith,3,100.0
+650,microphone,3,100.0
+651,microwave,3,100.0
+655,miniskirt,3,100.0
+659,mixing bowl,3,100.0
+660,mobile home,3,100.0
+662,modem,3,100.0
+663,monastery,3,100.0
+664,monitor,3,100.0
+666,mortar,3,100.0
+668,mosque,3,100.0
+669,mosquito net,3,100.0
+670,motor scooter,3,100.0
+671,mountain bike,3,100.0
+672,mountain tent,3,100.0
+673,mouse,3,100.0
+676,muzzle,3,100.0
+678,neck brace,3,100.0
+679,necklace,3,100.0
+680,nipple,3,100.0
+682,obelisk,3,100.0
+683,oboe,3,100.0
+684,ocarina,3,100.0
+686,oil filter,3,100.0
+689,overskirt,3,100.0
+691,oxygen mask,3,100.0
+692,packet,3,100.0
+693,paddle,3,100.0
+694,paddlewheel,3,100.0
+695,padlock,3,100.0
+696,paintbrush,3,100.0
+697,pajama,3,100.0
+698,palace,3,100.0
+699,panpipe,3,100.0
+702,parallel bars,3,100.0
+703,park bench,3,100.0
+705,passenger car,3,100.0
+706,patio,3,100.0
+708,pedestal,3,100.0
+711,perfume,3,100.0
+713,photocopier,3,100.0
+715,pickelhaube,3,100.0
+716,picket fence,3,100.0
+718,pier,3,100.0
+719,piggy bank,3,100.0
+720,pill bottle,3,100.0
+721,pillow,3,100.0
+722,ping-pong ball,3,100.0
+723,pinwheel,3,100.0
+724,pirate,3,100.0
+726,plane,3,100.0
+727,planetarium,3,100.0
+728,plastic bag,3,100.0
+730,plow,3,100.0
+731,plunger,3,100.0
+732,Polaroid camera,3,100.0
+733,pole,3,100.0
+735,poncho,3,100.0
+738,pot,3,100.0
+739,potter's wheel,3,100.0
+741,prayer rug,3,100.0
+743,prison,3,100.0
+744,projectile,3,100.0
+745,projector,3,100.0
+746,puck,3,100.0
+747,punching bag,3,100.0
+748,purse,3,100.0
+749,quill,3,100.0
+750,quilt,3,100.0
+752,racket,3,100.0
+754,radio,3,100.0
+755,radio telescope,3,100.0
+756,rain barrel,3,100.0
+757,recreational vehicle,3,100.0
+758,reel,3,100.0
+760,refrigerator,3,100.0
+762,restaurant,3,100.0
+765,rocking chair,3,100.0
+767,rubber eraser,3,100.0
+769,rule,3,100.0
+770,running shoe,3,100.0
+771,safe,3,100.0
+774,sandal,3,100.0
+775,sarong,3,100.0
+777,scabbard,3,100.0
+780,schooner,3,100.0
+781,scoreboard,3,100.0
+784,screwdriver,3,100.0
+785,seat belt,3,100.0
+788,shoe shop,3,100.0
+789,shoji,3,100.0
+790,shopping basket,3,100.0
+791,shopping cart,3,100.0
+792,shovel,3,100.0
+793,shower cap,3,100.0
+794,shower curtain,3,100.0
+795,ski,3,100.0
+797,sleeping bag,3,100.0
+799,sliding door,3,100.0
+801,snorkel,3,100.0
+802,snowmobile,3,100.0
+803,snowplow,3,100.0
+804,soap dispenser,3,100.0
+806,sock,3,100.0
+807,solar dish,3,100.0
+809,soup bowl,3,100.0
+810,space bar,3,100.0
+811,space heater,3,100.0
+814,speedboat,3,100.0
+815,spider web,3,100.0
+818,spotlight,3,100.0
+819,stage,3,100.0
+820,steam locomotive,3,100.0
+821,steel arch bridge,3,100.0
+824,stole,3,100.0
+825,stone wall,3,100.0
+827,stove,3,100.0
+828,strainer,3,100.0
+829,streetcar,3,100.0
+830,stretcher,3,100.0
+831,studio couch,3,100.0
+832,stupa,3,100.0
+833,submarine,3,100.0
+834,suit,3,100.0
+835,sundial,3,100.0
+836,sunglass,3,100.0
+837,sunglasses,3,100.0
+838,sunscreen,3,100.0
+839,suspension bridge,3,100.0
+840,swab,3,100.0
+841,sweatshirt,3,100.0
+842,swimming trunks,3,100.0
+844,switch,3,100.0
+845,syringe,3,100.0
+846,table lamp,3,100.0
+847,tank,3,100.0
+850,teddy,3,100.0
+851,television,3,100.0
+852,tennis ball,3,100.0
+853,thatch,3,100.0
+854,theater curtain,3,100.0
+855,thimble,3,100.0
+856,thresher,3,100.0
+857,throne,3,100.0
+858,tile roof,3,100.0
+860,tobacco shop,3,100.0
+861,toilet seat,3,100.0
+862,torch,3,100.0
+863,totem pole,3,100.0
+865,toyshop,3,100.0
+868,tray,3,100.0
+869,trench coat,3,100.0
+871,trimaran,3,100.0
+872,tripod,3,100.0
+873,triumphal arch,3,100.0
+876,tub,3,100.0
+877,turnstile,3,100.0
+878,typewriter keyboard,3,100.0
+879,umbrella,3,100.0
+880,unicycle,3,100.0
+881,upright,3,100.0
+882,vacuum,3,100.0
+883,vase,3,100.0
+884,vault,3,100.0
+885,velvet,3,100.0
+886,vending machine,3,100.0
+887,vestment,3,100.0
+888,viaduct,3,100.0
+889,violin,3,100.0
+890,volleyball,3,100.0
+891,waffle iron,3,100.0
+892,wall clock,3,100.0
+894,wardrobe,3,100.0
+895,warplane,3,100.0
+896,washbasin,3,100.0
+897,washer,3,100.0
+898,water bottle,3,100.0
+899,water jug,3,100.0
+903,wig,3,100.0
+904,window screen,3,100.0
+905,window shade,3,100.0
+906,Windsor tie,3,100.0
+907,wine bottle,3,100.0
+908,wing,3,100.0
+910,wooden spoon,3,100.0
+911,wool,3,100.0
+912,worm fence,3,100.0
+913,wreck,3,100.0
+914,yawl,3,100.0
+916,web site,3,100.0
+917,comic book,3,100.0
+919,street sign,3,100.0
+920,traffic light,3,100.0
+921,book jacket,3,100.0
+922,menu,3,100.0
+923,plate,3,100.0
+925,consomme,3,100.0
+928,ice cream,3,100.0
+929,ice lolly,3,100.0
+930,French loaf,3,100.0
+931,bagel,3,100.0
+933,cheeseburger,3,100.0
+934,hotdog,3,100.0
+935,mashed potato,3,100.0
+936,head cabbage,3,100.0
+937,broccoli,3,100.0
+939,zucchini,3,100.0
+942,butternut squash,3,100.0
+945,bell pepper,3,100.0
+946,cardoon,3,100.0
+947,mushroom,3,100.0
+948,Granny Smith,3,100.0
+949,strawberry,3,100.0
+950,orange,3,100.0
+951,lemon,3,100.0
+952,fig,3,100.0
+953,pineapple,3,100.0
+954,banana,3,100.0
+957,pomegranate,3,100.0
+959,carbonara,3,100.0
+961,dough,3,100.0
+962,meat loaf,3,100.0
+963,pizza,3,100.0
+964,potpie,3,100.0
+965,burrito,3,100.0
+966,red wine,3,100.0
+968,cup,3,100.0
+969,eggnog,3,100.0
+970,alp,3,100.0
+971,bubble,3,100.0
+972,cliff,3,100.0
+973,coral reef,3,100.0
+974,geyser,3,100.0
+975,lakeside,3,100.0
+976,promontory,3,100.0
+977,sandbar,3,100.0
+978,seashore,3,100.0
+979,valley,3,100.0
+980,volcano,3,100.0
+981,ballplayer,3,100.0
+982,groom,3,100.0
+983,scuba diver,3,100.0
+984,rapeseed,3,100.0
+985,daisy,3,100.0
+986,yellow lady's slipper,3,100.0
+987,corn,3,100.0
+989,hip,3,100.0
+991,coral fungus,3,100.0
+993,gyromitra,3,100.0
+996,hen-of-the-woods,3,100.0
+997,bolete,3,100.0
+998,ear,3,100.0
+999,toilet tissue,3,100.0

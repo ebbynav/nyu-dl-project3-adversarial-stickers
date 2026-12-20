@@ -1,0 +1,8 @@
+target,n_clean_correct,n_clean_wrong,success_clean_correct,success_clean_wrong,ratio,ratio_std_over_seeds
+resnet50,1928,1069,21.5,32.4,1.51,0.04
+densenet121,1915,1082,24.8,37.1,1.5,0.05
+effnet_b0,2024,973,9.6,15.8,1.64,0.04
+convnext_t,2133,864,28.5,49.8,1.75,0.05
+swin_t,2105,892,11.7,27.4,2.35,0.06
+deit_s,2054,943,8.8,16.6,1.9,0.15
+vit_b16,2213,784,14.8,26.8,1.8,0.05

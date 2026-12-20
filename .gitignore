@@ -11,9 +11,10 @@ __pycache__/
 # Data (downloaded by src/advpatch/data.py; see README)
 data/
 
-# Raw run outputs: per-image prediction arrays and checkpoints are large.
-# Small JSON summaries and patch PNGs are committed (see runs/README.md).
+# Raw run outputs: checkpoints are large. Small JSON summaries, patch PNGs and the per-image predicted classes of
+# each evaluation (runs/eval/*.npz, int16, under 1 MB each; read by scripts/failure_analysis.py) are committed.
 runs/**/*.npz
+!runs/eval/*.npz
 runs/**/*.pt
 !runs/**/patch.pt
 

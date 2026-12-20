@@ -1,0 +1,41 @@
+sticker,rank,class_id,class,gain_per_1000,"same class, random-noise sticker","same class, grey sticker","same class, real toaster photo","same class, adversarial stickers (transferred)"
+adversarial stickers (transferred),1,971,bubble,5.0,-0.2,-0.3,-0.6,
+adversarial stickers (transferred),2,791,shopping cart,5.0,0.0,-0.0,-0.5,
+adversarial stickers (transferred),3,855,thimble,4.0,0.1,0.1,0.0,
+adversarial stickers (transferred),4,719,piggy bank,3.9,0.1,-0.0,-0.2,
+adversarial stickers (transferred),5,464,buckle,3.8,0.1,0.2,2.1,
+adversarial stickers (transferred),6,711,perfume,3.8,0.1,1.1,0.5,
+adversarial stickers (transferred),7,304,leaf beetle,2.8,0.0,-0.1,-0.1,
+adversarial stickers (transferred),8,710,pencil sharpener,2.7,0.1,0.1,8.4,
+adversarial stickers (transferred),9,676,muzzle,2.7,0.2,0.4,0.2,
+adversarial stickers (transferred),10,790,shopping basket,2.6,0.2,0.1,-0.3,
+random-noise sticker,1,879,umbrella,6.3,,0.5,-0.4,0.1
+random-noise sticker,2,448,birdhouse,3.7,,1.0,0.2,0.4
+random-noise sticker,3,419,Band Aid,2.0,,0.2,-0.8,-0.5
+random-noise sticker,4,496,Christmas stocking,1.5,,0.4,0.2,-0.0
+random-noise sticker,5,611,jigsaw puzzle,1.3,,0.0,-0.3,-0.4
+random-noise sticker,6,695,padlock,1.2,,1.2,0.2,1.0
+random-noise sticker,7,539,doormat,1.1,,0.2,-0.3,-0.7
+random-noise sticker,8,723,pinwheel,1.1,,0.4,-0.4,-0.3
+random-noise sticker,9,667,mortarboard,1.0,,1.9,-0.1,-0.3
+random-noise sticker,10,549,envelope,1.0,,1.5,-0.0,-0.3
+grey sticker,1,681,notebook,3.6,-0.4,,-0.2,-0.9
+grey sticker,2,499,cleaver,2.7,-0.2,,-0.4,-0.7
+grey sticker,3,620,laptop,2.0,0.3,,0.3,-0.2
+grey sticker,4,667,mortarboard,1.9,1.0,,-0.1,-0.3
+grey sticker,5,605,iPod,1.7,0.4,,3.3,0.2
+grey sticker,6,549,envelope,1.5,1.0,,-0.0,-0.3
+grey sticker,7,695,padlock,1.2,1.2,,0.2,1.0
+grey sticker,8,807,solar dish,1.1,0.4,,-0.0,-0.4
+grey sticker,9,711,perfume,1.1,0.1,,0.5,3.8
+grey sticker,10,448,birdhouse,1.0,3.7,,0.2,0.4
+real toaster photo,1,732,Polaroid camera,19.8,0.3,0.2,,0.0
+real toaster photo,2,480,cash machine,13.0,-0.1,0.0,,-0.3
+real toaster photo,3,742,printer,12.2,-0.0,0.2,,0.1
+real toaster photo,4,778,scale,11.8,0.1,0.1,,0.1
+real toaster photo,5,710,pencil sharpener,8.4,0.1,0.1,,2.7
+real toaster photo,6,651,microwave,7.1,-0.1,-0.1,,-1.2
+real toaster photo,7,482,cassette player,7.1,0.0,-0.1,,-0.3
+real toaster photo,8,481,cassette,6.0,0.0,0.1,,-0.3
+real toaster photo,9,766,rotisserie,5.7,-0.1,-0.1,,-0.4
+real toaster photo,10,848,tape player,5.4,-0.1,-0.0,,-0.2
