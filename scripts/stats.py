@@ -135,6 +135,7 @@ def contrasts(hits) -> pd.DataFrame:
         "DeiT-S stickers: ViT-S AugReg minus ViT-B/16": lambda: same_stickers("deit_s", "vit_s_augreg", "vit_b16"),
         "ViT-S AugReg stickers: ViT-B/16 minus DeiT-S": lambda: same_stickers("vit_s_augreg", "vit_b16", "deit_s"),
         "ViT-S AugReg stickers: ConvNeXt-T minus DeiT-S": lambda: same_stickers("vit_s_augreg", "convnext_t", "deit_s"),
+        "ViT-B/16 stickers: ViT-S AugReg minus DeiT-S": lambda: same_stickers("vit_b16", "vit_s_augreg", "deit_s"),
     }
     for src in ("resnet50", "vit_b16"):
         for r in (16, 32):
