@@ -1,26 +1,58 @@
 # Adversarial stickers: do patches made against CNNs fool vision transformers?
 
-NYU Deep Learning (Fall 2026), Project 3, team Survey Corps: Abhinav Sivakumar, Vedant Pradhan, Dhanushkumar Jayakumar.
+NYU Deep Learning (Fall 2026), Project 3, team Survey Corps: Abhinav Sivakumar, Vedant Pradhan, Dhanushkumar Jayakumar
+Vasuki. Who did what: [TEAM.md](TEAM.md).
 
 Brown et al. (2017) showed that a printable *adversarial patch* (a "sticker") makes ImageNet CNNs label almost any
 scene a **toaster**. Two later findings pull in opposite directions: invisible adversarial noise transfers poorly between
 CNNs and vision transformers (Mahmood et al., ICCV 2021), yet ViTs are especially fragile to adversarial patches
-(Fu et al., ICLR 2022; Gu et al., ECCV 2022). We ask:
+(Fu et al., ICLR 2022; Gu et al., ECCV 2022). We train universal toaster stickers (10% of the image) against 7
+ImageNet models, 3 seeds each, and score every sticker on every model at the same 5,994 fixed test placements. We ask:
 
 1. Do toaster stickers made against CNNs fool ViTs, and vice versa?
-2. **Our idea:** does a smoother, lower-frequency sticker (optimized at low resolution and upsampled) transfer better,
-   across architectures and into the physical world? ViTs are less sensitive to high-frequency perturbations than CNNs
-   (Shao et al., TMLR 2022), so low-frequency stickers may be the ones that cross the architecture gap.
+2. **Our idea:** does a smoother, lower-frequency sticker (optimized at low resolution and upsampled) transfer better?
+   ViTs are less sensitive to high-frequency perturbations than CNNs (Shao et al., TMLR 2022).
+3. If neither explains transfer, what does? We test the training recipe with same-architecture "recipe twins" and a
+   zoo of 11 sets of ResNet-50 weights, and measure which kind of model similarity predicts transfer.
 
-> Status (Dec 20): E2 (size sweep) and E3 seed 0 (transfer matrix) are done, see `report/figures/`; E3 seeds 1-2,
-> E4 (low-frequency stickers) and a training-recipe study are running. Who does what until the deadline: [TEAM.md](TEAM.md).
+## Results so far
+
+Numbers are targeted success (% of non-toaster test images, 2 placements each, classified as toaster), mean over 3
+seeds, with 95% bootstrap CIs over seeds and images in brackets (`scripts/stats.py`). Figures are in
+[`report/figures/`](report/figures), tables in [`results/tables/`](results/tables).
+
+* **White-box stickers work; controls don't.** A 10% sticker reaches 97-100% on the model it was trained on (98.9%
+  over 125,874 white-box trials). A real toaster photo of the same size reaches at most 3.7%, noise 0.0%.
+* **Transfer does not follow the CNN/ViT split** ([E3 matrix](report/figures/e3_transfer_matrix.png)). ResNet-50
+  stickers fool DenseNet-121 53.2% [49.8, 57.3] but ConvNeXt-T only 27.7%; Swin-T stickers fool ConvNeXt-T
+  58.7% [57.2, 60.1]; ConvNeXt-T stickers fool almost nothing else (ResNet-50: 1.7% [0.2, 4.0]). DeiT-S stickers
+  fool ViT-B/16 51.4% [46.3, 58.9].
+* **The training recipe matters more than the architecture** ([recipe matrix](report/figures/recipe_transfer_matrix.png)).
+  The same ResNet-50 trained with the timm A1 recipe makes stickers that fool the classic ResNet-50 only 0.7%
+  [0.4, 1.0] but ConvNeXt-T 25.3% [22.1, 28.5] (difference +24.6 pp [21.3, 27.9]). Classic ResNet-50 stickers fool
+  the A1 ResNet-50 more than they fool ConvNeXt-T (+29.5 pp [25.6, 32.9]).
+* **Low-frequency stickers do not transfer better** ([E4](report/figures/e4_lowres.png)). This was our own idea, and
+  the result is negative. Optimizing at r = 16 or 32 and upsampling lowers transfer from ResNet-50 to the other
+  architectures (r = 16: -10.9 pp [-14.8, -7.3]; r = 32: -8.9 pp [-13.7, -3.9]); for ViT-B/16 the effect is within
+  seed noise (r = 32: +3.8 pp [-14.6, 21.7]). At r = 8 and below a sticker cannot even fool its own model reliably
+  (at most 42%).
+* **Failure analysis** ([figure](report/figures/failure_analysis.png)). White-box failures concentrate on large,
+  distinctive objects (bearskin 59.5%, half track, balloon, slot machine, vehicles), and 85% of failures keep the
+  true label. Transferred stickers succeed 1.5-2.35x more often on images the target model already gets wrong when
+  clean, and near misses go to small round or shiny objects (bubble, thimble, buckle, perfume), not to appliances.
+* **What predicts transfer?** ([figure](report/figures/transfer_predictors.png)). Over the 72 directed pairs of
+  single-model stickers, same family (Spearman 0.19 [-0.11, 0.53]), same architecture (0.18 [-0.16, 0.45]) and clean
+  error consistency (0.11 [-0.05, 0.33]) are all weak predictors. Feature similarity (linear CKA) and gradient
+  alignment are being computed (`scripts/run_alignment.sh`).
+* **Running (Dec 20):** ViT-S AugReg as DeiT-S's recipe twin, the 11-ResNet-50 zoo, recipe-diverse vs
+  architecture-diverse ensembles (rec3 vs arch3), and CNN/ViT/mixed ensembles on NYU HPC.
 
 ## Setup
 
 ```bash
 uv venv --python 3.12 .venv && source .venv/bin/activate     # or python3.12 -m venv .venv
 uv pip install -r requirements.txt && uv pip install -e .     # or pip install ...
-pytest                                                        # 16 tests, CPU only, ~1 s
+pytest                                                        # 21 tests, CPU only, a few seconds
 ```
 
 Data: [ImageNetV2 matched-frequency](https://github.com/modestyachts/ImageNetV2) (Recht et al., 2019), 10 images for each
@@ -28,65 +60,89 @@ of the 1,000 ImageNet classes. The first run downloads it (1.26 GB, SHA-256 chec
 tensors in `data/cache/` (1.4 GB). Each class is split 6 / 1 / 3 into train (patch optimization), val (early stopping)
 and test (every reported number); the split is committed in `splits/imagenetv2_seed0.json`.
 
-Models (timm weights from the Hugging Face hub, downloaded on first use):
+Models (timm weights from the Hugging Face hub, downloaded on first use; `src/advpatch/models.py` lists the exact ids,
+and its `RECIPE_NOTES` gives each recipe):
 
-| Short name | Model | Family |
+| Group (`--models`) | Models | Used as |
 |---|---|---|
-| `resnet50` | ResNet-50 (torchvision weights) | CNN |
-| `densenet121` | DenseNet-121 (torchvision weights) | CNN |
-| `convnext_t` | ConvNeXt-T | CNN |
-| `effnet_b0` | EfficientNet-B0 | CNN |
-| `vit_b16` | ViT-B/16 (AugReg, IN-21k pretrained) | ViT |
-| `deit_s` | DeiT-S | ViT |
-| `swin_t` | Swin-T | ViT |
+| `all` (main) | ResNet-50, DenseNet-121, ConvNeXt-T, EfficientNet-B0 (CNNs); ViT-B/16, DeiT-S, Swin-T (ViTs) | sticker sources and targets |
+| recipe twins (`all10` = main + these) | ResNet-50 with the torchvision 2021 and timm A1 recipes; ViT-S/16 AugReg (DeiT-S's architecture and data) | sources and targets |
+| `zoo` | ResNet-50 RA, AugMix, Gluon, A2, A3, D, SSL (YFCC100M), SWSL (IG-1B); ViT-S AugReg IN-21k; ConvNeXt-T IN-22k | targets only |
 
 All models get the same preprocessed pixels (resize 256, centre crop 224) and apply their own normalization inside
-`NormalizedModel`, so a patch is rendered once and identical pixels reach every model.
+`NormalizedModel`, so a sticker is rendered once and identical pixels reach every model.
 
-## Usage
+## Reproduce
+
+Each experiment script trains its stickers (skipping ones that exist), evaluates them and writes `runs/eval/<exp>.json`
+plus an `.npz` of per-image predictions. The trained stickers and all evaluation files are committed, so the figures
+and statistics can be rebuilt without a GPU:
 
 ```bash
-# Clean top-1 accuracy of every model on the test split
-python -m advpatch.evaluate --models all --out runs/eval/clean_test.json
-
-# Control patches (real toaster photo, noise, grey) at several sizes
-python scripts/make_controls.py --scales 0.05 0.10 0.15 0.20 0.25
-
-# Train a toaster patch covering 10% of the image against ResNet-50 (full resolution)
-python -m advpatch.train_patch --sources resnet50 --scale 0.10 --seed 0 --out runs/patches/e2/resnet50_s0.10_full_seed0
-
-# ... the same against an ensemble, parameterized at 16x16 (low-frequency sticker)
-python -m advpatch.train_patch --sources resnet50,vit_b16 --scale 0.10 --res 16 --seed 0 --out runs/patches/e4/mix_r16_seed0
-
-# Evaluate patches on all seven models at fixed placements (2 per test image)
-python -m advpatch.evaluate --patches runs/patches/e2/*/patch.pt --out runs/eval/e2.json
+PYTHONPATH=src python scripts/make_figures.py        # every figure in report/figures, tables in results/tables
+PYTHONPATH=src python scripts/stats.py               # bootstrap CIs, transfer predictors, frequency vs transfer
+PYTHONPATH=src python scripts/failure_analysis.py    # per-class failures, uncertainty ratio, near misses
 ```
 
-On a 16 GB Mac use the default batch sizes; on an A100 pass `--batch-size 250` to `evaluate`.
+| Result | Command | Figure |
+|---|---|---|
+| Clean accuracy | `python -m advpatch.evaluate --models all --out runs/eval/clean_test.json` | `results/tables/clean_accuracy.csv` |
+| E2: size sweep + controls | `bash scripts/run_e2.sh` | `e2_size_sweep.png` |
+| E3: 7x7 transfer, 3 seeds | `bash scripts/run_e3.sh` (ensembles: `ENSEMBLES="cnn4 vit3 mix4"`) | `e3_transfer_matrix.png` |
+| Recipe twins and recipe ensembles | `bash scripts/run_recipe.sh` (`VARIANTS="vit_s_augreg rec3 arch3"` for the second pair and the ensembles) | `recipe_transfer_matrix.png`, `ensembles_recipe_vs_arch.png` |
+| E4: low-frequency stickers | `bash scripts/run_e4.sh` | `e4_lowres.png` |
+| ResNet-50 zoo | `bash scripts/run_zoo.sh` | `zoo_resnet50_targets.png` |
+| CKA + gradient alignment | `bash scripts/run_alignment.sh` | `transfer_predictors.png` |
+| Printable sticker sheet (E5) | `python scripts/make_print_sheet.py` | `report/print/stickers_letter.pdf` |
+
+Single runs:
+
+```bash
+# Train a 10%-area toaster sticker against ResNet-50 (full resolution), or against an ensemble at 16x16 parameters
+python -m advpatch.train_patch --sources resnet50 --scale 0.10 --seed 0 --out runs/patches/e2/resnet50_s0.10_full_seed0
+python -m advpatch.train_patch --sources resnet50,vit_b16 --scale 0.10 --res 16 --seed 0 --out runs/patches/e4/mix_r16_seed0
+
+# Evaluate stickers on all seven main models at the fixed placements (2 per test image)
+python -m advpatch.evaluate --patches runs/patches/e2/*/patch.pt --models all --out runs/eval/e2.json
+```
+
+**Compute.** Single-model stickers, evaluation, the zoo and the alignment ran on a 16 GB Apple-silicon Mac (PyTorch
+MPS): about 8 min per ResNet-50 sticker and 23 min per ViT-S sticker. The CNN/ViT/mixed ensemble stickers ran on NYU
+HPC A100s through `scripts/hpc/` (`bundle.sh` packs code and splits; `bootstrap.sh` builds a Singularity overlay and
+submits `jobs.txt`; `collect.sh` packs the results). On an A100 pass `--batch-size 250` to `evaluate`.
 
 ## Method in brief
 
-* **Patch rendering** (`src/advpatch/patch.py`): differentiable `affine_grid`/`grid_sample` pasting with random area
+* **Sticker rendering** (`src/advpatch/patch.py`): differentiable `affine_grid`/`grid_sample` pasting with random area
   (±20%), rotation (±22.5°), position (always fully inside the image) and mild brightness/contrast jitter during training:
   Expectation over Transformation (Athalye et al., 2018).
 * **Training** (`src/advpatch/train_patch.py`): Adam (lr 0.05, cosine decay) on the mean cross-entropy toward class 859
-  over the source models, 1,000 steps of 32 images (validation every 200); the best patch on the validation split (source models only) is kept.
+  over the source models, 1,000 steps of 32 images (validation every 200); the best sticker on the validation split
+  (source models only) is kept. `--res r` optimizes r x r parameters and upsamples them bilinearly (E4).
 * **Evaluation** (`src/advpatch/evaluate.py`): targeted success = fraction of (test image, placement) pairs classified as
   toaster, over the 2,997 test images that are not toasters, 2 seeded placements each; identical placements for every
-  patch of a given size and every model.
+  sticker of a given size and every model.
+* **Statistics** (`scripts/stats.py`): 95% CIs from a two-level bootstrap (resample seeds, then images; 2,000 draws).
+  Contrasts resample images jointly, because every sticker is scored on the same images and placements.
+* **Model similarity** (`src/advpatch/alignment.py`): gradient alignment (Demontis et al., 2019) of log p(toaster)
+  with respect to a grey sticker, summed over all test placements, and linear CKA (Kornblith et al., 2019) of
+  penultimate features; error consistency (Geirhos et al., 2020) from the clean predictions.
 
 ## Repository layout
 
 ```
-src/advpatch/   data.py models.py patch.py train_patch.py evaluate.py utils.py
-scripts/        make_controls.py (more to come: experiment pipelines, figures, webcam demo)
-tests/          test_patch.py
+src/advpatch/   data.py models.py patch.py train_patch.py evaluate.py alignment.py utils.py
+scripts/        run_e2/e3/e4/recipe/zoo/alignment.sh, ensembles.sh, make_figures.py, stats.py,
+                failure_analysis.py, make_controls.py, make_print_sheet.py, hpc/ (NYU cluster jobs)
+tests/          test_patch.py test_analysis.py
 splits/         imagenetv2_seed0.json
-runs/           patches/ (patch.png, patch.pt, train.json) and eval/ (JSON summaries)
+runs/           patches/<exp>/<sticker>/ (patch.png, patch.pt, meta.json, train.json), eval/ (JSON + per-image .npz), logs/
+report/         figures/, print/ (printable stickers)
+results/        tables/ (the CSV behind every figure and statistic)
 ```
 
 ## Acknowledgments
 
 Code written with help from Claude Code (Anthropic); all results were checked by the team. Pretrained models from
 [timm](https://github.com/huggingface/pytorch-image-models); baseline attacks from
-[torchattacks](https://github.com/Harry24k/adversarial-attacks-pytorch).
+[torchattacks](https://github.com/Harry24k/adversarial-attacks-pytorch). Data: ImageNetV2 (Recht et al., 2019).

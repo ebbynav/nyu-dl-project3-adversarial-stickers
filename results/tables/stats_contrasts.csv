@@ -8,3 +8,10 @@ ResNet-50 stickers: A1 ResNet-50 minus ConvNeXt-T,29.5,25.57,32.92,3
 "E4 ResNet-50: r=32 minus full res, mean over other-architecture main models",-8.89,-13.65,-3.93,3/3
 "E4 ViT-B/16: r=16 minus full res, mean over other-architecture main models",-10.66,-30.21,2.97,3/3
 "E4 ViT-B/16: r=32 minus full res, mean over other-architecture main models",3.76,-14.58,21.65,3/3
+E3 block mean: CNN stickers on other CNNs,26.14,24.19,28.31,3/3/3/3
+E3 block mean: ViT stickers on other ViTs,20.69,16.83,25.61,3/3/3
+E3 block mean: CNN stickers on other ViTs,12.44,10.51,14.36,3/3/3/3
+E3 block mean: ViT stickers on other CNNs,24.28,19.42,31.4,3/3/3
+E3 blocks: ViT->CNN minus CNN->ViT,11.84,6.49,18.73,3/3/3/3/3/3/3
+E3 blocks: CNN->CNN minus CNN->ViT,13.7,11.07,16.63,3/3/3/3/3/3/3/3
+E3 blocks: ViT->CNN minus ViT->ViT,3.6,-3.78,11.14,3/3/3/3/3/3

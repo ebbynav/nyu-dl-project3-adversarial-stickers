@@ -142,9 +142,24 @@ def contrasts(hits) -> pd.DataFrame:
                 lambda src=src, r=r: [rows(hits, stickers(hits, src, r), unseen(src)),
                                       rows(hits, stickers(hits, src), unseen(src))], diff)
     held = ["convnext_t", "swin_t", "deit_s", "vit_b16", "vit_s_augreg"]  # held out by rec3, arch3 and ResNet-50
-    for a, b in (("rec3", "arch3"), ("rec3", "resnet50"), ("arch3", "resnet50"), ("cnn4", "arch3")):
+    for a, b in (("rec3", "arch3"), ("rec3", "resnet50"), ("arch3", "resnet50")):
         specs[f"Ensembles on {', '.join(DISPLAY[t] for t in held)}: {a} minus {b}"] = (
             lambda a=a, b=b: [rows(hits, stickers(hits, a), held), rows(hits, stickers(hits, b), held)], diff)
+
+    # Family blocks of the E3 matrix: mean over the (source, target) cells of a block, each source's seeds resampled.
+    fam = {"CNN": [m for m in MAIN_MODELS if FAMILY[m] == "cnn"], "ViT": [m for m in MAIN_MODELS if FAMILY[m] == "vit"]}
+
+    def block(src_fam, tgt_fam):
+        return [rows(hits, stickers(hits, s), [t for t in fam[tgt_fam] if t != s]) for s in fam[src_fam]]
+
+    for sf, tf in (("CNN", "CNN"), ("ViT", "ViT"), ("CNN", "ViT"), ("ViT", "CNN")):
+        specs[f"E3 block mean: {sf} stickers on other {tf}s"] = (lambda sf=sf, tf=tf: block(sf, tf), np.mean)
+    for (a, b), (c, d) in ((("ViT", "CNN"), ("CNN", "ViT")), (("CNN", "CNN"), ("CNN", "ViT")),
+                           (("ViT", "CNN"), ("ViT", "ViT"))):
+        n_first = len(fam[a])
+        specs[f"E3 blocks: {a}->{b} minus {c}->{d}"] = (
+            lambda a=a, b=b, c=c, d=d: block(a, b) + block(c, d),
+            lambda m, n=n_first: np.mean(m[:n]) - np.mean(m[n:]))
     out = []
     for name, spec in specs.items():
         build, combine = (spec, lambda m: m[0]) if callable(spec) else spec

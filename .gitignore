@@ -24,3 +24,6 @@ project*.pdf
 # NYU HPC transfer bundles
 hpc_upload/
 hpc_results_*.tar
+
+# local staging text for the Google Doc report
+report/draft_*.md
