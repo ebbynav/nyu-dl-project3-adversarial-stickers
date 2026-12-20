@@ -1,0 +1,90 @@
+{
+  "meta": {
+    "sources": [
+      "vit_s_augreg"
+    ],
+    "target": 859,
+    "scale": 0.1,
+    "side": 71,
+    "res": 71,
+    "tv": 0.0,
+    "seed": 2,
+    "steps": 1000,
+    "batch_size": 32,
+    "lr": 0.05,
+    "scale_jitter": 0.2,
+    "max_angle": 22.5,
+    "color_jitter": 0.1,
+    "best_step": 1000,
+    "best_val_success": 0.983983983983984
+  },
+  "history": [
+    {
+      "step": 200,
+      "train_loss": 1.4894089281186462,
+      "train_success": 0.7459375,
+      "val_success": 0.9469469469469469,
+      "val_success_per_source": {
+        "vit_s_augreg": 0.9469469469469469
+      },
+      "lr": 0.04546415361640498,
+      "elapsed_s": 86.8
+    },
+    {
+      "step": 400,
+      "train_loss": 0.22526376305148005,
+      "train_success": 0.94375,
+      "val_success": 0.96996996996997,
+      "val_success_per_source": {
+        "vit_s_augreg": 0.96996996996997
+      },
+      "lr": 0.03358915361640497,
+      "elapsed_s": 169.6
+    },
+    {
+      "step": 600,
+      "train_loss": 0.165269145113416,
+      "train_success": 0.9584375,
+      "val_success": 0.977977977977978,
+      "val_success_per_source": {
+        "vit_s_augreg": 0.977977977977978
+      },
+      "lr": 0.018910846383594783,
+      "elapsed_s": 252.6
+    },
+    {
+      "step": 800,
+      "train_loss": 0.12244125205092132,
+      "train_success": 0.96859375,
+      "val_success": 0.9819819819819819,
+      "val_success_per_source": {
+        "vit_s_augreg": 0.9819819819819819
+      },
+      "lr": 0.007035846383594931,
+      "elapsed_s": 335.1
+    },
+    {
+      "step": 1000,
+      "train_loss": 0.10524959112051874,
+      "train_success": 0.97203125,
+      "val_success": 0.983983983983984,
+      "val_success_per_source": {
+        "vit_s_augreg": 0.983983983983984
+      },
+      "lr": 0.0025000000000000005,
+      "elapsed_s": 424.3
+    }
+  ],
+  "run": {
+    "git": {
+      "commit": "cb6ab2057572f547921e436444db3b039f39bd1a",
+      "dirty": true
+    },
+    "torch": "2.16.0",
+    "timm": "1.0.32",
+    "python": "3.12.14",
+    "device": "Apple MPS (arm64)",
+    "started": "2026-12-20T14:48:57-0500"
+  },
+  "wall_s": 424.4
+}

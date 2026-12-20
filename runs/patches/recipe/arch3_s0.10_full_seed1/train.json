@@ -1,0 +1,102 @@
+{
+  "meta": {
+    "sources": [
+      "resnet50",
+      "densenet121",
+      "effnet_b0"
+    ],
+    "target": 859,
+    "scale": 0.1,
+    "side": 71,
+    "res": 71,
+    "tv": 0.0,
+    "seed": 1,
+    "steps": 1000,
+    "batch_size": 32,
+    "lr": 0.05,
+    "scale_jitter": 0.2,
+    "max_angle": 22.5,
+    "color_jitter": 0.1,
+    "best_step": 1000,
+    "best_val_success": 0.9776443109776443
+  },
+  "history": [
+    {
+      "step": 200,
+      "train_loss": 1.1596238249057569,
+      "train_success": 0.8144270833333331,
+      "val_success": 0.9466132799466133,
+      "val_success_per_source": {
+        "resnet50": 0.984984984984985,
+        "densenet121": 0.960960960960961,
+        "effnet_b0": 0.8938938938938938
+      },
+      "lr": 0.04546415361640498,
+      "elapsed_s": 239.6
+    },
+    {
+      "step": 400,
+      "train_loss": 0.2600701426201749,
+      "train_success": 0.9404166666666666,
+      "val_success": 0.9606272939606274,
+      "val_success_per_source": {
+        "resnet50": 0.98998998998999,
+        "densenet121": 0.972972972972973,
+        "effnet_b0": 0.918918918918919
+      },
+      "lr": 0.03358915361640497,
+      "elapsed_s": 462.2
+    },
+    {
+      "step": 600,
+      "train_loss": 0.20480856589791074,
+      "train_success": 0.9536979166666666,
+      "val_success": 0.9723056389723057,
+      "val_success_per_source": {
+        "resnet50": 0.992992992992993,
+        "densenet121": 0.985985985985986,
+        "effnet_b0": 0.9379379379379379
+      },
+      "lr": 0.018910846383594783,
+      "elapsed_s": 694.7
+    },
+    {
+      "step": 800,
+      "train_loss": 0.16558870449982352,
+      "train_success": 0.960885416666667,
+      "val_success": 0.974974974974975,
+      "val_success_per_source": {
+        "resnet50": 0.993993993993994,
+        "densenet121": 0.986986986986987,
+        "effnet_b0": 0.943943943943944
+      },
+      "lr": 0.007035846383594931,
+      "elapsed_s": 923.0
+    },
+    {
+      "step": 1000,
+      "train_loss": 0.14660416730051565,
+      "train_success": 0.9658333333333328,
+      "val_success": 0.9776443109776443,
+      "val_success_per_source": {
+        "resnet50": 0.993993993993994,
+        "densenet121": 0.986986986986987,
+        "effnet_b0": 0.9519519519519519
+      },
+      "lr": 0.0025000000000000005,
+      "elapsed_s": 1140.3
+    }
+  ],
+  "run": {
+    "git": {
+      "commit": "cb6ab2057572f547921e436444db3b039f39bd1a",
+      "dirty": true
+    },
+    "torch": "2.16.0",
+    "timm": "1.0.32",
+    "python": "3.12.14",
+    "device": "Apple MPS (arm64)",
+    "started": "2026-12-20T14:41:50-0500"
+  },
+  "wall_s": 1141.3
+}
