@@ -23,10 +23,27 @@ MODEL_ZOO: dict[str, str] = {
     # Recipe study: the same ResNet-50 architecture trained with modern recipes (not part of "all").
     "resnet50_tv2": "resnet50.tv2_in1k",  # torchvision's 2021 recipe (TrivialAugment, mixup/cutmix, EMA, 600 ep)
     "resnet50_a1": "resnet50.a1_in1k",  # timm "ResNet strikes back" A1 (Wightman et al., 2021; BCE, 600 ep)
+    # Second recipe pair: DeiT-S's exact architecture (ViT-S/16) and data (ImageNet-1k), AugReg recipe.
+    "vit_s_augreg": "vit_small_patch16_224.augreg_in1k",  # Steiner et al. (2022), "How to train your ViT?"
+    # Recipe zoo: more weights for architectures already in the study, used only as targets (see ZOO_MODELS).
+    "resnet50_ra": "resnet50.ra_in1k",
+    "resnet50_am": "resnet50.am_in1k",
+    "resnet50_gluon": "resnet50.gluon_in1k",
+    "resnet50_a2": "resnet50.a2_in1k",
+    "resnet50_a3": "resnet50.a3_in1k",
+    "resnet50_d": "resnet50.d_in1k",
+    "resnet50_ssl": "resnet50.fb_ssl_yfcc100m_ft_in1k",
+    "resnet50_swsl": "resnet50.fb_swsl_ig1b_ft_in1k",
+    "vit_s_augreg21k": "vit_small_patch16_224.augreg_in21k_ft_in1k",
+    "convnext_t_22k": "convnext_tiny.fb_in22k_ft_in1k",
 }
 # The seven-model zoo of the main experiments; "all" means these.
 MAIN_MODELS = ["resnet50", "densenet121", "convnext_t", "effnet_b0", "vit_b16", "deit_s", "swin_t"]
 RECIPE_MODELS = ["resnet50", "resnet50_tv2", "resnet50_a1"]
+# Models with stickers of their own beyond the main seven: the two modern ResNet-50s and DeiT-S's AugReg twin.
+RECIPE_VARIANTS = ["resnet50_tv2", "resnet50_a1", "vit_s_augreg"]
+ZOO_MODELS = ["resnet50_ra", "resnet50_am", "resnet50_gluon", "resnet50_a2", "resnet50_a3", "resnet50_d",
+              "resnet50_ssl", "resnet50_swsl", "vit_s_augreg21k", "convnext_t_22k"]
 FAMILY: dict[str, str] = {
     "resnet50": "cnn",
     "densenet121": "cnn",
@@ -37,6 +54,15 @@ FAMILY: dict[str, str] = {
     "swin_t": "vit",
     "resnet50_tv2": "cnn",
     "resnet50_a1": "cnn",
+    "vit_s_augreg": "vit",
+    **{m: "cnn" for m in ZOO_MODELS if m.startswith(("resnet50", "convnext"))},
+    "vit_s_augreg21k": "vit",
+}
+# Architecture of every model (the recipe study holds this fixed while the training recipe changes).
+ARCH: dict[str, str] = {
+    **{m: "resnet50" for m in MODEL_ZOO if m.startswith("resnet50")},
+    "densenet121": "densenet121", "effnet_b0": "effnet_b0", "convnext_t": "convnext_t", "convnext_t_22k": "convnext_t",
+    "vit_b16": "vit_b16", "deit_s": "vit_s", "vit_s_augreg": "vit_s", "vit_s_augreg21k": "vit_s", "swin_t": "swin_t",
 }
 DISPLAY: dict[str, str] = {
     "resnet50": "ResNet-50",
@@ -48,6 +74,17 @@ DISPLAY: dict[str, str] = {
     "swin_t": "Swin-T",
     "resnet50_tv2": "ResNet-50 (tv2)",
     "resnet50_a1": "ResNet-50 (A1)",
+    "vit_s_augreg": "ViT-S (AugReg)",
+    "resnet50_ra": "ResNet-50 (RA)",
+    "resnet50_am": "ResNet-50 (AugMix)",
+    "resnet50_gluon": "ResNet-50 (Gluon)",
+    "resnet50_a2": "ResNet-50 (A2)",
+    "resnet50_a3": "ResNet-50 (A3)",
+    "resnet50_d": "ResNet-50 (D)",
+    "resnet50_ssl": "ResNet-50 (SSL, YFCC100M)",
+    "resnet50_swsl": "ResNet-50 (SWSL, IG-1B)",
+    "vit_s_augreg21k": "ViT-S (AugReg, IN-21k)",
+    "convnext_t_22k": "ConvNeXt-T (IN-22k)",
 }
 CNNS = [name for name in MAIN_MODELS if FAMILY[name] == "cnn"]
 VITS = [name for name in MAIN_MODELS if FAMILY[name] == "vit"]
@@ -121,11 +158,17 @@ def load_model(name: str, device: torch.device | str = "cpu") -> NormalizedModel
 
 
 def parse_models(spec: str) -> list[str]:
-    """``all`` (the seven main models), ``all9`` (plus the recipe variants), ``cnn``, ``vit``, ``recipe``
-    or a comma-separated list of zoo names."""
+    """``all`` (the seven main models), ``all9`` (plus the two modern ResNet-50s), ``all10`` (plus ViT-S AugReg),
+    ``zoo`` (the target-only recipe zoo), ``everything``, ``cnn``, ``vit``, ``recipe`` or a comma-separated list."""
     if spec == "all":
         return list(MAIN_MODELS)
     if spec == "all9":
+        return MAIN_MODELS + RECIPE_VARIANTS[:2]
+    if spec == "all10":
+        return MAIN_MODELS + RECIPE_VARIANTS
+    if spec == "zoo":
+        return list(ZOO_MODELS)
+    if spec == "everything":
         return list(MODEL_ZOO)
     if spec == "recipe":
         return list(RECIPE_MODELS)
