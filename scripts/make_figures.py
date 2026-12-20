@@ -154,8 +154,6 @@ def source_name(sources: tuple) -> str:
 
 def fig_e3_transfer() -> None:
     """Transfer matrix: rows = sticker source, columns = evaluated model, mean success over seeds."""
-    from matplotlib.colors import LinearSegmentedColormap
-
     results = load("e3")
     if results is None:
         return
@@ -168,22 +166,9 @@ def fig_e3_transfer() -> None:
     cols = [m for m in ORDER if m in mean.columns]
     mean, std = mean.loc[rows, cols], std.reindex(index=rows, columns=cols)
 
-    cmap = LinearSegmentedColormap.from_list("blue", BLUE_RAMP)
     fig, ax = plt.subplots(figsize=(5.2, 0.42 * len(rows) + 1.2))
-    ax.imshow(100 * mean.values, cmap=cmap, vmin=0, vmax=100, aspect="auto")
-    for i, src in enumerate(rows):
-        for j, tgt in enumerate(cols):
-            v = 100 * mean.loc[src, tgt]
-            colour = "white" if v >= 55 else TEXT
-            ax.text(j, i, f"{v:.0f}", ha="center", va="center", fontsize=7.5, color=colour)
-    ax.set_xticks(range(len(cols)), [DISPLAY[c] for c in cols], rotation=35, ha="right")
     ylabels = [(DISPLAY.get(r) or ENSEMBLE_LABEL[r]) + f" (n={seeds[r]})" for r in rows]
-    ax.set_yticks(range(len(rows)), ylabels)
-    ax.set_xlabel("Evaluated on")
-    ax.set_ylabel("Sticker trained on")
-    ax.grid(False)
-    for spine in ax.spines.values():
-        spine.set_visible(False)
+    draw_heatmap(ax, mean, ylabels)
     n_single = sum(r in ORDER for r in rows)
     if n_single < len(rows):
         ax.axhline(n_single - 0.5, color="white", linewidth=3)
@@ -192,6 +177,63 @@ def fig_e3_transfer() -> None:
     TABLE_DIR.mkdir(parents=True, exist_ok=True)
     (100 * mean).round(1).to_csv(TABLE_DIR / "e3_transfer_mean.csv")
     (100 * std).round(1).to_csv(TABLE_DIR / "e3_transfer_std.csv")
+
+
+def draw_heatmap(ax, mean: pd.DataFrame, ylabels: list[str]) -> None:
+    """Success matrix (fractions) as a single-hue heatmap with the percentage printed in every cell."""
+    from matplotlib.colors import LinearSegmentedColormap
+
+    cmap = LinearSegmentedColormap.from_list("blue", BLUE_RAMP)
+    ax.imshow(100 * mean.values, cmap=cmap, vmin=0, vmax=100, aspect="auto")
+    for i in range(mean.shape[0]):
+        for j in range(mean.shape[1]):
+            v = 100 * mean.iat[i, j]
+            if v != v:  # NaN: not evaluated
+                continue
+            ax.text(j, i, f"{v:.0f}", ha="center", va="center", fontsize=7.5, color="white" if v >= 55 else TEXT)
+    ax.set_xticks(range(mean.shape[1]), [DISPLAY[c] for c in mean.columns], rotation=35, ha="right")
+    ax.set_yticks(range(mean.shape[0]), ylabels)
+    ax.set_xlabel("Evaluated on")
+    ax.set_ylabel("Sticker trained on")
+    ax.grid(False)
+    for spine in ax.spines.values():
+        spine.set_visible(False)
+
+
+# Recipe study: classic recipes first, the two modern ResNet-50s next to the heavy-recipe models.
+RECIPE_ORDER = ["resnet50", "densenet121", "effnet_b0", "resnet50_tv2", "resnet50_a1", "convnext_t", "swin_t",
+                "deit_s", "vit_b16"]
+
+
+def fig_recipe() -> None:
+    """9x9 transfer matrix: the E3 single-model stickers plus stickers from ResNet-50 trained with two modern
+    recipes (torchvision 2021, timm A1), all evaluated on all nine models. The three ResNet-50 rows share one
+    architecture, so differences between them come from the training recipe."""
+    recipe, e3 = load("recipe"), load("e3")
+    if recipe is None or e3 is None:
+        return
+    df = pd.concat([patch_rows(e3), patch_rows(recipe)], ignore_index=True)
+    df = df[df["sources"].map(len) == 1]
+    df = df.drop_duplicates(["patch", "target_model"])
+    df["source"] = df["sources"].map(lambda s: s[0])
+    mean = df.pivot_table(index="source", columns="target_model", values="success", aggfunc="mean")
+    std = df.pivot_table(index="source", columns="target_model", values="success", aggfunc="std")
+    seeds = df.groupby("source")["seed"].nunique()
+    rows = [m for m in RECIPE_ORDER if m in mean.index]
+    cols = [m for m in RECIPE_ORDER if m in mean.columns]
+    mean, std = mean.reindex(index=rows, columns=cols), std.reindex(index=rows, columns=cols)
+
+    fig, ax = plt.subplots(figsize=(6.0, 0.42 * len(rows) + 1.3))
+    draw_heatmap(ax, mean, [f"{DISPLAY[r]} (n={seeds[r]})" for r in rows])
+    for label in ax.get_yticklabels() + ax.get_xticklabels():
+        if label.get_text().startswith("ResNet-50"):
+            label.set_fontweight("bold")
+            label.set_color(TEXT)
+    ax.set_title("Same architecture, three training recipes: targeted success (%)", loc="left")
+    save(fig, "recipe_transfer_matrix")
+    TABLE_DIR.mkdir(parents=True, exist_ok=True)
+    (100 * mean).round(1).to_csv(TABLE_DIR / "recipe_transfer_mean.csv")
+    (100 * std).round(1).to_csv(TABLE_DIR / "recipe_transfer_std.csv")
 
 
 FULL_RES = 71  # side of a 10%-area sticker; "full" parameterization
@@ -253,6 +295,7 @@ def main() -> None:
     table_clean()
     fig_e2_size_sweep()
     fig_e3_transfer()
+    fig_recipe()
     fig_e4_lowres()
 
 
