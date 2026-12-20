@@ -194,10 +194,66 @@ def fig_e3_transfer() -> None:
     (100 * std).round(1).to_csv(TABLE_DIR / "e3_transfer_std.csv")
 
 
+FULL_RES = 71  # side of a 10%-area sticker; "full" parameterization
+
+
+def fig_e4_lowres() -> None:
+    """Success against the sticker's parameter resolution r: on its own source model(s), and averaged over
+    the unseen CNNs and unseen ViTs. Full-resolution points are the matching E3 stickers (same seeds)."""
+    from advpatch.models import CNNS, VITS
+
+    e4, e3 = load("e4"), load("e3")
+    if e4 is None or e3 is None:
+        return
+    low = patch_rows(e4)
+    full = patch_rows(e3)
+    full = full[full["sources"].isin(set(low["sources"])) & full["seed"].isin(set(low["seed"]))].copy()
+    full["res"] = FULL_RES
+    df = pd.concat([low, full], ignore_index=True)
+    df["res"] = df["res"].fillna(FULL_RES).replace(0, FULL_RES).astype(int)
+    sources = [s for s in [("resnet50",), ("vit_b16",)] if s in set(df["sources"])]
+    sources += sorted(s for s in set(df["sources"]) if len(s) > 1)
+
+    resolutions = sorted(df["res"].unique())
+    xpos = {r: i for i, r in enumerate(resolutions)}
+    fig, axes = plt.subplots(1, len(sources), figsize=(3.3 * len(sources), 2.6), sharey=True, squeeze=False)
+    table = []
+    for ax, src in zip(axes[0], sources):
+        d = df[df["sources"] == src]
+        groups = [  # (label, target models, colour, style)
+            ("its own model" if len(src) == 1 else "its source models", list(src), TEXT, "-"),
+            ("unseen CNNs (mean)", [m for m in CNNS if m not in src], BLUE, "--"),
+            ("unseen ViTs (mean)", [m for m in VITS if m not in src], ORANGE, "--"),
+        ]
+        for label, targets, color, style in groups:
+            if not targets:
+                continue
+            per_seed = d[d["target_model"].isin(targets)].groupby(["res", "seed"])["success"].mean()
+            stats = per_seed.groupby("res").agg(["mean", "std", "count"]).reindex(resolutions)
+            x = [xpos[r] for r in stats.index]
+            ax.errorbar(x, 100 * stats["mean"], yerr=100 * stats["std"].fillna(0), fmt=style, marker="o",
+                        color=color, capsize=2.5, label=label)
+            for r, row in stats.iterrows():
+                table.append({"source": source_name(src), "targets": label, "res": r, "mean": round(100 * row["mean"], 1),
+                              "std": round(100 * row["std"], 1) if row["count"] > 1 else None, "seeds": int(row["count"])})
+        name = DISPLAY.get(src[0]) if len(src) == 1 else ENSEMBLE_LABEL.get(source_name(src), source_name(src))
+        n_seeds = d["seed"].nunique()
+        ax.set_title(f"Sticker trained on {name} (n={n_seeds})")
+        ax.set_xticks(range(len(resolutions)), [f"{r}\n(full)" if r == FULL_RES else str(r) for r in resolutions])
+        ax.set_xlabel("Parameter resolution r (r x r)")
+        ax.set_ylim(-2, 102)
+    axes[0][0].set_ylabel("Targeted success (%)")
+    axes[0][-1].legend(loc="center left", bbox_to_anchor=(1.02, 0.5))
+    save(fig, "e4_lowres")
+    TABLE_DIR.mkdir(parents=True, exist_ok=True)
+    pd.DataFrame(table).to_csv(TABLE_DIR / "e4_lowres.csv", index=False)
+
+
 def main() -> None:
     table_clean()
     fig_e2_size_sweep()
     fig_e3_transfer()
+    fig_e4_lowres()
 
 
 if __name__ == "__main__":
