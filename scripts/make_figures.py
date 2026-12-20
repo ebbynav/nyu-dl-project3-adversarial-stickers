@@ -19,14 +19,14 @@ import matplotlib.pyplot as plt  # noqa: E402
 import pandas as pd  # noqa: E402
 
 from advpatch.data import REPO_ROOT  # noqa: E402
-from advpatch.models import DISPLAY, FAMILY, MODEL_ZOO  # noqa: E402
+from advpatch.models import DISPLAY, FAMILY, MODEL_ZOO, ZOO_MODELS  # noqa: E402
 
 EVAL_DIR = REPO_ROOT / "runs" / "eval"
 FIG_DIR = REPO_ROOT / "report" / "figures"
 TABLE_DIR = REPO_ROOT / "results" / "tables"
 
 TEXT, TEXT_2, GRID = "#191919", "#666666", "#e6e6e6"
-BLUE, ORANGE = "#257de0", "#f47230"  # categorical slots 1 and 2 of the reference palette
+BLUE, ORANGE, AQUA = "#257de0", "#f47230", "#00b894"  # categorical slots 1-3 of the reference palette
 GREY, GREY_LIGHT = "#8c8c8c", "#bdbdbd"
 FAMILY_COLOR = {"cnn": BLUE, "vit": ORANGE}
 
@@ -137,7 +137,8 @@ def fig_e2_size_sweep() -> None:
 
 BLUE_RAMP = ["#f4f9ff", "#cce3fd", "#9dc8f7", "#6aabf1", "#338ced", "#2370cd", "#1757ac", "#0e3d7e"]
 ORDER = ["resnet50", "densenet121", "effnet_b0", "convnext_t", "swin_t", "deit_s", "vit_b16"]
-ENSEMBLE_LABEL = {"cnn4": "4 CNNs", "vit3": "3 ViTs", "mix4": "R50+D121+ViT-B+DeiT-S"}
+ENSEMBLE_LABEL = {"cnn4": "4 CNNs", "vit3": "3 ViTs", "mix4": "R50+D121+ViT-B+DeiT-S",
+                  "rec3": "ResNet-50 x 3 recipes", "arch3": "R50+D121+EffNet-B0"}
 
 
 def source_name(sources: tuple) -> str:
@@ -146,6 +147,8 @@ def source_name(sources: tuple) -> str:
         ("resnet50", "densenet121", "convnext_t", "effnet_b0"): "cnn4",
         ("vit_b16", "deit_s", "swin_t"): "vit3",
         ("resnet50", "densenet121", "vit_b16", "deit_s"): "mix4",
+        ("resnet50", "resnet50_tv2", "resnet50_a1"): "rec3",
+        ("resnet50", "densenet121", "effnet_b0"): "arch3",
     }
     if len(sources) == 1:
         return sources[0]
@@ -200,19 +203,22 @@ def draw_heatmap(ax, mean: pd.DataFrame, ylabels: list[str]) -> None:
         spine.set_visible(False)
 
 
-# Recipe study: classic recipes first, the two modern ResNet-50s next to the heavy-recipe models.
+# Recipe study: classic recipes first, the two modern ResNet-50s next to the heavy-recipe models, and the second
+# pair (DeiT-S and ViT-S AugReg: one ViT-S/16 architecture, two recipes) side by side.
 RECIPE_ORDER = ["resnet50", "densenet121", "effnet_b0", "resnet50_tv2", "resnet50_a1", "convnext_t", "swin_t",
-                "deit_s", "vit_b16"]
+                "deit_s", "vit_s_augreg", "vit_b16"]
+RECIPE_PAIRS = ("ResNet-50", "DeiT-S", "ViT-S")  # labels drawn in bold
 
 
 def fig_recipe() -> None:
-    """9x9 transfer matrix: the E3 single-model stickers plus stickers from ResNet-50 trained with two modern
-    recipes (torchvision 2021, timm A1), all evaluated on all nine models. The three ResNet-50 rows share one
-    architecture, so differences between them come from the training recipe."""
-    recipe, e3 = load("recipe"), load("e3")
+    """Transfer matrix of the E3 single-model stickers plus stickers from the same architectures trained with other
+    recipes: ResNet-50 (torchvision 2021, timm A1) and ViT-S/16 (AugReg, next to DeiT-S), all evaluated on every
+    model of the matrix. Rows that share an architecture differ only in the training recipe."""
+    recipe, e3, zoo = load("recipe"), load("e3"), load("zoo")
     if recipe is None or e3 is None:
         return
-    df = pd.concat([patch_rows(e3), patch_rows(recipe)], ignore_index=True)
+    parts = [patch_rows(e3), patch_rows(recipe)] + ([patch_rows(zoo)] if zoo else [])
+    df = pd.concat(parts, ignore_index=True)
     df = df[df["sources"].map(len) == 1]
     df = df.drop_duplicates(["patch", "target_model"])
     df["source"] = df["sources"].map(lambda s: s[0])
@@ -223,13 +229,13 @@ def fig_recipe() -> None:
     cols = [m for m in RECIPE_ORDER if m in mean.columns]
     mean, std = mean.reindex(index=rows, columns=cols), std.reindex(index=rows, columns=cols)
 
-    fig, ax = plt.subplots(figsize=(6.0, 0.42 * len(rows) + 1.3))
+    fig, ax = plt.subplots(figsize=(6.4, 0.42 * len(rows) + 1.3))
     draw_heatmap(ax, mean, [f"{DISPLAY[r]} (n={seeds[r]})" for r in rows])
     for label in ax.get_yticklabels() + ax.get_xticklabels():
-        if label.get_text().startswith("ResNet-50"):
+        if label.get_text().startswith(RECIPE_PAIRS):
             label.set_fontweight("bold")
             label.set_color(TEXT)
-    ax.set_title("Same architecture, three training recipes: targeted success (%)", loc="left")
+    ax.set_title("Same architecture, different training recipes: targeted success (%)", loc="left")
     save(fig, "recipe_transfer_matrix")
     TABLE_DIR.mkdir(parents=True, exist_ok=True)
     (100 * mean).round(1).to_csv(TABLE_DIR / "recipe_transfer_mean.csv")
@@ -291,12 +297,122 @@ def fig_e4_lowres() -> None:
     pd.DataFrame(table).to_csv(TABLE_DIR / "e4_lowres.csv", index=False)
 
 
+def all_rows(*names: str) -> pd.DataFrame:
+    """patch_rows of several result sets (and their part files), one row per (patch, target model)."""
+    parts = [patch_rows(r) for r in (load(n) for n in names) if r is not None]
+    if not parts:
+        return pd.DataFrame()
+    df = pd.concat(parts, ignore_index=True).drop_duplicates(["patch", "target_model"])
+    df["source"] = df["sources"].map(source_name)
+    return df
+
+
+def clean_top1(*names: str) -> dict:
+    out = {}
+    for r in (load(n) for n in names):
+        if r is not None:
+            out.update({m: v["top1"] for m, v in r["clean"].items() if isinstance(v, dict) and "top1" in v})
+    return out
+
+
+# Recipe zoo: every ResNet-50 in the study, as a target.
+R50_TARGETS = ["resnet50", "resnet50_gluon", "resnet50_am", "resnet50_ra", "resnet50_tv2", "resnet50_a3",
+               "resnet50_a2", "resnet50_d", "resnet50_a1", "resnet50_ssl", "resnet50_swsl"]
+ZOO_GROUPS = [  # (sticker sources, legend label, colour, marker)
+    (("resnet50",), "ResNet-50 (torchvision) stickers", BLUE, "o"),
+    (("resnet50_a1",), "ResNet-50 (A1) stickers", ORANGE, "s"),
+    (("convnext_t", "swin_t"), "ConvNeXt-T and Swin-T stickers", AQUA, "D"),
+]
+
+
+def fig_zoo() -> None:
+    """Which stickers fool each ResNet-50? Every set of ResNet-50 weights (same architecture; recipes and data
+    differ) against stickers from the classic ResNet-50, the A1 ResNet-50, and two modern-recipe architectures.
+    Targets are sorted by clean accuracy on our test split. Also writes the full source x target table."""
+    df = all_rows("e3", "recipe", "zoo")
+    if df.empty or not df["target_model"].isin(ZOO_MODELS).any():
+        print("skip: zoo results not found")
+        return
+    df = df[df["sources"].map(len) == 1]
+    clean = clean_top1("clean_test", "recipe", "zoo")
+    targets = sorted([t for t in R50_TARGETS if t in set(df["target_model"])], key=lambda t: clean.get(t, 0))
+
+    fig, ax = plt.subplots(figsize=(6.4, 0.3 * len(targets) + 1.4))
+    y = {t: i for i, t in enumerate(targets)}
+    spans = {}
+    for k, (sources, label, color, marker) in enumerate(ZOO_GROUPS):
+        d = df[df["source"].isin(sources) & df["target_model"].isin(targets)]
+        stats = d.groupby("target_model")["success"].agg(["mean", "std", "count"])
+        if stats.empty:
+            continue
+        ys = [y[t] + (k - 1) * 0.18 for t in stats.index]
+        ax.errorbar(100 * stats["mean"], ys, xerr=100 * stats["std"].fillna(0), fmt=marker, color=color,
+                    markersize=5, capsize=2, linewidth=1, label=f"{label} (n={int(stats['count'].max())})")
+        for t, m in stats["mean"].items():
+            spans.setdefault(t, []).append(100 * m)
+    for t, xs in spans.items():
+        ax.plot([min(xs), max(xs)], [y[t], y[t]], color=GREY_LIGHT, linewidth=1, zorder=0)
+    ax.set_yticks(range(len(targets)),
+                  [f"{DISPLAY[t]}  {100 * clean[t]:.1f}%" if t in clean else DISPLAY[t] for t in targets])
+    ax.set_xlabel("Targeted success on this ResNet-50 (%)")
+    ax.set_xlim(-2, 102)
+    ax.set_title("Same ResNet-50 architecture, eleven sets of weights (clean top-1 on our test split)", loc="left")
+    ax.legend(loc="upper center", bbox_to_anchor=(0.45, -0.16), ncol=3, frameon=False, fontsize=7,
+              handletextpad=0.2, columnspacing=1.0)
+    ax.set_axisbelow(True)
+    save(fig, "zoo_resnet50_targets")
+
+    TABLE_DIR.mkdir(parents=True, exist_ok=True)
+    mean = df.pivot_table(index="source", columns="target_model", values="success", aggfunc="mean")
+    (100 * mean).round(1).to_csv(TABLE_DIR / "zoo_transfer_mean.csv")
+    pd.Series({DISPLAY[m]: round(100 * v, 1) for m, v in clean.items() if m in DISPLAY}, name="top1").to_csv(
+        TABLE_DIR / "clean_accuracy_all.csv")
+
+
+ENSEMBLE_COMPARE = [  # (source, colour, marker)
+    ("resnet50", GREY, "o"), ("arch3", BLUE, "s"), ("rec3", ORANGE, "D")]
+HELD_OUT = ["convnext_t", "swin_t", "deit_s", "vit_s_augreg", "vit_b16", "convnext_t_22k", "vit_s_augreg21k"]
+
+
+def fig_ensembles() -> None:
+    """Recipe-diverse vs architecture-diverse ensembles of the same size: three ResNet-50 recipes (rec3) against
+    ResNet-50 + DenseNet-121 + EfficientNet-B0 (arch3), both containing the classic ResNet-50, on targets that
+    neither ensemble trained on. The classic ResNet-50 sticker alone is the reference."""
+    df = all_rows("e3", "recipe", "zoo")
+    if df.empty or not {"rec3", "arch3"} <= set(df["source"]):
+        print("skip: rec3/arch3 results not found")
+        return
+    targets = [t for t in HELD_OUT if t in set(df["target_model"])]
+    fig, ax = plt.subplots(figsize=(6.4, 2.6))
+    table = []
+    for k, (source, color, marker) in enumerate(ENSEMBLE_COMPARE):
+        d = df[(df["source"] == source) & df["target_model"].isin(targets)]
+        stats = d.groupby("target_model")["success"].agg(["mean", "std", "count"]).reindex(targets)
+        x = [i + (k - 1) * 0.2 for i in range(len(targets))]
+        label = DISPLAY.get(source) or ENSEMBLE_LABEL[source]
+        ax.errorbar(x, 100 * stats["mean"], yerr=100 * stats["std"].fillna(0), fmt=marker, color=color,
+                    markersize=5, capsize=2.5, linewidth=1, label=f"{label} (n={int(stats['count'].max())})")
+        for t, row in stats.iterrows():
+            table.append({"source": source, "target": t, "mean": round(100 * row["mean"], 1),
+                          "std": round(100 * row["std"], 1), "seeds": row["count"]})
+    ax.set_xticks(range(len(targets)), [DISPLAY[t].replace(" (", "\n(") for t in targets])
+    ax.set_ylabel("Targeted success (%)")
+    ax.set_title("Held-out models: recipe-diverse vs architecture-diverse ensemble", loc="left")
+    ax.legend(loc="upper left", frameon=False, fontsize=7)
+    ax.set_axisbelow(True)
+    save(fig, "ensembles_recipe_vs_arch")
+    TABLE_DIR.mkdir(parents=True, exist_ok=True)
+    pd.DataFrame(table).to_csv(TABLE_DIR / "ensembles_recipe_vs_arch.csv", index=False)
+
+
 def main() -> None:
     table_clean()
     fig_e2_size_sweep()
     fig_e3_transfer()
     fig_recipe()
     fig_e4_lowres()
+    fig_zoo()
+    fig_ensembles()
 
 
 if __name__ == "__main__":

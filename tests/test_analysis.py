@@ -6,7 +6,7 @@ from pathlib import Path
 import torch
 
 from advpatch.alignment import linear_cka, similarity
-from advpatch.models import ARCH, DISPLAY, FAMILY, MAIN_MODELS, MODEL_ZOO, ZOO_MODELS, parse_models
+from advpatch.models import ARCH, DISPLAY, FAMILY, MAIN_MODELS, MODEL_ZOO, RECIPE_NOTES, ZOO_MODELS, parse_models
 from advpatch.patch import apply_patch, sample_placements
 
 REPO = Path(__file__).resolve().parents[1]
@@ -18,7 +18,7 @@ def test_model_groups_keep_their_meaning():
     assert parse_models("all10")[-1] == "vit_s_augreg"
     assert parse_models("zoo") == ZOO_MODELS
     assert sorted(parse_models("everything")) == sorted(MODEL_ZOO)
-    assert all(m in FAMILY and m in DISPLAY and m in ARCH for m in MODEL_ZOO)
+    assert all(m in FAMILY and m in DISPLAY and m in ARCH and m in RECIPE_NOTES for m in MODEL_ZOO)
     assert ARCH["deit_s"] == ARCH["vit_s_augreg"]  # the second recipe pair shares one architecture
 
 

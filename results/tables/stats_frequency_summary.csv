@@ -1,0 +1,5 @@
+subset,n,spearman_rho
+all working stickers,39,-0.121
+within resnet50,9,0.667
+within vit_b16,9,0.533
+"within-source ranks, pooled",39,0.135

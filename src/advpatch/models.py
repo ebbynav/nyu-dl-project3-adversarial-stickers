@@ -86,7 +86,32 @@ DISPLAY: dict[str, str] = {
     "vit_s_augreg21k": "ViT-S (AugReg, IN-21k)",
     "convnext_t_22k": "ConvNeXt-T (IN-22k)",
 }
-CNNS = [name for name in MAIN_MODELS if FAMILY[name] == "cnn"]
+# Training recipe of each set of weights, for the report's model table. Text in quotes or plain is what the timm
+# model card on the Hugging Face hub states (checked Dec 20, 2026); the card's cited paper holds the full recipe.
+# Cards for the torchvision, DeiT and ConvNeXt weights give no recipe details beyond the paper.
+RECIPE_NOTES: dict[str, str] = {
+    "resnet50": "torchvision original recipe (He et al., 2016); 224 px",
+    "densenet121": "torchvision original recipe (Huang et al., 2017)",
+    "convnext_t": "paper recipe (Liu et al., 2022)",
+    "effnet_b0": "timm RandAugment recipe",
+    "vit_b16": "AugReg (Steiner et al., 2022); ImageNet-21k pretraining, ImageNet-1k fine-tune",
+    "deit_s": "DeiT recipe (Touvron et al., 2021)",
+    "swin_t": "paper recipe (Liu et al., 2021)",
+    "resnet50_tv2": "torchvision 2021 recipe (PyTorch blog); train 176 px, test 224 px",
+    "resnet50_a1": "ResNet strikes back A1 (Wightman et al., 2021): BCE loss, LAMB, cosine LR; train 224 px",
+    "vit_s_augreg": "AugReg (Steiner et al., 2022): 'additional augmentation and regularization'; ImageNet-1k only",
+    "resnet50_ra": "RandAugment; RMSProp, EMA weights, step LR (timm)",
+    "resnet50_am": "AugMix with JSD loss; SGD, cosine LR (timm)",
+    "resnet50_gluon": "Gluon 'Bag of Tricks' recipe (He et al., 2019)",
+    "resnet50_a2": "ResNet strikes back A2: BCE loss, LAMB, cosine LR",
+    "resnet50_a3": "ResNet strikes back A3: BCE loss, LAMB, cosine LR; train 160 px",
+    "resnet50_d": "based on ResNet strikes back: BCE loss, AdamW, cosine LR",
+    "resnet50_ssl": "semi-supervised pretraining on YFCC100M, ImageNet-1k fine-tune (Yalniz et al., 2019)",
+    "resnet50_swsl": "semi-weakly supervised pretraining on Instagram-1B, ImageNet-1k fine-tune (Yalniz et al., 2019)",
+    "vit_s_augreg21k": "AugReg (Steiner et al., 2022); ImageNet-21k pretraining, ImageNet-1k fine-tune",
+    "convnext_t_22k": "paper recipe (Liu et al., 2022); ImageNet-22k pretraining, ImageNet-1k fine-tune",
+}
+CNNS =[name for name in MAIN_MODELS if FAMILY[name] == "cnn"]
 VITS = [name for name in MAIN_MODELS if FAMILY[name] == "vit"]
 
 
