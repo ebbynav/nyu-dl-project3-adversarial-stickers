@@ -297,6 +297,47 @@ def fig_e4_lowres() -> None:
     pd.DataFrame(table).to_csv(TABLE_DIR / "e4_lowres.csv", index=False)
 
 
+ENSEMBLE_ORDER = ["cnn4", "vit3", "mix4", "rec3", "arch3"]
+
+
+def fig_transfer_all() -> None:
+    """The report's main matrix: every single-model sticker source (main models and recipe twins, twins next to
+    their originals) and every ensemble, on every model they were evaluated on. Outlined cells are the sticker's own
+    training model(s) (white-box); blank cells were not evaluated."""
+    from matplotlib.patches import Rectangle
+
+    df = all_rows("e3", "recipe", "zoo")
+    if df.empty:
+        return
+    mean = df.pivot_table(index="source", columns="target_model", values="success", aggfunc="mean")
+    std = df.pivot_table(index="source", columns="target_model", values="success", aggfunc="std")
+    seeds = df.groupby("source")["seed"].nunique()
+    members = df.drop_duplicates("source").set_index("source")["sources"]
+    singles = [m for m in RECIPE_ORDER if m in mean.index]
+    ensembles = [e for e in ENSEMBLE_ORDER if e in mean.index]
+    rows, cols = singles + ensembles, [m for m in RECIPE_ORDER if m in mean.columns]
+    mean, std = mean.reindex(index=rows, columns=cols), std.reindex(index=rows, columns=cols)
+
+    fig, ax = plt.subplots(figsize=(6.6, 0.36 * len(rows) + 1.5))
+    labels = [f"{DISPLAY.get(r) or ENSEMBLE_LABEL[r]} (n={seeds[r]})" for r in rows]
+    draw_heatmap(ax, mean, labels)
+    for i, r in enumerate(rows):
+        for j, c in enumerate(cols):
+            if c in members[r]:
+                ax.add_patch(Rectangle((j - 0.5, i - 0.5), 1, 1, fill=False, edgecolor=TEXT, linewidth=1.2))
+    if ensembles:
+        ax.axhline(len(singles) - 0.5, color="white", linewidth=4)
+    for label in ax.get_yticklabels()[: len(singles)] + ax.get_xticklabels():
+        if label.get_text().startswith(RECIPE_PAIRS):
+            label.set_fontweight("bold")
+            label.set_color(TEXT)
+    ax.set_title("Targeted success (%) of 10%-area toaster stickers; outlined: trained on", loc="left")
+    save(fig, "transfer_matrix_all")
+    TABLE_DIR.mkdir(parents=True, exist_ok=True)
+    (100 * mean).round(1).to_csv(TABLE_DIR / "transfer_all_mean.csv")
+    (100 * std).round(1).to_csv(TABLE_DIR / "transfer_all_std.csv")
+
+
 def all_rows(*names: str) -> pd.DataFrame:
     """patch_rows of several result sets (and their part files), one row per (patch, target model)."""
     parts = [patch_rows(r) for r in (load(n) for n in names) if r is not None]
@@ -411,6 +452,7 @@ def main() -> None:
     fig_e3_transfer()
     fig_recipe()
     fig_e4_lowres()
+    fig_transfer_all()
     fig_zoo()
     fig_ensembles()
 

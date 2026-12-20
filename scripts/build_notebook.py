@@ -40,6 +40,9 @@ CELLS = [
     md("## E3: transfer matrix (rows: sticker trained on; columns: model attacked)"),
     code("mf.fig_e3_transfer()\nshow('e3_transfer_matrix', 560)\n"
          "pd.read_csv(TAB / 'e3_transfer_mean.csv', index_col=0)"),
+    md("## All stickers on all models: recipe twins next to their originals, ensembles below\n\n"
+       "Outlined cells: the model(s) the sticker was trained on. Blank: not evaluated."),
+    code("mf.fig_transfer_all()\nshow('transfer_matrix_all', 680)"),
     md("## Recipe twins: same architecture, different training recipe"),
     code("mf.fig_recipe()\nshow('recipe_transfer_matrix', 640)"),
     md("## Recipe zoo: eleven sets of ResNet-50 weights as targets"),
