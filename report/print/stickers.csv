@@ -1,0 +1,8 @@
+letter,patch,description,printed_cm
+A,runs/patches/e3/resnet50_s0.10_full_seed0,"made on ResNet-50 (CNN), full resolution",8.0
+B,runs/patches/e3/vit_b16_s0.10_full_seed0,"made on ViT-B/16 (ViT), full resolution",8.0
+C,runs/patches/e3/deit_s_s0.10_full_seed0,"made on DeiT-S (ViT), full resolution; broadest digital transfer",8.0
+D,runs/patches/e4/resnet50_s0.10_r16_seed0,"made on ResNet-50, low frequency (16x16 parameters)",8.0
+E,runs/patches/e4/vit_b16_s0.10_r16_seed0,"made on ViT-B/16, low frequency (16x16 parameters)",8.0
+F,runs/patches/controls/toaster_photo_s0.10,control: real toaster photo,8.0
+G,runs/patches/controls/noise_s0.10,control: uniform random noise,8.0

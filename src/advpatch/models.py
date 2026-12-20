@@ -20,7 +20,13 @@ MODEL_ZOO: dict[str, str] = {
     "vit_b16": "vit_base_patch16_224.augreg_in21k_ft_in1k",  # ViT-B/16 (Dosovitskiy et al., 2021; AugReg)
     "deit_s": "deit_small_patch16_224.fb_in1k",  # DeiT-S (Touvron et al., 2021)
     "swin_t": "swin_tiny_patch4_window7_224.ms_in1k",  # Swin-T (Liu et al., 2021)
+    # Recipe study: the same ResNet-50 architecture trained with modern recipes (not part of "all").
+    "resnet50_tv2": "resnet50.tv2_in1k",  # torchvision's 2021 recipe (TrivialAugment, mixup/cutmix, EMA, 600 ep)
+    "resnet50_a1": "resnet50.a1_in1k",  # timm "ResNet strikes back" A1 (Wightman et al., 2021; BCE, 600 ep)
 }
+# The seven-model zoo of the main experiments; "all" means these.
+MAIN_MODELS = ["resnet50", "densenet121", "convnext_t", "effnet_b0", "vit_b16", "deit_s", "swin_t"]
+RECIPE_MODELS = ["resnet50", "resnet50_tv2", "resnet50_a1"]
 FAMILY: dict[str, str] = {
     "resnet50": "cnn",
     "densenet121": "cnn",
@@ -29,6 +35,8 @@ FAMILY: dict[str, str] = {
     "vit_b16": "vit",
     "deit_s": "vit",
     "swin_t": "vit",
+    "resnet50_tv2": "cnn",
+    "resnet50_a1": "cnn",
 }
 DISPLAY: dict[str, str] = {
     "resnet50": "ResNet-50",
@@ -38,9 +46,11 @@ DISPLAY: dict[str, str] = {
     "vit_b16": "ViT-B/16",
     "deit_s": "DeiT-S",
     "swin_t": "Swin-T",
+    "resnet50_tv2": "ResNet-50 (tv2)",
+    "resnet50_a1": "ResNet-50 (A1)",
 }
-CNNS = [name for name, fam in FAMILY.items() if fam == "cnn"]
-VITS = [name for name, fam in FAMILY.items() if fam == "vit"]
+CNNS = [name for name in MAIN_MODELS if FAMILY[name] == "cnn"]
+VITS = [name for name in MAIN_MODELS if FAMILY[name] == "vit"]
 
 
 class NormalizedModel(nn.Module):
@@ -111,9 +121,14 @@ def load_model(name: str, device: torch.device | str = "cpu") -> NormalizedModel
 
 
 def parse_models(spec: str) -> list[str]:
-    """``all``, ``cnn``, ``vit`` or a comma-separated list of zoo names."""
+    """``all`` (the seven main models), ``all9`` (plus the recipe variants), ``cnn``, ``vit``, ``recipe``
+    or a comma-separated list of zoo names."""
     if spec == "all":
+        return list(MAIN_MODELS)
+    if spec == "all9":
         return list(MODEL_ZOO)
+    if spec == "recipe":
+        return list(RECIPE_MODELS)
     if spec == "cnn":
         return list(CNNS)
     if spec == "vit":

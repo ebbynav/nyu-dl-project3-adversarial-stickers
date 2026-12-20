@@ -39,12 +39,33 @@ plt.rcParams.update({
 })
 
 
+SAME_PLACEMENTS = ("split", "target", "k", "eval_seed", "max_angle", "n_images", "limit")
+
+
 def load(name: str) -> dict | None:
-    path = EVAL_DIR / f"{name}.json"
-    if not path.exists():
-        print(f"skip: {path.relative_to(REPO_ROOT)} not found")
+    """runs/eval/<name>.json merged with every part file runs/eval/<name>__*.json.
+
+    Parts evaluate disjoint subsets (more seeds, more models) with the same placements, which is checked here;
+    results for the same patch from different parts are merged model by model.
+    """
+    paths = [p for p in [EVAL_DIR / f"{name}.json", *sorted(EVAL_DIR.glob(f"{name}__*.json"))] if p.exists()]
+    if not paths:
+        print(f"skip: runs/eval/{name}.json not found")
         return None
-    return json.loads(path.read_text())
+    merged = None
+    for path in paths:
+        part = json.loads(path.read_text())
+        if merged is None:
+            merged = {"config": part["config"], "clean": dict(part["clean"]), "patches": {}, "parts": []}
+        mismatch = [k for k in SAME_PLACEMENTS if part["config"].get(k) != merged["config"].get(k)]
+        if mismatch:
+            raise ValueError(f"{path.name} was evaluated with different {mismatch} than {merged['parts'][0]}")
+        merged["clean"].update(part["clean"])
+        for pid, entry in part["patches"].items():
+            slot = merged["patches"].setdefault(pid, {"meta": entry["meta"], "results": {}})
+            slot["results"].update(entry["results"])
+        merged["parts"].append(path.name)
+    return merged
 
 
 def save(fig, name: str) -> None:

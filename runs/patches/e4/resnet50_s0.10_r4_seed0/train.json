@@ -1,0 +1,90 @@
+{
+  "meta": {
+    "sources": [
+      "resnet50"
+    ],
+    "target": 859,
+    "scale": 0.1,
+    "side": 71,
+    "res": 4,
+    "tv": 0.0,
+    "seed": 0,
+    "steps": 1000,
+    "batch_size": 32,
+    "lr": 0.05,
+    "scale_jitter": 0.2,
+    "max_angle": 22.5,
+    "color_jitter": 0.1,
+    "best_step": 200,
+    "best_val_success": 0.0
+  },
+  "history": [
+    {
+      "step": 200,
+      "train_loss": 11.658811049461365,
+      "train_success": 0.0009375,
+      "val_success": 0.0,
+      "val_success_per_source": {
+        "resnet50": 0.0
+      },
+      "lr": 0.04546415361640498,
+      "elapsed_s": 84.9
+    },
+    {
+      "step": 400,
+      "train_loss": 11.440695824623107,
+      "train_success": 0.000625,
+      "val_success": 0.0,
+      "val_success_per_source": {
+        "resnet50": 0.0
+      },
+      "lr": 0.03358915361640497,
+      "elapsed_s": 178.5
+    },
+    {
+      "step": 600,
+      "train_loss": 11.475900173187256,
+      "train_success": 0.00015625,
+      "val_success": 0.0,
+      "val_success_per_source": {
+        "resnet50": 0.0
+      },
+      "lr": 0.018910846383594783,
+      "elapsed_s": 272.4
+    },
+    {
+      "step": 800,
+      "train_loss": 11.421386294364929,
+      "train_success": 0.00046875,
+      "val_success": 0.0,
+      "val_success_per_source": {
+        "resnet50": 0.0
+      },
+      "lr": 0.007035846383594931,
+      "elapsed_s": 365.5
+    },
+    {
+      "step": 1000,
+      "train_loss": 11.426670293807984,
+      "train_success": 0.000625,
+      "val_success": 0.0,
+      "val_success_per_source": {
+        "resnet50": 0.0
+      },
+      "lr": 0.0025000000000000005,
+      "elapsed_s": 458.2
+    }
+  ],
+  "run": {
+    "git": {
+      "commit": "80cdd7c5fa3eb2d67d17daf72ba6b06f0e4000bc",
+      "dirty": true
+    },
+    "torch": "2.16.0",
+    "timm": "1.0.32",
+    "python": "3.12.14",
+    "device": "Apple MPS (arm64)",
+    "started": "2026-12-18T06:28:08-0500"
+  },
+  "wall_s": 458.3
+}

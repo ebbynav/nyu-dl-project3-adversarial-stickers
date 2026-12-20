@@ -10,6 +10,8 @@
 #   SEEDS="0" ENSEMBLES="" bash scripts/run_e3.sh           # a quick first pass
 #   EVAL_ARGS="--batch-size 250" bash scripts/run_e3.sh     # A100
 # TRAIN_ONLY=1 skips the final evaluation, EVAL_ONLY=1 skips training (for parallel HPC jobs).
+# EVAL_PATCHES (a glob) and EVAL_OUT evaluate a subset into a part file, e.g. runs/eval/e3__seeds12.json;
+# make_figures.py merges runs/eval/e3.json with every runs/eval/e3__*.json (evaluation is deterministic).
 set -euo pipefail
 cd "$(dirname "$0")/.."
 PY=${PY:-python}
@@ -35,4 +37,5 @@ fi
 
 [ "${TRAIN_ONLY:-0}" = 1 ] && exit 0
 # shellcheck disable=SC2086
-$PY -m advpatch.evaluate --patches runs/patches/e3/*/patch.pt --out runs/eval/e3.json --skip-clean ${EVAL_ARGS:-}
+$PY -m advpatch.evaluate --patches ${EVAL_PATCHES:-runs/patches/e3/*/patch.pt} --out "${EVAL_OUT:-runs/eval/e3.json}" \
+    --skip-clean ${EVAL_ARGS:-}

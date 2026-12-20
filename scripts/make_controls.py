@@ -18,7 +18,7 @@ import torch
 import torch.nn.functional as F
 
 from advpatch.data import REPO_ROOT, TOASTER, load_split_tensors, to_float
-from advpatch.models import MODEL_ZOO, get_device, load_model
+from advpatch.models import MAIN_MODELS, get_device, load_model
 from advpatch.patch import save_patch, side_for_scale
 
 OUT_DIR = REPO_ROOT / "runs" / "patches" / "controls"
@@ -30,7 +30,7 @@ def most_toaster_like_photo(device: torch.device) -> tuple[torch.Tensor, int, di
     toasters = images[labels == TOASTER]
     x = to_float(toasters, device)
     probs = {}
-    for name in MODEL_ZOO:
+    for name in MAIN_MODELS:
         model = load_model(name, device)
         probs[name] = model(x).softmax(1)[:, TOASTER].cpu().tolist()
         del model

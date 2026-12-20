@@ -7,6 +7,8 @@
 #   bash scripts/run_e4.sh
 #   EVAL_ARGS="--batch-size 250" bash scripts/run_e4.sh     # A100
 # TRAIN_ONLY=1 skips the final evaluation, EVAL_ONLY=1 skips training (for parallel HPC jobs).
+# EVAL_PATCHES (a glob) and EVAL_OUT evaluate a subset into a part file (runs/eval/e4__*.json); the full-res
+# E3 patches are then not added, since make_figures.py takes those points from the E3 evaluation.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 PY=${PY:-python}
@@ -42,4 +44,10 @@ for seed in $SEEDS; do
     done
 done
 # shellcheck disable=SC2086
-$PY -m advpatch.evaluate --patches runs/patches/e4/*/patch.pt ${full[@]+"${full[@]}"} --out runs/eval/e4.json --skip-clean ${EVAL_ARGS:-}
+if [ -n "${EVAL_PATCHES:-}" ]; then
+    $PY -m advpatch.evaluate --patches $EVAL_PATCHES --out "${EVAL_OUT:?set EVAL_OUT with EVAL_PATCHES}" \
+        --skip-clean ${EVAL_ARGS:-}
+else
+    $PY -m advpatch.evaluate --patches runs/patches/e4/*/patch.pt ${full[@]+"${full[@]}"} --out runs/eval/e4.json \
+        --skip-clean ${EVAL_ARGS:-}
+fi

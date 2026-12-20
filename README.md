@@ -12,15 +12,15 @@ CNNs and vision transformers (Mahmood et al., ICCV 2021), yet ViTs are especiall
    across architectures and into the physical world? ViTs are less sensitive to high-frequency perturbations than CNNs
    (Shao et al., TMLR 2022), so low-frequency stickers may be the ones that cross the architecture gap.
 
-> Status (Dec 17): code scaffold and tests are in place; experiments are running. Results, figures and the report link
-> will be added here.
+> Status (Dec 20): E2 (size sweep) and E3 seed 0 (transfer matrix) are done, see `report/figures/`; E3 seeds 1-2,
+> E4 (low-frequency stickers) and a training-recipe study are running. Who does what until the deadline: [TEAM.md](TEAM.md).
 
 ## Setup
 
 ```bash
 uv venv --python 3.12 .venv && source .venv/bin/activate     # or python3.12 -m venv .venv
 uv pip install -r requirements.txt && uv pip install -e .     # or pip install ...
-pytest                                                        # 13 tests, CPU only, ~1 s
+pytest                                                        # 16 tests, CPU only, ~1 s
 ```
 
 Data: [ImageNetV2 matched-frequency](https://github.com/modestyachts/ImageNetV2) (Recht et al., 2019), 10 images for each
