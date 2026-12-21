@@ -1,0 +1,7 @@
+defense,transfer_success,white_box_success,clean_top1
+none,21.6,99.1,67.9
+jpeg75,14.5,79.8,64.4
+jpeg50,12.3,67.4,62.3
+blur1,10.6,58.9,63.2
+blur2,0.6,5.4,51.2
+lgs,1.6,17.2,61.2

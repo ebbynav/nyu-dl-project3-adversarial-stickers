@@ -1,0 +1,22 @@
+clean top-1: none: 0.647 0.640 0.709 0.667 0.733 0.675 0.686  jpeg75: 0.615 0.616 0.662 0.628 0.707 0.646 0.638  jpeg50: 0.588 0.586 0.647 0.606 0.687 0.641 0.610  blur1: 0.580 0.570 0.674 0.602 0.714 0.652 0.637  blur2: 0.461 0.455 0.532 0.441 0.651 0.551 0.489  lgs: 0.555 0.570 0.648 0.561 0.697 0.625 0.629
+runs/patches/e3/resnet50_s0.10_full_seed0 (198s, total 302s) white-box: none=0.999  jpeg75=0.990  jpeg50=0.965  blur1=0.771  blur2=0.004  lgs=0.387
+runs/patches/e3/densenet121_s0.10_full_seed0 (198s, total 500s) white-box: none=0.996  jpeg75=0.991  jpeg50=0.978  blur1=0.734  blur2=0.059  lgs=0.095
+runs/patches/e3/convnext_t_s0.10_full_seed0 (197s, total 697s) white-box: none=0.999  jpeg75=0.826  jpeg50=0.323  blur1=0.449  blur2=0.001  lgs=0.269
+runs/patches/e3/effnet_b0_s0.10_full_seed0 (198s, total 895s) white-box: none=0.976  jpeg75=0.867  jpeg50=0.791  blur1=0.461  blur2=0.008  lgs=0.213
+runs/patches/e3/vit_b16_s0.10_full_seed0 (198s, total 1093s) white-box: none=0.987  jpeg75=0.846  jpeg50=0.681  blur1=0.774  blur2=0.066  lgs=0.023
+runs/patches/e3/deit_s_s0.10_full_seed0 (198s, total 1290s) white-box: none=0.971  jpeg75=0.937  jpeg50=0.857  blur1=0.756  blur2=0.123  lgs=0.066
+runs/patches/e3/swin_t_s0.10_full_seed0 (197s, total 1488s) white-box: none=0.997  jpeg75=0.105  jpeg50=0.029  blur1=0.303  blur2=0.003  lgs=0.005
+runs/patches/e3/resnet50_s0.10_full_seed1 (198s, total 1686s) white-box: none=0.999  jpeg75=0.990  jpeg50=0.963  blur1=0.714  blur2=0.004  lgs=0.409
+runs/patches/e3/densenet121_s0.10_full_seed1 (198s, total 1883s) white-box: none=0.996  jpeg75=0.992  jpeg50=0.982  blur1=0.639  blur2=0.033  lgs=0.286
+runs/patches/e3/convnext_t_s0.10_full_seed1 (198s, total 2081s) white-box: none=1.000  jpeg75=0.610  jpeg50=0.095  blur1=0.213  blur2=0.000  lgs=0.158
+runs/patches/e3/effnet_b0_s0.10_full_seed1 (198s, total 2279s) white-box: none=0.980  jpeg75=0.869  jpeg50=0.790  blur1=0.508  blur2=0.002  lgs=0.242
+runs/patches/e3/vit_b16_s0.10_full_seed1 (198s, total 2476s) white-box: none=0.988  jpeg75=0.822  jpeg50=0.578  blur1=0.688  blur2=0.082  lgs=0.110
+runs/patches/e3/deit_s_s0.10_full_seed1 (198s, total 2674s) white-box: none=0.983  jpeg75=0.961  jpeg50=0.911  blur1=0.776  blur2=0.161  lgs=0.190
+runs/patches/e3/swin_t_s0.10_full_seed1 (198s, total 2872s) white-box: none=0.994  jpeg75=0.247  jpeg50=0.116  blur1=0.239  blur2=0.001  lgs=0.055
+runs/patches/e3/resnet50_s0.10_full_seed2 (198s, total 3070s) white-box: none=0.998  jpeg75=0.993  jpeg50=0.968  blur1=0.789  blur2=0.004  lgs=0.366
+runs/patches/e3/densenet121_s0.10_full_seed2 (198s, total 3268s) white-box: none=0.995  jpeg75=0.992  jpeg50=0.977  blur1=0.696  blur2=0.017  lgs=0.160
+runs/patches/e3/convnext_t_s0.10_full_seed2 (198s, total 3466s) white-box: none=0.998  jpeg75=0.845  jpeg50=0.611  blur1=0.583  blur2=0.008  lgs=0.108
+runs/patches/e3/effnet_b0_s0.10_full_seed2 (198s, total 3663s) white-box: none=0.973  jpeg75=0.848  jpeg50=0.760  blur1=0.398  blur2=0.002  lgs=0.098
+runs/patches/e3/vit_b16_s0.10_full_seed2 (198s, total 3861s) white-box: none=0.989  jpeg75=0.917  jpeg50=0.826  blur1=0.822  blur2=0.333  lgs=0.247
+runs/patches/e3/deit_s_s0.10_full_seed2 (198s, total 4059s) white-box: none=0.982  jpeg75=0.959  jpeg50=0.908  blur1=0.730  blur2=0.234  lgs=0.111
+runs/patches/e3/swin_t_s0.10_full_seed2 (198s, total 4257s) white-box: none=0.999  jpeg75=0.151  jpeg50=0.044  blur1=0.327  blur2=0.001  lgs=0.013

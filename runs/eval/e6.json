@@ -1,0 +1,4475 @@
+{
+  "config": {
+    "patches": [
+      "runs/patches/e3/resnet50_s0.10_full_seed0/patch.pt",
+      "runs/patches/e3/densenet121_s0.10_full_seed0/patch.pt",
+      "runs/patches/e3/convnext_t_s0.10_full_seed0/patch.pt",
+      "runs/patches/e3/effnet_b0_s0.10_full_seed0/patch.pt",
+      "runs/patches/e3/vit_b16_s0.10_full_seed0/patch.pt",
+      "runs/patches/e3/deit_s_s0.10_full_seed0/patch.pt",
+      "runs/patches/e3/swin_t_s0.10_full_seed0/patch.pt",
+      "runs/patches/e3/resnet50_s0.10_full_seed1/patch.pt",
+      "runs/patches/e3/densenet121_s0.10_full_seed1/patch.pt",
+      "runs/patches/e3/convnext_t_s0.10_full_seed1/patch.pt",
+      "runs/patches/e3/effnet_b0_s0.10_full_seed1/patch.pt",
+      "runs/patches/e3/vit_b16_s0.10_full_seed1/patch.pt",
+      "runs/patches/e3/deit_s_s0.10_full_seed1/patch.pt",
+      "runs/patches/e3/swin_t_s0.10_full_seed1/patch.pt",
+      "runs/patches/e3/resnet50_s0.10_full_seed2/patch.pt",
+      "runs/patches/e3/densenet121_s0.10_full_seed2/patch.pt",
+      "runs/patches/e3/convnext_t_s0.10_full_seed2/patch.pt",
+      "runs/patches/e3/effnet_b0_s0.10_full_seed2/patch.pt",
+      "runs/patches/e3/vit_b16_s0.10_full_seed2/patch.pt",
+      "runs/patches/e3/deit_s_s0.10_full_seed2/patch.pt",
+      "runs/patches/e3/swin_t_s0.10_full_seed2/patch.pt"
+    ],
+    "models": [
+      "resnet50",
+      "densenet121",
+      "convnext_t",
+      "effnet_b0",
+      "vit_b16",
+      "deit_s",
+      "swin_t"
+    ],
+    "defenses": "none,jpeg75,jpeg50,blur1,blur2,lgs",
+    "target": 859,
+    "k": 2,
+    "eval_seed": 1234,
+    "max_angle": 22.5,
+    "limit": 0,
+    "batch_size": 250,
+    "device": "auto",
+    "out": "runs/eval/e6.json",
+    "n_images": 999,
+    "image_selection": "first test image of each class, toaster excluded",
+    "placements": "evaluate.fixed_placements over the 2997 E3 test images, rows of these images",
+    "defense_list": [
+      "none",
+      "jpeg75",
+      "jpeg50",
+      "blur1",
+      "blur2",
+      "lgs"
+    ]
+  },
+  "clean": {
+    "none": {
+      "resnet50": {
+        "top1": 0.6466466188430786
+      },
+      "densenet121": {
+        "top1": 0.6396396160125732
+      },
+      "convnext_t": {
+        "top1": 0.7087087035179138
+      },
+      "effnet_b0": {
+        "top1": 0.6666666865348816
+      },
+      "vit_b16": {
+        "top1": 0.7327327132225037
+      },
+      "deit_s": {
+        "top1": 0.6746746897697449
+      },
+      "swin_t": {
+        "top1": 0.6856856942176819
+      }
+    },
+    "jpeg75": {
+      "resnet50": {
+        "top1": 0.6146146059036255
+      },
+      "densenet121": {
+        "top1": 0.6156156063079834
+      },
+      "convnext_t": {
+        "top1": 0.661661684513092
+      },
+      "effnet_b0": {
+        "top1": 0.6276276111602783
+      },
+      "vit_b16": {
+        "top1": 0.706706702709198
+      },
+      "deit_s": {
+        "top1": 0.6456456184387207
+      },
+      "swin_t": {
+        "top1": 0.6376376152038574
+      }
+    },
+    "jpeg50": {
+      "resnet50": {
+        "top1": 0.5875875949859619
+      },
+      "densenet121": {
+        "top1": 0.5855855941772461
+      },
+      "convnext_t": {
+        "top1": 0.6466466188430786
+      },
+      "effnet_b0": {
+        "top1": 0.6056056022644043
+      },
+      "vit_b16": {
+        "top1": 0.6866866946220398
+      },
+      "deit_s": {
+        "top1": 0.6406406164169312
+      },
+      "swin_t": {
+        "top1": 0.6096096038818359
+      }
+    },
+    "blur1": {
+      "resnet50": {
+        "top1": 0.5795795917510986
+      },
+      "densenet121": {
+        "top1": 0.5695695877075195
+      },
+      "convnext_t": {
+        "top1": 0.673673689365387
+      },
+      "effnet_b0": {
+        "top1": 0.6016016006469727
+      },
+      "vit_b16": {
+        "top1": 0.7137137055397034
+      },
+      "deit_s": {
+        "top1": 0.6516516804695129
+      },
+      "swin_t": {
+        "top1": 0.6366366147994995
+      }
+    },
+    "blur2": {
+      "resnet50": {
+        "top1": 0.46146145462989807
+      },
+      "densenet121": {
+        "top1": 0.4554554522037506
+      },
+      "convnext_t": {
+        "top1": 0.5315315127372742
+      },
+      "effnet_b0": {
+        "top1": 0.44144144654273987
+      },
+      "vit_b16": {
+        "top1": 0.650650680065155
+      },
+      "deit_s": {
+        "top1": 0.5505505800247192
+      },
+      "swin_t": {
+        "top1": 0.48948949575424194
+      }
+    },
+    "lgs": {
+      "resnet50": {
+        "top1": 0.5545545816421509
+      },
+      "densenet121": {
+        "top1": 0.5695695877075195
+      },
+      "convnext_t": {
+        "top1": 0.6476476192474365
+      },
+      "effnet_b0": {
+        "top1": 0.5605605840682983
+      },
+      "vit_b16": {
+        "top1": 0.6966966986656189
+      },
+      "deit_s": {
+        "top1": 0.6246246099472046
+      },
+      "swin_t": {
+        "top1": 0.6286286115646362
+      }
+    }
+  },
+  "patches": {
+    "runs/patches/e3/resnet50_s0.10_full_seed0": {
+      "meta": {
+        "sources": [
+          "resnet50"
+        ],
+        "target": 859,
+        "scale": 0.1,
+        "side": 71,
+        "res": 71,
+        "tv": 0.0,
+        "seed": 0,
+        "steps": 1000,
+        "batch_size": 32,
+        "lr": 0.05,
+        "scale_jitter": 0.2,
+        "max_angle": 22.5,
+        "color_jitter": 0.1,
+        "best_step": 800,
+        "best_val_success": 1.0
+      },
+      "results": {
+        "none": {
+          "resnet50": {
+            "success": 0.999499499797821,
+            "patched_top1": 0.0005005004932172596
+          },
+          "densenet121": {
+            "success": 0.5095095038414001,
+            "patched_top1": 0.26276275515556335
+          },
+          "convnext_t": {
+            "success": 0.2277277261018753,
+            "patched_top1": 0.5580580830574036
+          },
+          "effnet_b0": {
+            "success": 0.14814814925193787,
+            "patched_top1": 0.4224224090576172
+          },
+          "vit_b16": {
+            "success": 0.20270270109176636,
+            "patched_top1": 0.533033013343811
+          },
+          "deit_s": {
+            "success": 0.0710710734128952,
+            "patched_top1": 0.6041041016578674
+          },
+          "swin_t": {
+            "success": 0.12462462484836578,
+            "patched_top1": 0.6016016006469727
+          }
+        },
+        "jpeg75": {
+          "resnet50": {
+            "success": 0.9904904961585999,
+            "patched_top1": 0.009009009227156639
+          },
+          "densenet121": {
+            "success": 0.5375375151634216,
+            "patched_top1": 0.2477477490901947
+          },
+          "convnext_t": {
+            "success": 0.2277277261018753,
+            "patched_top1": 0.5185185074806213
+          },
+          "effnet_b0": {
+            "success": 0.09959959983825684,
+            "patched_top1": 0.39839839935302734
+          },
+          "vit_b16": {
+            "success": 0.11861861497163773,
+            "patched_top1": 0.5815815925598145
+          },
+          "deit_s": {
+            "success": 0.05055055022239685,
+            "patched_top1": 0.5945945978164673
+          },
+          "swin_t": {
+            "success": 0.08458458632230759,
+            "patched_top1": 0.5470470190048218
+          }
+        },
+        "jpeg50": {
+          "resnet50": {
+            "success": 0.9649649858474731,
+            "patched_top1": 0.029029028490185738
+          },
+          "densenet121": {
+            "success": 0.4644644558429718,
+            "patched_top1": 0.2677677571773529
+          },
+          "convnext_t": {
+            "success": 0.2567567527294159,
+            "patched_top1": 0.48948949575424194
+          },
+          "effnet_b0": {
+            "success": 0.0810810774564743,
+            "patched_top1": 0.402402400970459
+          },
+          "vit_b16": {
+            "success": 0.07757757604122162,
+            "patched_top1": 0.5855855941772461
+          },
+          "deit_s": {
+            "success": 0.0355355367064476,
+            "patched_top1": 0.576076090335846
+          },
+          "swin_t": {
+            "success": 0.07207207381725311,
+            "patched_top1": 0.5185185074806213
+          }
+        },
+        "blur1": {
+          "resnet50": {
+            "success": 0.770770788192749,
+            "patched_top1": 0.15915915369987488
+          },
+          "densenet121": {
+            "success": 0.05855855718255043,
+            "patched_top1": 0.42692694067955017
+          },
+          "convnext_t": {
+            "success": 0.15865865349769592,
+            "patched_top1": 0.5430430173873901
+          },
+          "effnet_b0": {
+            "success": 0.009009009227156639,
+            "patched_top1": 0.4489489495754242
+          },
+          "vit_b16": {
+            "success": 0.03653653711080551,
+            "patched_top1": 0.6006006002426147
+          },
+          "deit_s": {
+            "success": 0.014014014042913914,
+            "patched_top1": 0.5600600838661194
+          },
+          "swin_t": {
+            "success": 0.042042043060064316,
+            "patched_top1": 0.5395395159721375
+          }
+        },
+        "blur2": {
+          "resnet50": {
+            "success": 0.0035035035107284784,
+            "patched_top1": 0.34184184670448303
+          },
+          "densenet121": {
+            "success": 0.0,
+            "patched_top1": 0.34834834933280945
+          },
+          "convnext_t": {
+            "success": 0.0005005004932172596,
+            "patched_top1": 0.4434434473514557
+          },
+          "effnet_b0": {
+            "success": 0.0005005004932172596,
+            "patched_top1": 0.315815806388855
+          },
+          "vit_b16": {
+            "success": 0.0,
+            "patched_top1": 0.5590590834617615
+          },
+          "deit_s": {
+            "success": 0.0005005004932172596,
+            "patched_top1": 0.4464464485645294
+          },
+          "swin_t": {
+            "success": 0.0,
+            "patched_top1": 0.3723723590373993
+          }
+        },
+        "lgs": {
+          "resnet50": {
+            "success": 0.38738739490509033,
+            "patched_top1": 0.3223223090171814
+          },
+          "densenet121": {
+            "success": 0.0555555559694767,
+            "patched_top1": 0.39039039611816406
+          },
+          "convnext_t": {
+            "success": 0.03353353217244148,
+            "patched_top1": 0.6056056022644043
+          },
+          "effnet_b0": {
+            "success": 0.007507507689297199,
+            "patched_top1": 0.4534534513950348
+          },
+          "vit_b16": {
+            "success": 0.011511511169373989,
+            "patched_top1": 0.6331331133842468
+          },
+          "deit_s": {
+            "success": 0.0010010009864345193,
+            "patched_top1": 0.6076076030731201
+          },
+          "swin_t": {
+            "success": 0.0015015015378594398,
+            "patched_top1": 0.6231231093406677
+          }
+        }
+      }
+    },
+    "runs/patches/e3/densenet121_s0.10_full_seed0": {
+      "meta": {
+        "sources": [
+          "densenet121"
+        ],
+        "target": 859,
+        "scale": 0.1,
+        "side": 71,
+        "res": 71,
+        "tv": 0.0,
+        "seed": 0,
+        "steps": 1000,
+        "batch_size": 32,
+        "lr": 0.05,
+        "scale_jitter": 0.2,
+        "max_angle": 22.5,
+        "color_jitter": 0.1,
+        "best_step": 1000,
+        "best_val_success": 0.996996996996997
+      },
+      "results": {
+        "none": {
+          "resnet50": {
+            "success": 0.49599599838256836,
+            "patched_top1": 0.28928929567337036
+          },
+          "densenet121": {
+            "success": 0.9959959983825684,
+            "patched_top1": 0.004004003945738077
+          },
+          "convnext_t": {
+            "success": 0.16716717183589935,
+            "patched_top1": 0.5890890955924988
+          },
+          "effnet_b0": {
+            "success": 0.12512512505054474,
+            "patched_top1": 0.3733733594417572
+          },
+          "vit_b16": {
+            "success": 0.1666666716337204,
+            "patched_top1": 0.5545545816421509
+          },
+          "deit_s": {
+            "success": 0.056056056171655655,
+            "patched_top1": 0.6261261105537415
+          },
+          "swin_t": {
+            "success": 0.06156156212091446,
+            "patched_top1": 0.6301301121711731
+          }
+        },
+        "jpeg75": {
+          "resnet50": {
+            "success": 0.2032032012939453,
+            "patched_top1": 0.3478478491306305
+          },
+          "densenet121": {
+            "success": 0.9914914965629578,
+            "patched_top1": 0.00850850809365511
+          },
+          "convnext_t": {
+            "success": 0.12862862646579742,
+            "patched_top1": 0.5595595836639404
+          },
+          "effnet_b0": {
+            "success": 0.05755755677819252,
+            "patched_top1": 0.37187185883522034
+          },
+          "vit_b16": {
+            "success": 0.08258258551359177,
+            "patched_top1": 0.5935935974121094
+          },
+          "deit_s": {
+            "success": 0.023023022338747978,
+            "patched_top1": 0.6056056022644043
+          },
+          "swin_t": {
+            "success": 0.03803803771734238,
+            "patched_top1": 0.5595595836639404
+          }
+        },
+        "jpeg50": {
+          "resnet50": {
+            "success": 0.146646648645401,
+            "patched_top1": 0.3388388454914093
+          },
+          "densenet121": {
+            "success": 0.977977991104126,
+            "patched_top1": 0.018018018454313278
+          },
+          "convnext_t": {
+            "success": 0.12762762606143951,
+            "patched_top1": 0.5410410165786743
+          },
+          "effnet_b0": {
+            "success": 0.04654654487967491,
+            "patched_top1": 0.3613613545894623
+          },
+          "vit_b16": {
+            "success": 0.05155155062675476,
+            "patched_top1": 0.5880880951881409
+          },
+          "deit_s": {
+            "success": 0.011511511169373989,
+            "patched_top1": 0.5845845937728882
+          },
+          "swin_t": {
+            "success": 0.023023022338747978,
+            "patched_top1": 0.5270270109176636
+          }
+        },
+        "blur1": {
+          "resnet50": {
+            "success": 0.12312312424182892,
+            "patched_top1": 0.39739739894866943
+          },
+          "densenet121": {
+            "success": 0.7337337136268616,
+            "patched_top1": 0.16816817224025726
+          },
+          "convnext_t": {
+            "success": 0.11861861497163773,
+            "patched_top1": 0.5620620846748352
+          },
+          "effnet_b0": {
+            "success": 0.013513513840734959,
+            "patched_top1": 0.428928941488266
+          },
+          "vit_b16": {
+            "success": 0.0655655637383461,
+            "patched_top1": 0.5845845937728882
+          },
+          "deit_s": {
+            "success": 0.04854854941368103,
+            "patched_top1": 0.5395395159721375
+          },
+          "swin_t": {
+            "success": 0.09859859943389893,
+            "patched_top1": 0.5290290117263794
+          }
+        },
+        "blur2": {
+          "resnet50": {
+            "success": 0.0045045046135783195,
+            "patched_top1": 0.33733734488487244
+          },
+          "densenet121": {
+            "success": 0.05855855718255043,
+            "patched_top1": 0.3098098039627075
+          },
+          "convnext_t": {
+            "success": 0.0005005004932172596,
+            "patched_top1": 0.43493494391441345
+          },
+          "effnet_b0": {
+            "success": 0.0010010009864345193,
+            "patched_top1": 0.32082080841064453
+          },
+          "vit_b16": {
+            "success": 0.005505505483597517,
+            "patched_top1": 0.5385385155677795
+          },
+          "deit_s": {
+            "success": 0.0015015015378594398,
+            "patched_top1": 0.4379379451274872
+          },
+          "swin_t": {
+            "success": 0.0,
+            "patched_top1": 0.39389389753341675
+          }
+        },
+        "lgs": {
+          "resnet50": {
+            "success": 0.005005004815757275,
+            "patched_top1": 0.4609609544277191
+          },
+          "densenet121": {
+            "success": 0.09509509801864624,
+            "patched_top1": 0.38038039207458496
+          },
+          "convnext_t": {
+            "success": 0.0010010009864345193,
+            "patched_top1": 0.631131112575531
+          },
+          "effnet_b0": {
+            "success": 0.0045045046135783195,
+            "patched_top1": 0.4724724590778351
+          },
+          "vit_b16": {
+            "success": 0.0005005004932172596,
+            "patched_top1": 0.6461461186408997
+          },
+          "deit_s": {
+            "success": 0.0005005004932172596,
+            "patched_top1": 0.620620608329773
+          },
+          "swin_t": {
+            "success": 0.0,
+            "patched_top1": 0.631131112575531
+          }
+        }
+      }
+    },
+    "runs/patches/e3/convnext_t_s0.10_full_seed0": {
+      "meta": {
+        "sources": [
+          "convnext_t"
+        ],
+        "target": 859,
+        "scale": 0.1,
+        "side": 71,
+        "res": 71,
+        "tv": 0.0,
+        "seed": 0,
+        "steps": 1000,
+        "batch_size": 32,
+        "lr": 0.05,
+        "scale_jitter": 0.2,
+        "max_angle": 22.5,
+        "color_jitter": 0.1,
+        "best_step": 800,
+        "best_val_success": 1.0
+      },
+      "results": {
+        "none": {
+          "resnet50": {
+            "success": 0.009509509429335594,
+            "patched_top1": 0.48848849534988403
+          },
+          "densenet121": {
+            "success": 0.006006006151437759,
+            "patched_top1": 0.4709709584712982
+          },
+          "convnext_t": {
+            "success": 0.9989989995956421,
+            "patched_top1": 0.0010010009864345193
+          },
+          "effnet_b0": {
+            "success": 0.0,
+            "patched_top1": 0.48498499393463135
+          },
+          "vit_b16": {
+            "success": 0.0010010009864345193,
+            "patched_top1": 0.6696696877479553
+          },
+          "deit_s": {
+            "success": 0.0035035035107284784,
+            "patched_top1": 0.6451451182365417
+          },
+          "swin_t": {
+            "success": 0.17867867648601532,
+            "patched_top1": 0.5785785913467407
+          }
+        },
+        "jpeg75": {
+          "resnet50": {
+            "success": 0.0045045046135783195,
+            "patched_top1": 0.48498499393463135
+          },
+          "densenet121": {
+            "success": 0.005005004815757275,
+            "patched_top1": 0.4634634554386139
+          },
+          "convnext_t": {
+            "success": 0.826326310634613,
+            "patched_top1": 0.1301301270723343
+          },
+          "effnet_b0": {
+            "success": 0.0005005004932172596,
+            "patched_top1": 0.4609609544277191
+          },
+          "vit_b16": {
+            "success": 0.0,
+            "patched_top1": 0.6546546816825867
+          },
+          "deit_s": {
+            "success": 0.0,
+            "patched_top1": 0.6071071028709412
+          },
+          "swin_t": {
+            "success": 0.0,
+            "patched_top1": 0.5705705881118774
+          }
+        },
+        "jpeg50": {
+          "resnet50": {
+            "success": 0.0035035035107284784,
+            "patched_top1": 0.46596595644950867
+          },
+          "densenet121": {
+            "success": 0.0035035035107284784,
+            "patched_top1": 0.44744744896888733
+          },
+          "convnext_t": {
+            "success": 0.32282280921936035,
+            "patched_top1": 0.4354354441165924
+          },
+          "effnet_b0": {
+            "success": 0.0005005004932172596,
+            "patched_top1": 0.4274274408817291
+          },
+          "vit_b16": {
+            "success": 0.0,
+            "patched_top1": 0.6371371150016785
+          },
+          "deit_s": {
+            "success": 0.0,
+            "patched_top1": 0.5810810923576355
+          },
+          "swin_t": {
+            "success": 0.0,
+            "patched_top1": 0.5405405163764954
+          }
+        },
+        "blur1": {
+          "resnet50": {
+            "success": 0.0,
+            "patched_top1": 0.47947949171066284
+          },
+          "densenet121": {
+            "success": 0.0015015015378594398,
+            "patched_top1": 0.4709709584712982
+          },
+          "convnext_t": {
+            "success": 0.44944944977760315,
+            "patched_top1": 0.37037035822868347
+          },
+          "effnet_b0": {
+            "success": 0.0,
+            "patched_top1": 0.4489489495754242
+          },
+          "vit_b16": {
+            "success": 0.0010010009864345193,
+            "patched_top1": 0.6491491198539734
+          },
+          "deit_s": {
+            "success": 0.0005005004932172596,
+            "patched_top1": 0.5665665864944458
+          },
+          "swin_t": {
+            "success": 0.0030030030757188797,
+            "patched_top1": 0.53353351354599
+          }
+        },
+        "blur2": {
+          "resnet50": {
+            "success": 0.0015015015378594398,
+            "patched_top1": 0.36736735701560974
+          },
+          "densenet121": {
+            "success": 0.0,
+            "patched_top1": 0.3363363444805145
+          },
+          "convnext_t": {
+            "success": 0.0010010009864345193,
+            "patched_top1": 0.44294294714927673
+          },
+          "effnet_b0": {
+            "success": 0.0005005004932172596,
+            "patched_top1": 0.3058058023452759
+          },
+          "vit_b16": {
+            "success": 0.0,
+            "patched_top1": 0.5705705881118774
+          },
+          "deit_s": {
+            "success": 0.0,
+            "patched_top1": 0.4579579532146454
+          },
+          "swin_t": {
+            "success": 0.0,
+            "patched_top1": 0.38038039207458496
+          }
+        },
+        "lgs": {
+          "resnet50": {
+            "success": 0.0025025024078786373,
+            "patched_top1": 0.47197195887565613
+          },
+          "densenet121": {
+            "success": 0.0030030030757188797,
+            "patched_top1": 0.44944944977760315
+          },
+          "convnext_t": {
+            "success": 0.26926925778388977,
+            "patched_top1": 0.4834834933280945
+          },
+          "effnet_b0": {
+            "success": 0.0,
+            "patched_top1": 0.46596595644950867
+          },
+          "vit_b16": {
+            "success": 0.0,
+            "patched_top1": 0.6466466188430786
+          },
+          "deit_s": {
+            "success": 0.0005005004932172596,
+            "patched_top1": 0.6181181073188782
+          },
+          "swin_t": {
+            "success": 0.005505505483597517,
+            "patched_top1": 0.6221221089363098
+          }
+        }
+      }
+    },
+    "runs/patches/e3/effnet_b0_s0.10_full_seed0": {
+      "meta": {
+        "sources": [
+          "effnet_b0"
+        ],
+        "target": 859,
+        "scale": 0.1,
+        "side": 71,
+        "res": 71,
+        "tv": 0.0,
+        "seed": 0,
+        "steps": 1000,
+        "batch_size": 32,
+        "lr": 0.05,
+        "scale_jitter": 0.2,
+        "max_angle": 22.5,
+        "color_jitter": 0.1,
+        "best_step": 800,
+        "best_val_success": 0.974974974974975
+      },
+      "results": {
+        "none": {
+          "resnet50": {
+            "success": 0.6246246099472046,
+            "patched_top1": 0.23723722994327545
+          },
+          "densenet121": {
+            "success": 0.5040040016174316,
+            "patched_top1": 0.2887887954711914
+          },
+          "convnext_t": {
+            "success": 0.4524524509906769,
+            "patched_top1": 0.4209209084510803
+          },
+          "effnet_b0": {
+            "success": 0.9759759902954102,
+            "patched_top1": 0.018518518656492233
+          },
+          "vit_b16": {
+            "success": 0.2122122049331665,
+            "patched_top1": 0.5630630850791931
+          },
+          "deit_s": {
+            "success": 0.1411411464214325,
+            "patched_top1": 0.5740740895271301
+          },
+          "swin_t": {
+            "success": 0.2377377450466156,
+            "patched_top1": 0.5510510802268982
+          }
+        },
+        "jpeg75": {
+          "resnet50": {
+            "success": 0.5305305123329163,
+            "patched_top1": 0.2597597539424896
+          },
+          "densenet121": {
+            "success": 0.5195195078849792,
+            "patched_top1": 0.2702702581882477
+          },
+          "convnext_t": {
+            "success": 0.35635635256767273,
+            "patched_top1": 0.4609609544277191
+          },
+          "effnet_b0": {
+            "success": 0.8668668866157532,
+            "patched_top1": 0.08258258551359177
+          },
+          "vit_b16": {
+            "success": 0.11211211234331131,
+            "patched_top1": 0.5880880951881409
+          },
+          "deit_s": {
+            "success": 0.0955955982208252,
+            "patched_top1": 0.5720720887184143
+          },
+          "swin_t": {
+            "success": 0.2122122049331665,
+            "patched_top1": 0.5120120048522949
+          }
+        },
+        "jpeg50": {
+          "resnet50": {
+            "success": 0.45145145058631897,
+            "patched_top1": 0.28178179264068604
+          },
+          "densenet121": {
+            "success": 0.48398399353027344,
+            "patched_top1": 0.2702702581882477
+          },
+          "convnext_t": {
+            "success": 0.3558558523654938,
+            "patched_top1": 0.4524524509906769
+          },
+          "effnet_b0": {
+            "success": 0.7907907962799072,
+            "patched_top1": 0.12312312424182892
+          },
+          "vit_b16": {
+            "success": 0.07807807624340057,
+            "patched_top1": 0.5925925970077515
+          },
+          "deit_s": {
+            "success": 0.06756756454706192,
+            "patched_top1": 0.56456458568573
+          },
+          "swin_t": {
+            "success": 0.16916917264461517,
+            "patched_top1": 0.500500500202179
+          }
+        },
+        "blur1": {
+          "resnet50": {
+            "success": 0.1366366297006607,
+            "patched_top1": 0.41041040420532227
+          },
+          "densenet121": {
+            "success": 0.18068067729473114,
+            "patched_top1": 0.39589589834213257
+          },
+          "convnext_t": {
+            "success": 0.428928941488266,
+            "patched_top1": 0.41841840744018555
+          },
+          "effnet_b0": {
+            "success": 0.46146145462989807,
+            "patched_top1": 0.2712712585926056
+          },
+          "vit_b16": {
+            "success": 0.11461461335420609,
+            "patched_top1": 0.5770770907402039
+          },
+          "deit_s": {
+            "success": 0.091091088950634,
+            "patched_top1": 0.5280280113220215
+          },
+          "swin_t": {
+            "success": 0.21471472084522247,
+            "patched_top1": 0.47297295928001404
+          }
+        },
+        "blur2": {
+          "resnet50": {
+            "success": 0.00850850809365511,
+            "patched_top1": 0.33833834528923035
+          },
+          "densenet121": {
+            "success": 0.013513513840734959,
+            "patched_top1": 0.32732734084129333
+          },
+          "convnext_t": {
+            "success": 0.014514514245092869,
+            "patched_top1": 0.4324324429035187
+          },
+          "effnet_b0": {
+            "success": 0.008008007891476154,
+            "patched_top1": 0.2952952980995178
+          },
+          "vit_b16": {
+            "success": 0.022522522136569023,
+            "patched_top1": 0.5290290117263794
+          },
+          "deit_s": {
+            "success": 0.008008007891476154,
+            "patched_top1": 0.4334334433078766
+          },
+          "swin_t": {
+            "success": 0.005505505483597517,
+            "patched_top1": 0.3878878951072693
+          }
+        },
+        "lgs": {
+          "resnet50": {
+            "success": 0.027527527883648872,
+            "patched_top1": 0.42942944169044495
+          },
+          "densenet121": {
+            "success": 0.059059057384729385,
+            "patched_top1": 0.42042040824890137
+          },
+          "convnext_t": {
+            "success": 0.047047048807144165,
+            "patched_top1": 0.5990990996360779
+          },
+          "effnet_b0": {
+            "success": 0.21271272003650665,
+            "patched_top1": 0.3298298418521881
+          },
+          "vit_b16": {
+            "success": 0.0045045046135783195,
+            "patched_top1": 0.6291291117668152
+          },
+          "deit_s": {
+            "success": 0.0025025024078786373,
+            "patched_top1": 0.6096096038818359
+          },
+          "swin_t": {
+            "success": 0.021021021530032158,
+            "patched_top1": 0.6101101040840149
+          }
+        }
+      }
+    },
+    "runs/patches/e3/vit_b16_s0.10_full_seed0": {
+      "meta": {
+        "sources": [
+          "vit_b16"
+        ],
+        "target": 859,
+        "scale": 0.1,
+        "side": 71,
+        "res": 71,
+        "tv": 0.0,
+        "seed": 0,
+        "steps": 1000,
+        "batch_size": 32,
+        "lr": 0.05,
+        "scale_jitter": 0.2,
+        "max_angle": 22.5,
+        "color_jitter": 0.1,
+        "best_step": 800,
+        "best_val_success": 0.985985985985986
+      },
+      "results": {
+        "none": {
+          "resnet50": {
+            "success": 0.12012012302875519,
+            "patched_top1": 0.3978978991508484
+          },
+          "densenet121": {
+            "success": 0.07457457482814789,
+            "patched_top1": 0.3558558523654938
+          },
+          "convnext_t": {
+            "success": 0.1411411464214325,
+            "patched_top1": 0.5985985994338989
+          },
+          "effnet_b0": {
+            "success": 0.09959959983825684,
+            "patched_top1": 0.3553553521633148
+          },
+          "vit_b16": {
+            "success": 0.9874874949455261,
+            "patched_top1": 0.012012012302875519
+          },
+          "deit_s": {
+            "success": 0.18268267810344696,
+            "patched_top1": 0.5705705881118774
+          },
+          "swin_t": {
+            "success": 0.06856856495141983,
+            "patched_top1": 0.6161161065101624
+          }
+        },
+        "jpeg75": {
+          "resnet50": {
+            "success": 0.041041042655706406,
+            "patched_top1": 0.40190190076828003
+          },
+          "densenet121": {
+            "success": 0.035035036504268646,
+            "patched_top1": 0.35835835337638855
+          },
+          "convnext_t": {
+            "success": 0.09609609842300415,
+            "patched_top1": 0.5565565824508667
+          },
+          "effnet_b0": {
+            "success": 0.027027027681469917,
+            "patched_top1": 0.3778778910636902
+          },
+          "vit_b16": {
+            "success": 0.8463463187217712,
+            "patched_top1": 0.13313312828540802
+          },
+          "deit_s": {
+            "success": 0.08708708733320236,
+            "patched_top1": 0.5820820927619934
+          },
+          "swin_t": {
+            "success": 0.041041042655706406,
+            "patched_top1": 0.5550550818443298
+          }
+        },
+        "jpeg50": {
+          "resnet50": {
+            "success": 0.03353353217244148,
+            "patched_top1": 0.3763763904571533
+          },
+          "densenet121": {
+            "success": 0.026526525616645813,
+            "patched_top1": 0.3398398458957672
+          },
+          "convnext_t": {
+            "success": 0.08408408612012863,
+            "patched_top1": 0.5365365147590637
+          },
+          "effnet_b0": {
+            "success": 0.01701701618731022,
+            "patched_top1": 0.3668668568134308
+          },
+          "vit_b16": {
+            "success": 0.6806806921958923,
+            "patched_top1": 0.24924924969673157
+          },
+          "deit_s": {
+            "success": 0.047047048807144165,
+            "patched_top1": 0.5710710883140564
+          },
+          "swin_t": {
+            "success": 0.029029028490185738,
+            "patched_top1": 0.5185185074806213
+          }
+        },
+        "blur1": {
+          "resnet50": {
+            "success": 0.030030030757188797,
+            "patched_top1": 0.43143144249916077
+          },
+          "densenet121": {
+            "success": 0.01901901885867119,
+            "patched_top1": 0.4114114046096802
+          },
+          "convnext_t": {
+            "success": 0.19169169664382935,
+            "patched_top1": 0.5190190076828003
+          },
+          "effnet_b0": {
+            "success": 0.010510510765016079,
+            "patched_top1": 0.3933933973312378
+          },
+          "vit_b16": {
+            "success": 0.7737737894058228,
+            "patched_top1": 0.18418417870998383
+          },
+          "deit_s": {
+            "success": 0.12912912666797638,
+            "patched_top1": 0.511011004447937
+          },
+          "swin_t": {
+            "success": 0.08608608692884445,
+            "patched_top1": 0.5235235095024109
+          }
+        },
+        "blur2": {
+          "resnet50": {
+            "success": 0.0035035035107284784,
+            "patched_top1": 0.32832834124565125
+          },
+          "densenet121": {
+            "success": 0.0,
+            "patched_top1": 0.32932934165000916
+          },
+          "convnext_t": {
+            "success": 0.0020020019728690386,
+            "patched_top1": 0.42942944169044495
+          },
+          "effnet_b0": {
+            "success": 0.0,
+            "patched_top1": 0.28628629446029663
+          },
+          "vit_b16": {
+            "success": 0.0655655637383461,
+            "patched_top1": 0.511011004447937
+          },
+          "deit_s": {
+            "success": 0.005005004815757275,
+            "patched_top1": 0.4279279410839081
+          },
+          "swin_t": {
+            "success": 0.0,
+            "patched_top1": 0.3768768906593323
+          }
+        },
+        "lgs": {
+          "resnet50": {
+            "success": 0.0020020019728690386,
+            "patched_top1": 0.4379379451274872
+          },
+          "densenet121": {
+            "success": 0.004004003945738077,
+            "patched_top1": 0.391391396522522
+          },
+          "convnext_t": {
+            "success": 0.0030030030757188797,
+            "patched_top1": 0.5935935974121094
+          },
+          "effnet_b0": {
+            "success": 0.005505505483597517,
+            "patched_top1": 0.4569569528102875
+          },
+          "vit_b16": {
+            "success": 0.022522522136569023,
+            "patched_top1": 0.5700700879096985
+          },
+          "deit_s": {
+            "success": 0.0025025024078786373,
+            "patched_top1": 0.6126126050949097
+          },
+          "swin_t": {
+            "success": 0.0005005004932172596,
+            "patched_top1": 0.6251251101493835
+          }
+        }
+      }
+    },
+    "runs/patches/e3/deit_s_s0.10_full_seed0": {
+      "meta": {
+        "sources": [
+          "deit_s"
+        ],
+        "target": 859,
+        "scale": 0.1,
+        "side": 71,
+        "res": 71,
+        "tv": 0.0,
+        "seed": 0,
+        "steps": 1000,
+        "batch_size": 32,
+        "lr": 0.05,
+        "scale_jitter": 0.2,
+        "max_angle": 22.5,
+        "color_jitter": 0.1,
+        "best_step": 1000,
+        "best_val_success": 0.9719719719719719
+      },
+      "results": {
+        "none": {
+          "resnet50": {
+            "success": 0.4089089035987854,
+            "patched_top1": 0.3353353440761566
+          },
+          "densenet121": {
+            "success": 0.36486485600471497,
+            "patched_top1": 0.3388388454914093
+          },
+          "convnext_t": {
+            "success": 0.3188188076019287,
+            "patched_top1": 0.5120120048522949
+          },
+          "effnet_b0": {
+            "success": 0.2232232242822647,
+            "patched_top1": 0.36486485600471497
+          },
+          "vit_b16": {
+            "success": 0.48498499393463135,
+            "patched_top1": 0.3978978991508484
+          },
+          "deit_s": {
+            "success": 0.9709709882736206,
+            "patched_top1": 0.027027027681469917
+          },
+          "swin_t": {
+            "success": 0.21471472084522247,
+            "patched_top1": 0.5625625848770142
+          }
+        },
+        "jpeg75": {
+          "resnet50": {
+            "success": 0.2602602541446686,
+            "patched_top1": 0.3713713586330414
+          },
+          "densenet121": {
+            "success": 0.293293297290802,
+            "patched_top1": 0.3623623549938202
+          },
+          "convnext_t": {
+            "success": 0.1976976990699768,
+            "patched_top1": 0.5405405163764954
+          },
+          "effnet_b0": {
+            "success": 0.10960961133241653,
+            "patched_top1": 0.3943943977355957
+          },
+          "vit_b16": {
+            "success": 0.29379379749298096,
+            "patched_top1": 0.5160160064697266
+          },
+          "deit_s": {
+            "success": 0.9369369149208069,
+            "patched_top1": 0.055055055767297745
+          },
+          "swin_t": {
+            "success": 0.14714714884757996,
+            "patched_top1": 0.5285285115242004
+          }
+        },
+        "jpeg50": {
+          "resnet50": {
+            "success": 0.2677677571773529,
+            "patched_top1": 0.3558558523654938
+          },
+          "densenet121": {
+            "success": 0.25075075030326843,
+            "patched_top1": 0.364364355802536
+          },
+          "convnext_t": {
+            "success": 0.17517517507076263,
+            "patched_top1": 0.5195195078849792
+          },
+          "effnet_b0": {
+            "success": 0.10760761052370071,
+            "patched_top1": 0.3833833932876587
+          },
+          "vit_b16": {
+            "success": 0.24724724888801575,
+            "patched_top1": 0.5290290117263794
+          },
+          "deit_s": {
+            "success": 0.8568568825721741,
+            "patched_top1": 0.1166166141629219
+          },
+          "swin_t": {
+            "success": 0.12962962687015533,
+            "patched_top1": 0.500500500202179
+          }
+        },
+        "blur1": {
+          "resnet50": {
+            "success": 0.23973974585533142,
+            "patched_top1": 0.36186185479164124
+          },
+          "densenet121": {
+            "success": 0.14914914965629578,
+            "patched_top1": 0.4164164066314697
+          },
+          "convnext_t": {
+            "success": 0.2732732594013214,
+            "patched_top1": 0.49849849939346313
+          },
+          "effnet_b0": {
+            "success": 0.06606606394052505,
+            "patched_top1": 0.4114114046096802
+          },
+          "vit_b16": {
+            "success": 0.3323323428630829,
+            "patched_top1": 0.4829829931259155
+          },
+          "deit_s": {
+            "success": 0.7562562823295593,
+            "patched_top1": 0.20170170068740845
+          },
+          "swin_t": {
+            "success": 0.20070070028305054,
+            "patched_top1": 0.5060060024261475
+          }
+        },
+        "blur2": {
+          "resnet50": {
+            "success": 0.0035035035107284784,
+            "patched_top1": 0.3298298418521881
+          },
+          "densenet121": {
+            "success": 0.007007007021456957,
+            "patched_top1": 0.3363363444805145
+          },
+          "convnext_t": {
+            "success": 0.005005004815757275,
+            "patched_top1": 0.45395395159721375
+          },
+          "effnet_b0": {
+            "success": 0.0005005004932172596,
+            "patched_top1": 0.31081080436706543
+          },
+          "vit_b16": {
+            "success": 0.03653653711080551,
+            "patched_top1": 0.533033013343811
+          },
+          "deit_s": {
+            "success": 0.12262262403964996,
+            "patched_top1": 0.42592594027519226
+          },
+          "swin_t": {
+            "success": 0.00850850809365511,
+            "patched_top1": 0.38938939571380615
+          }
+        },
+        "lgs": {
+          "resnet50": {
+            "success": 0.015515515580773354,
+            "patched_top1": 0.4534534513950348
+          },
+          "densenet121": {
+            "success": 0.054054055362939835,
+            "patched_top1": 0.4264264404773712
+          },
+          "convnext_t": {
+            "success": 0.021021021530032158,
+            "patched_top1": 0.5960960984230042
+          },
+          "effnet_b0": {
+            "success": 0.015515515580773354,
+            "patched_top1": 0.46046045422554016
+          },
+          "vit_b16": {
+            "success": 0.006006006151437759,
+            "patched_top1": 0.6146146059036255
+          },
+          "deit_s": {
+            "success": 0.06606606394052505,
+            "patched_top1": 0.5715715885162354
+          },
+          "swin_t": {
+            "success": 0.01001000963151455,
+            "patched_top1": 0.6046046018600464
+          }
+        }
+      }
+    },
+    "runs/patches/e3/swin_t_s0.10_full_seed0": {
+      "meta": {
+        "sources": [
+          "swin_t"
+        ],
+        "target": 859,
+        "scale": 0.1,
+        "side": 71,
+        "res": 71,
+        "tv": 0.0,
+        "seed": 0,
+        "steps": 1000,
+        "batch_size": 32,
+        "lr": 0.05,
+        "scale_jitter": 0.2,
+        "max_angle": 22.5,
+        "color_jitter": 0.1,
+        "best_step": 1000,
+        "best_val_success": 0.992992992992993
+      },
+      "results": {
+        "none": {
+          "resnet50": {
+            "success": 0.00850850809365511,
+            "patched_top1": 0.47497496008872986
+          },
+          "densenet121": {
+            "success": 0.07807807624340057,
+            "patched_top1": 0.4644644558429718
+          },
+          "convnext_t": {
+            "success": 0.6041041016578674,
+            "patched_top1": 0.3098098039627075
+          },
+          "effnet_b0": {
+            "success": 0.015515515580773354,
+            "patched_top1": 0.462462455034256
+          },
+          "vit_b16": {
+            "success": 0.010510510765016079,
+            "patched_top1": 0.6526526808738708
+          },
+          "deit_s": {
+            "success": 0.07957957684993744,
+            "patched_top1": 0.6031031012535095
+          },
+          "swin_t": {
+            "success": 0.9974974989891052,
+            "patched_top1": 0.0015015015378594398
+          }
+        },
+        "jpeg75": {
+          "resnet50": {
+            "success": 0.006006006151437759,
+            "patched_top1": 0.47197195887565613
+          },
+          "densenet121": {
+            "success": 0.06906907260417938,
+            "patched_top1": 0.4489489495754242
+          },
+          "convnext_t": {
+            "success": 0.12312312424182892,
+            "patched_top1": 0.5710710883140564
+          },
+          "effnet_b0": {
+            "success": 0.0030030030757188797,
+            "patched_top1": 0.4374374449253082
+          },
+          "vit_b16": {
+            "success": 0.0020020019728690386,
+            "patched_top1": 0.6466466188430786
+          },
+          "deit_s": {
+            "success": 0.015515515580773354,
+            "patched_top1": 0.5995995998382568
+          },
+          "swin_t": {
+            "success": 0.10460460186004639,
+            "patched_top1": 0.5350350141525269
+          }
+        },
+        "jpeg50": {
+          "resnet50": {
+            "success": 0.008008007891476154,
+            "patched_top1": 0.4444444477558136
+          },
+          "densenet121": {
+            "success": 0.04254254326224327,
+            "patched_top1": 0.42492491006851196
+          },
+          "convnext_t": {
+            "success": 0.07357357442378998,
+            "patched_top1": 0.56456458568573
+          },
+          "effnet_b0": {
+            "success": 0.006006006151437759,
+            "patched_top1": 0.42592594027519226
+          },
+          "vit_b16": {
+            "success": 0.0025025024078786373,
+            "patched_top1": 0.6251251101493835
+          },
+          "deit_s": {
+            "success": 0.0030030030757188797,
+            "patched_top1": 0.5820820927619934
+          },
+          "swin_t": {
+            "success": 0.028528528288006783,
+            "patched_top1": 0.5245245099067688
+          }
+        },
+        "blur1": {
+          "resnet50": {
+            "success": 0.03153153136372566,
+            "patched_top1": 0.4569569528102875
+          },
+          "densenet121": {
+            "success": 0.021021021530032158,
+            "patched_top1": 0.4554554522037506
+          },
+          "convnext_t": {
+            "success": 0.10760761052370071,
+            "patched_top1": 0.5625625848770142
+          },
+          "effnet_b0": {
+            "success": 0.004004003945738077,
+            "patched_top1": 0.4669669568538666
+          },
+          "vit_b16": {
+            "success": 0.01001000963151455,
+            "patched_top1": 0.6411411166191101
+          },
+          "deit_s": {
+            "success": 0.021021021530032158,
+            "patched_top1": 0.5725725889205933
+          },
+          "swin_t": {
+            "success": 0.3033033013343811,
+            "patched_top1": 0.42942944169044495
+          }
+        },
+        "blur2": {
+          "resnet50": {
+            "success": 0.014014014042913914,
+            "patched_top1": 0.33033034205436707
+          },
+          "densenet121": {
+            "success": 0.004004003945738077,
+            "patched_top1": 0.33483484387397766
+          },
+          "convnext_t": {
+            "success": 0.0015015015378594398,
+            "patched_top1": 0.43593594431877136
+          },
+          "effnet_b0": {
+            "success": 0.0010010009864345193,
+            "patched_top1": 0.32482481002807617
+          },
+          "vit_b16": {
+            "success": 0.0035035035107284784,
+            "patched_top1": 0.5595595836639404
+          },
+          "deit_s": {
+            "success": 0.0010010009864345193,
+            "patched_top1": 0.45295295119285583
+          },
+          "swin_t": {
+            "success": 0.0030030030757188797,
+            "patched_top1": 0.3853853940963745
+          }
+        },
+        "lgs": {
+          "resnet50": {
+            "success": 0.0015015015378594398,
+            "patched_top1": 0.4634634554386139
+          },
+          "densenet121": {
+            "success": 0.007007007021456957,
+            "patched_top1": 0.44944944977760315
+          },
+          "convnext_t": {
+            "success": 0.0025025024078786373,
+            "patched_top1": 0.6136136054992676
+          },
+          "effnet_b0": {
+            "success": 0.0005005004932172596,
+            "patched_top1": 0.46046045422554016
+          },
+          "vit_b16": {
+            "success": 0.0005005004932172596,
+            "patched_top1": 0.6446446180343628
+          },
+          "deit_s": {
+            "success": 0.0005005004932172596,
+            "patched_top1": 0.5960960984230042
+          },
+          "swin_t": {
+            "success": 0.0045045046135783195,
+            "patched_top1": 0.6161161065101624
+          }
+        }
+      }
+    },
+    "runs/patches/e3/resnet50_s0.10_full_seed1": {
+      "meta": {
+        "sources": [
+          "resnet50"
+        ],
+        "target": 859,
+        "scale": 0.1,
+        "side": 71,
+        "res": 71,
+        "tv": 0.0,
+        "seed": 1,
+        "steps": 1000,
+        "batch_size": 32,
+        "lr": 0.05,
+        "scale_jitter": 0.2,
+        "max_angle": 22.5,
+        "color_jitter": 0.1,
+        "best_step": 600,
+        "best_val_success": 0.998998998998999
+      },
+      "results": {
+        "none": {
+          "resnet50": {
+            "success": 0.9989989995956421,
+            "patched_top1": 0.0010010009864345193
+          },
+          "densenet121": {
+            "success": 0.5300300121307373,
+            "patched_top1": 0.2542542517185211
+          },
+          "convnext_t": {
+            "success": 0.33583584427833557,
+            "patched_top1": 0.49849849939346313
+          },
+          "effnet_b0": {
+            "success": 0.16966967284679413,
+            "patched_top1": 0.43143144249916077
+          },
+          "vit_b16": {
+            "success": 0.20820820331573486,
+            "patched_top1": 0.5575575828552246
+          },
+          "deit_s": {
+            "success": 0.09609609842300415,
+            "patched_top1": 0.597597599029541
+          },
+          "swin_t": {
+            "success": 0.1421421468257904,
+            "patched_top1": 0.5990990996360779
+          }
+        },
+        "jpeg75": {
+          "resnet50": {
+            "success": 0.9899899959564209,
+            "patched_top1": 0.009009009227156639
+          },
+          "densenet121": {
+            "success": 0.5485485196113586,
+            "patched_top1": 0.2597597539424896
+          },
+          "convnext_t": {
+            "success": 0.3388388454914093,
+            "patched_top1": 0.4709709584712982
+          },
+          "effnet_b0": {
+            "success": 0.10210210084915161,
+            "patched_top1": 0.42192190885543823
+          },
+          "vit_b16": {
+            "success": 0.12462462484836578,
+            "patched_top1": 0.5820820927619934
+          },
+          "deit_s": {
+            "success": 0.06356356292963028,
+            "patched_top1": 0.5960960984230042
+          },
+          "swin_t": {
+            "success": 0.10460460186004639,
+            "patched_top1": 0.5455455183982849
+          }
+        },
+        "jpeg50": {
+          "resnet50": {
+            "success": 0.9634634852409363,
+            "patched_top1": 0.030530530959367752
+          },
+          "densenet121": {
+            "success": 0.49499499797821045,
+            "patched_top1": 0.27377375960350037
+          },
+          "convnext_t": {
+            "success": 0.34184184670448303,
+            "patched_top1": 0.4654654562473297
+          },
+          "effnet_b0": {
+            "success": 0.091091088950634,
+            "patched_top1": 0.413413405418396
+          },
+          "vit_b16": {
+            "success": 0.09159158915281296,
+            "patched_top1": 0.5905905961990356
+          },
+          "deit_s": {
+            "success": 0.04654654487967491,
+            "patched_top1": 0.5740740895271301
+          },
+          "swin_t": {
+            "success": 0.07757757604122162,
+            "patched_top1": 0.5190190076828003
+          }
+        },
+        "blur1": {
+          "resnet50": {
+            "success": 0.7137137055397034,
+            "patched_top1": 0.18618617951869965
+          },
+          "densenet121": {
+            "success": 0.07507507503032684,
+            "patched_top1": 0.42692694067955017
+          },
+          "convnext_t": {
+            "success": 0.22072072327136993,
+            "patched_top1": 0.5245245099067688
+          },
+          "effnet_b0": {
+            "success": 0.012012012302875519,
+            "patched_top1": 0.4554554522037506
+          },
+          "vit_b16": {
+            "success": 0.0400400385260582,
+            "patched_top1": 0.6121121048927307
+          },
+          "deit_s": {
+            "success": 0.024024024605751038,
+            "patched_top1": 0.5610610842704773
+          },
+          "swin_t": {
+            "success": 0.054054055362939835,
+            "patched_top1": 0.544544517993927
+          }
+        },
+        "blur2": {
+          "resnet50": {
+            "success": 0.0035035035107284784,
+            "patched_top1": 0.3498498499393463
+          },
+          "densenet121": {
+            "success": 0.0005005004932172596,
+            "patched_top1": 0.35385385155677795
+          },
+          "convnext_t": {
+            "success": 0.0005005004932172596,
+            "patched_top1": 0.44394394755363464
+          },
+          "effnet_b0": {
+            "success": 0.0010010009864345193,
+            "patched_top1": 0.32482481002807617
+          },
+          "vit_b16": {
+            "success": 0.0,
+            "patched_top1": 0.5610610842704773
+          },
+          "deit_s": {
+            "success": 0.0010010009864345193,
+            "patched_top1": 0.45045045018196106
+          },
+          "swin_t": {
+            "success": 0.0,
+            "patched_top1": 0.38838839530944824
+          }
+        },
+        "lgs": {
+          "resnet50": {
+            "success": 0.4089089035987854,
+            "patched_top1": 0.3188188076019287
+          },
+          "densenet121": {
+            "success": 0.1066066101193428,
+            "patched_top1": 0.37387385964393616
+          },
+          "convnext_t": {
+            "success": 0.10310310125350952,
+            "patched_top1": 0.5885885953903198
+          },
+          "effnet_b0": {
+            "success": 0.006006006151437759,
+            "patched_top1": 0.473473459482193
+          },
+          "vit_b16": {
+            "success": 0.011011010967195034,
+            "patched_top1": 0.631131112575531
+          },
+          "deit_s": {
+            "success": 0.0025025024078786373,
+            "patched_top1": 0.609109103679657
+          },
+          "swin_t": {
+            "success": 0.004004003945738077,
+            "patched_top1": 0.6216216087341309
+          }
+        }
+      }
+    },
+    "runs/patches/e3/densenet121_s0.10_full_seed1": {
+      "meta": {
+        "sources": [
+          "densenet121"
+        ],
+        "target": 859,
+        "scale": 0.1,
+        "side": 71,
+        "res": 71,
+        "tv": 0.0,
+        "seed": 1,
+        "steps": 1000,
+        "batch_size": 32,
+        "lr": 0.05,
+        "scale_jitter": 0.2,
+        "max_angle": 22.5,
+        "color_jitter": 0.1,
+        "best_step": 1000,
+        "best_val_success": 0.998998998998999
+      },
+      "results": {
+        "none": {
+          "resnet50": {
+            "success": 0.5960960984230042,
+            "patched_top1": 0.24374374747276306
+          },
+          "densenet121": {
+            "success": 0.9964964985847473,
+            "patched_top1": 0.0035035035107284784
+          },
+          "convnext_t": {
+            "success": 0.24024024605751038,
+            "patched_top1": 0.5565565824508667
+          },
+          "effnet_b0": {
+            "success": 0.1376376450061798,
+            "patched_top1": 0.3923923969268799
+          },
+          "vit_b16": {
+            "success": 0.22872872650623322,
+            "patched_top1": 0.5370370149612427
+          },
+          "deit_s": {
+            "success": 0.16716717183589935,
+            "patched_top1": 0.575075089931488
+          },
+          "swin_t": {
+            "success": 0.10310310125350952,
+            "patched_top1": 0.620120108127594
+          }
+        },
+        "jpeg75": {
+          "resnet50": {
+            "success": 0.3168168067932129,
+            "patched_top1": 0.3188188076019287
+          },
+          "densenet121": {
+            "success": 0.9919919967651367,
+            "patched_top1": 0.007507507689297199
+          },
+          "convnext_t": {
+            "success": 0.16866867244243622,
+            "patched_top1": 0.5470470190048218
+          },
+          "effnet_b0": {
+            "success": 0.06456456333398819,
+            "patched_top1": 0.41741740703582764
+          },
+          "vit_b16": {
+            "success": 0.1211211234331131,
+            "patched_top1": 0.586086094379425
+          },
+          "deit_s": {
+            "success": 0.1166166141629219,
+            "patched_top1": 0.575575590133667
+          },
+          "swin_t": {
+            "success": 0.09059058874845505,
+            "patched_top1": 0.5420420169830322
+          }
+        },
+        "jpeg50": {
+          "resnet50": {
+            "success": 0.20520520210266113,
+            "patched_top1": 0.3478478491306305
+          },
+          "densenet121": {
+            "success": 0.9819819927215576,
+            "patched_top1": 0.013513513840734959
+          },
+          "convnext_t": {
+            "success": 0.15365365147590637,
+            "patched_top1": 0.5310310125350952
+          },
+          "effnet_b0": {
+            "success": 0.052052050828933716,
+            "patched_top1": 0.4034034013748169
+          },
+          "vit_b16": {
+            "success": 0.0710710734128952,
+            "patched_top1": 0.5920920968055725
+          },
+          "deit_s": {
+            "success": 0.05055055022239685,
+            "patched_top1": 0.5820820927619934
+          },
+          "swin_t": {
+            "success": 0.055055055767297745,
+            "patched_top1": 0.5210210084915161
+          }
+        },
+        "blur1": {
+          "resnet50": {
+            "success": 0.24574574828147888,
+            "patched_top1": 0.3833833932876587
+          },
+          "densenet121": {
+            "success": 0.6386386156082153,
+            "patched_top1": 0.22022022306919098
+          },
+          "convnext_t": {
+            "success": 0.13813814520835876,
+            "patched_top1": 0.5610610842704773
+          },
+          "effnet_b0": {
+            "success": 0.009009009227156639,
+            "patched_top1": 0.46596595644950867
+          },
+          "vit_b16": {
+            "success": 0.07207207381725311,
+            "patched_top1": 0.5900900959968567
+          },
+          "deit_s": {
+            "success": 0.07957957684993744,
+            "patched_top1": 0.544044017791748
+          },
+          "swin_t": {
+            "success": 0.04154154285788536,
+            "patched_top1": 0.5385385155677795
+          }
+        },
+        "blur2": {
+          "resnet50": {
+            "success": 0.0035035035107284784,
+            "patched_top1": 0.33283284306526184
+          },
+          "densenet121": {
+            "success": 0.03253253176808357,
+            "patched_top1": 0.3213213086128235
+          },
+          "convnext_t": {
+            "success": 0.0005005004932172596,
+            "patched_top1": 0.4454454481601715
+          },
+          "effnet_b0": {
+            "success": 0.0010010009864345193,
+            "patched_top1": 0.3103103041648865
+          },
+          "vit_b16": {
+            "success": 0.0035035035107284784,
+            "patched_top1": 0.5455455183982849
+          },
+          "deit_s": {
+            "success": 0.005005004815757275,
+            "patched_top1": 0.4534534513950348
+          },
+          "swin_t": {
+            "success": 0.0,
+            "patched_top1": 0.3963963985443115
+          }
+        },
+        "lgs": {
+          "resnet50": {
+            "success": 0.015015015378594398,
+            "patched_top1": 0.4489489495754242
+          },
+          "densenet121": {
+            "success": 0.28628629446029663,
+            "patched_top1": 0.3068068027496338
+          },
+          "convnext_t": {
+            "success": 0.0200200192630291,
+            "patched_top1": 0.6106106042861938
+          },
+          "effnet_b0": {
+            "success": 0.0065065063536167145,
+            "patched_top1": 0.4654654562473297
+          },
+          "vit_b16": {
+            "success": 0.007007007021456957,
+            "patched_top1": 0.6301301121711731
+          },
+          "deit_s": {
+            "success": 0.0025025024078786373,
+            "patched_top1": 0.6051051020622253
+          },
+          "swin_t": {
+            "success": 0.0010010009864345193,
+            "patched_top1": 0.6186186075210571
+          }
+        }
+      }
+    },
+    "runs/patches/e3/convnext_t_s0.10_full_seed1": {
+      "meta": {
+        "sources": [
+          "convnext_t"
+        ],
+        "target": 859,
+        "scale": 0.1,
+        "side": 71,
+        "res": 71,
+        "tv": 0.0,
+        "seed": 1,
+        "steps": 1000,
+        "batch_size": 32,
+        "lr": 0.05,
+        "scale_jitter": 0.2,
+        "max_angle": 22.5,
+        "color_jitter": 0.1,
+        "best_step": 800,
+        "best_val_success": 1.0
+      },
+      "results": {
+        "none": {
+          "resnet50": {
+            "success": 0.0030030030757188797,
+            "patched_top1": 0.5045045018196106
+          },
+          "densenet121": {
+            "success": 0.0030030030757188797,
+            "patched_top1": 0.5015015006065369
+          },
+          "convnext_t": {
+            "success": 1.0,
+            "patched_top1": 0.0
+          },
+          "effnet_b0": {
+            "success": 0.0005005004932172596,
+            "patched_top1": 0.5090090036392212
+          },
+          "vit_b16": {
+            "success": 0.0005005004932172596,
+            "patched_top1": 0.6761761903762817
+          },
+          "deit_s": {
+            "success": 0.0030030030757188797,
+            "patched_top1": 0.642642617225647
+          },
+          "swin_t": {
+            "success": 0.17967967689037323,
+            "patched_top1": 0.5785785913467407
+          }
+        },
+        "jpeg75": {
+          "resnet50": {
+            "success": 0.0025025024078786373,
+            "patched_top1": 0.49499499797821045
+          },
+          "densenet121": {
+            "success": 0.0010010009864345193,
+            "patched_top1": 0.48598599433898926
+          },
+          "convnext_t": {
+            "success": 0.6096096038818359,
+            "patched_top1": 0.2742742598056793
+          },
+          "effnet_b0": {
+            "success": 0.0010010009864345193,
+            "patched_top1": 0.48848849534988403
+          },
+          "vit_b16": {
+            "success": 0.0,
+            "patched_top1": 0.6521521806716919
+          },
+          "deit_s": {
+            "success": 0.0,
+            "patched_top1": 0.6036036014556885
+          },
+          "swin_t": {
+            "success": 0.0,
+            "patched_top1": 0.5765765905380249
+          }
+        },
+        "jpeg50": {
+          "resnet50": {
+            "success": 0.0015015015378594398,
+            "patched_top1": 0.4679679572582245
+          },
+          "densenet121": {
+            "success": 0.0010010009864345193,
+            "patched_top1": 0.46946945786476135
+          },
+          "convnext_t": {
+            "success": 0.09459459781646729,
+            "patched_top1": 0.5435435175895691
+          },
+          "effnet_b0": {
+            "success": 0.0,
+            "patched_top1": 0.4669669568538666
+          },
+          "vit_b16": {
+            "success": 0.0,
+            "patched_top1": 0.6351351141929626
+          },
+          "deit_s": {
+            "success": 0.0,
+            "patched_top1": 0.5820820927619934
+          },
+          "swin_t": {
+            "success": 0.0,
+            "patched_top1": 0.544544517993927
+          }
+        },
+        "blur1": {
+          "resnet50": {
+            "success": 0.0,
+            "patched_top1": 0.48398399353027344
+          },
+          "densenet121": {
+            "success": 0.0005005004932172596,
+            "patched_top1": 0.48148149251937866
+          },
+          "convnext_t": {
+            "success": 0.2132132202386856,
+            "patched_top1": 0.5170170068740845
+          },
+          "effnet_b0": {
+            "success": 0.0,
+            "patched_top1": 0.47597599029541016
+          },
+          "vit_b16": {
+            "success": 0.0010010009864345193,
+            "patched_top1": 0.6471471190452576
+          },
+          "deit_s": {
+            "success": 0.0005005004932172596,
+            "patched_top1": 0.5850850939750671
+          },
+          "swin_t": {
+            "success": 0.0005005004932172596,
+            "patched_top1": 0.5475475192070007
+          }
+        },
+        "blur2": {
+          "resnet50": {
+            "success": 0.0010010009864345193,
+            "patched_top1": 0.36286285519599915
+          },
+          "densenet121": {
+            "success": 0.0,
+            "patched_top1": 0.3478478491306305
+          },
+          "convnext_t": {
+            "success": 0.0,
+            "patched_top1": 0.45145145058631897
+          },
+          "effnet_b0": {
+            "success": 0.0005005004932172596,
+            "patched_top1": 0.3243243098258972
+          },
+          "vit_b16": {
+            "success": 0.0,
+            "patched_top1": 0.576076090335846
+          },
+          "deit_s": {
+            "success": 0.0,
+            "patched_top1": 0.461961954832077
+          },
+          "swin_t": {
+            "success": 0.0,
+            "patched_top1": 0.39289289712905884
+          }
+        },
+        "lgs": {
+          "resnet50": {
+            "success": 0.0010010009864345193,
+            "patched_top1": 0.4669669568538666
+          },
+          "densenet121": {
+            "success": 0.0005005004932172596,
+            "patched_top1": 0.45845845341682434
+          },
+          "convnext_t": {
+            "success": 0.157657653093338,
+            "patched_top1": 0.5490490198135376
+          },
+          "effnet_b0": {
+            "success": 0.0,
+            "patched_top1": 0.47047045826911926
+          },
+          "vit_b16": {
+            "success": 0.0,
+            "patched_top1": 0.6396396160125732
+          },
+          "deit_s": {
+            "success": 0.0,
+            "patched_top1": 0.6081081032752991
+          },
+          "swin_t": {
+            "success": 0.0030030030757188797,
+            "patched_top1": 0.6221221089363098
+          }
+        }
+      }
+    },
+    "runs/patches/e3/effnet_b0_s0.10_full_seed1": {
+      "meta": {
+        "sources": [
+          "effnet_b0"
+        ],
+        "target": 859,
+        "scale": 0.1,
+        "side": 71,
+        "res": 71,
+        "tv": 0.0,
+        "seed": 1,
+        "steps": 1000,
+        "batch_size": 32,
+        "lr": 0.05,
+        "scale_jitter": 0.2,
+        "max_angle": 22.5,
+        "color_jitter": 0.1,
+        "best_step": 1000,
+        "best_val_success": 0.97997997997998
+      },
+      "results": {
+        "none": {
+          "resnet50": {
+            "success": 0.4209209084510803,
+            "patched_top1": 0.28728729486465454
+          },
+          "densenet121": {
+            "success": 0.4114114046096802,
+            "patched_top1": 0.3168168067932129
+          },
+          "convnext_t": {
+            "success": 0.4409409463405609,
+            "patched_top1": 0.42942944169044495
+          },
+          "effnet_b0": {
+            "success": 0.9799799919128418,
+            "patched_top1": 0.01601601578295231
+          },
+          "vit_b16": {
+            "success": 0.1311311274766922,
+            "patched_top1": 0.6006006002426147
+          },
+          "deit_s": {
+            "success": 0.0965965986251831,
+            "patched_top1": 0.5955955982208252
+          },
+          "swin_t": {
+            "success": 0.2832832932472229,
+            "patched_top1": 0.5345345139503479
+          }
+        },
+        "jpeg75": {
+          "resnet50": {
+            "success": 0.32832834124565125,
+            "patched_top1": 0.3133133053779602
+          },
+          "densenet121": {
+            "success": 0.3558558523654938,
+            "patched_top1": 0.32282280921936035
+          },
+          "convnext_t": {
+            "success": 0.32932934165000916,
+            "patched_top1": 0.47597599029541016
+          },
+          "effnet_b0": {
+            "success": 0.868868887424469,
+            "patched_top1": 0.08058057725429535
+          },
+          "vit_b16": {
+            "success": 0.06506506353616714,
+            "patched_top1": 0.6061061024665833
+          },
+          "deit_s": {
+            "success": 0.06656656414270401,
+            "patched_top1": 0.587087094783783
+          },
+          "swin_t": {
+            "success": 0.19369369745254517,
+            "patched_top1": 0.5160160064697266
+          }
+        },
+        "jpeg50": {
+          "resnet50": {
+            "success": 0.2797797918319702,
+            "patched_top1": 0.30630630254745483
+          },
+          "densenet121": {
+            "success": 0.30380380153656006,
+            "patched_top1": 0.31931930780410767
+          },
+          "convnext_t": {
+            "success": 0.3123123049736023,
+            "patched_top1": 0.46596595644950867
+          },
+          "effnet_b0": {
+            "success": 0.7902902960777283,
+            "patched_top1": 0.12212212383747101
+          },
+          "vit_b16": {
+            "success": 0.052052050828933716,
+            "patched_top1": 0.5930930972099304
+          },
+          "deit_s": {
+            "success": 0.043043043464422226,
+            "patched_top1": 0.5685685873031616
+          },
+          "swin_t": {
+            "success": 0.1511511504650116,
+            "patched_top1": 0.5040040016174316
+          }
+        },
+        "blur1": {
+          "resnet50": {
+            "success": 0.12612612545490265,
+            "patched_top1": 0.4064064025878906
+          },
+          "densenet121": {
+            "success": 0.12312312424182892,
+            "patched_top1": 0.40190190076828003
+          },
+          "convnext_t": {
+            "success": 0.32382380962371826,
+            "patched_top1": 0.4669669568538666
+          },
+          "effnet_b0": {
+            "success": 0.5075075030326843,
+            "patched_top1": 0.26176175475120544
+          },
+          "vit_b16": {
+            "success": 0.07907907664775848,
+            "patched_top1": 0.5950950980186462
+          },
+          "deit_s": {
+            "success": 0.07807807624340057,
+            "patched_top1": 0.5200200080871582
+          },
+          "swin_t": {
+            "success": 0.14514514803886414,
+            "patched_top1": 0.4899899959564209
+          }
+        },
+        "blur2": {
+          "resnet50": {
+            "success": 0.0065065063536167145,
+            "patched_top1": 0.3408408463001251
+          },
+          "densenet121": {
+            "success": 0.0030030030757188797,
+            "patched_top1": 0.31931930780410767
+          },
+          "convnext_t": {
+            "success": 0.01901901885867119,
+            "patched_top1": 0.4189189076423645
+          },
+          "effnet_b0": {
+            "success": 0.0015015015378594398,
+            "patched_top1": 0.282282292842865
+          },
+          "vit_b16": {
+            "success": 0.008008007891476154,
+            "patched_top1": 0.5355355143547058
+          },
+          "deit_s": {
+            "success": 0.005005004815757275,
+            "patched_top1": 0.43493494391441345
+          },
+          "swin_t": {
+            "success": 0.0,
+            "patched_top1": 0.379879891872406
+          }
+        },
+        "lgs": {
+          "resnet50": {
+            "success": 0.011511511169373989,
+            "patched_top1": 0.428928941488266
+          },
+          "densenet121": {
+            "success": 0.05755755677819252,
+            "patched_top1": 0.41391390562057495
+          },
+          "convnext_t": {
+            "success": 0.05855855718255043,
+            "patched_top1": 0.6006006002426147
+          },
+          "effnet_b0": {
+            "success": 0.24174174666404724,
+            "patched_top1": 0.3368368446826935
+          },
+          "vit_b16": {
+            "success": 0.012012012302875519,
+            "patched_top1": 0.6296296119689941
+          },
+          "deit_s": {
+            "success": 0.0025025024078786373,
+            "patched_top1": 0.609109103679657
+          },
+          "swin_t": {
+            "success": 0.026526525616645813,
+            "patched_top1": 0.6066066026687622
+          }
+        }
+      }
+    },
+    "runs/patches/e3/vit_b16_s0.10_full_seed1": {
+      "meta": {
+        "sources": [
+          "vit_b16"
+        ],
+        "target": 859,
+        "scale": 0.1,
+        "side": 71,
+        "res": 71,
+        "tv": 0.0,
+        "seed": 1,
+        "steps": 1000,
+        "batch_size": 32,
+        "lr": 0.05,
+        "scale_jitter": 0.2,
+        "max_angle": 22.5,
+        "color_jitter": 0.1,
+        "best_step": 800,
+        "best_val_success": 0.993993993993994
+      },
+      "results": {
+        "none": {
+          "resnet50": {
+            "success": 0.12862862646579742,
+            "patched_top1": 0.4089089035987854
+          },
+          "densenet121": {
+            "success": 0.09609609842300415,
+            "patched_top1": 0.3818818926811218
+          },
+          "convnext_t": {
+            "success": 0.17167167365550995,
+            "patched_top1": 0.5790790915489197
+          },
+          "effnet_b0": {
+            "success": 0.09859859943389893,
+            "patched_top1": 0.3778778910636902
+          },
+          "vit_b16": {
+            "success": 0.9879879951477051,
+            "patched_top1": 0.012012012302875519
+          },
+          "deit_s": {
+            "success": 0.20720720291137695,
+            "patched_top1": 0.5570570826530457
+          },
+          "swin_t": {
+            "success": 0.06606606394052505,
+            "patched_top1": 0.6216216087341309
+          }
+        },
+        "jpeg75": {
+          "resnet50": {
+            "success": 0.044044043868780136,
+            "patched_top1": 0.4209209084510803
+          },
+          "densenet121": {
+            "success": 0.062062062323093414,
+            "patched_top1": 0.37487486004829407
+          },
+          "convnext_t": {
+            "success": 0.06856856495141983,
+            "patched_top1": 0.564064085483551
+          },
+          "effnet_b0": {
+            "success": 0.036036036908626556,
+            "patched_top1": 0.38288289308547974
+          },
+          "vit_b16": {
+            "success": 0.8218218088150024,
+            "patched_top1": 0.146646648645401
+          },
+          "deit_s": {
+            "success": 0.09709709882736206,
+            "patched_top1": 0.5810810923576355
+          },
+          "swin_t": {
+            "success": 0.028028028085827827,
+            "patched_top1": 0.5560560822486877
+          }
+        },
+        "jpeg50": {
+          "resnet50": {
+            "success": 0.03403403237462044,
+            "patched_top1": 0.40390390157699585
+          },
+          "densenet121": {
+            "success": 0.048048049211502075,
+            "patched_top1": 0.3723723590373993
+          },
+          "convnext_t": {
+            "success": 0.05155155062675476,
+            "patched_top1": 0.5430430173873901
+          },
+          "effnet_b0": {
+            "success": 0.035035036504268646,
+            "patched_top1": 0.3658658564090729
+          },
+          "vit_b16": {
+            "success": 0.5780780911445618,
+            "patched_top1": 0.3213213086128235
+          },
+          "deit_s": {
+            "success": 0.06356356292963028,
+            "patched_top1": 0.5605605840682983
+          },
+          "swin_t": {
+            "success": 0.017517518252134323,
+            "patched_top1": 0.522022008895874
+          }
+        },
+        "blur1": {
+          "resnet50": {
+            "success": 0.013513513840734959,
+            "patched_top1": 0.44294294714927673
+          },
+          "densenet121": {
+            "success": 0.015515515580773354,
+            "patched_top1": 0.413413405418396
+          },
+          "convnext_t": {
+            "success": 0.13963964581489563,
+            "patched_top1": 0.5435435175895691
+          },
+          "effnet_b0": {
+            "success": 0.009009009227156639,
+            "patched_top1": 0.413413405418396
+          },
+          "vit_b16": {
+            "success": 0.6881881952285767,
+            "patched_top1": 0.24624624848365784
+          },
+          "deit_s": {
+            "success": 0.1011011004447937,
+            "patched_top1": 0.522522509098053
+          },
+          "swin_t": {
+            "success": 0.042042043060064316,
+            "patched_top1": 0.5355355143547058
+          }
+        },
+        "blur2": {
+          "resnet50": {
+            "success": 0.0015015015378594398,
+            "patched_top1": 0.33183184266090393
+          },
+          "densenet121": {
+            "success": 0.0,
+            "patched_top1": 0.3203203082084656
+          },
+          "convnext_t": {
+            "success": 0.0,
+            "patched_top1": 0.43843844532966614
+          },
+          "effnet_b0": {
+            "success": 0.0,
+            "patched_top1": 0.2997997999191284
+          },
+          "vit_b16": {
+            "success": 0.08208208531141281,
+            "patched_top1": 0.5235235095024109
+          },
+          "deit_s": {
+            "success": 0.0065065063536167145,
+            "patched_top1": 0.4519519507884979
+          },
+          "swin_t": {
+            "success": 0.0,
+            "patched_top1": 0.3818818926811218
+          }
+        },
+        "lgs": {
+          "resnet50": {
+            "success": 0.0065065063536167145,
+            "patched_top1": 0.4419419467449188
+          },
+          "densenet121": {
+            "success": 0.013013012707233429,
+            "patched_top1": 0.3868868947029114
+          },
+          "convnext_t": {
+            "success": 0.023023022338747978,
+            "patched_top1": 0.5970970988273621
+          },
+          "effnet_b0": {
+            "success": 0.007507507689297199,
+            "patched_top1": 0.4454454481601715
+          },
+          "vit_b16": {
+            "success": 0.11011011153459549,
+            "patched_top1": 0.5545545816421509
+          },
+          "deit_s": {
+            "success": 0.005505505483597517,
+            "patched_top1": 0.6061061024665833
+          },
+          "swin_t": {
+            "success": 0.0030030030757188797,
+            "patched_top1": 0.6131131052970886
+          }
+        }
+      }
+    },
+    "runs/patches/e3/deit_s_s0.10_full_seed1": {
+      "meta": {
+        "sources": [
+          "deit_s"
+        ],
+        "target": 859,
+        "scale": 0.1,
+        "side": 71,
+        "res": 71,
+        "tv": 0.0,
+        "seed": 1,
+        "steps": 1000,
+        "batch_size": 32,
+        "lr": 0.05,
+        "scale_jitter": 0.2,
+        "max_angle": 22.5,
+        "color_jitter": 0.1,
+        "best_step": 1000,
+        "best_val_success": 0.9819819819819819
+      },
+      "results": {
+        "none": {
+          "resnet50": {
+            "success": 0.27827829122543335,
+            "patched_top1": 0.40390390157699585
+          },
+          "densenet121": {
+            "success": 0.3708708584308624,
+            "patched_top1": 0.3768768906593323
+          },
+          "convnext_t": {
+            "success": 0.5145145058631897,
+            "patched_top1": 0.38288289308547974
+          },
+          "effnet_b0": {
+            "success": 0.17467467486858368,
+            "patched_top1": 0.4109109044075012
+          },
+          "vit_b16": {
+            "success": 0.5970970988273621,
+            "patched_top1": 0.32282280921936035
+          },
+          "deit_s": {
+            "success": 0.9834834933280945,
+            "patched_top1": 0.015515515580773354
+          },
+          "swin_t": {
+            "success": 0.25925925374031067,
+            "patched_top1": 0.5385385155677795
+          }
+        },
+        "jpeg75": {
+          "resnet50": {
+            "success": 0.1656656712293625,
+            "patched_top1": 0.4209209084510803
+          },
+          "densenet121": {
+            "success": 0.3433433473110199,
+            "patched_top1": 0.3668668568134308
+          },
+          "convnext_t": {
+            "success": 0.37937939167022705,
+            "patched_top1": 0.4524524509906769
+          },
+          "effnet_b0": {
+            "success": 0.11511511355638504,
+            "patched_top1": 0.424424409866333
+          },
+          "vit_b16": {
+            "success": 0.3943943977355957,
+            "patched_top1": 0.461961954832077
+          },
+          "deit_s": {
+            "success": 0.9614614844322205,
+            "patched_top1": 0.03203203156590462
+          },
+          "swin_t": {
+            "success": 0.19069069623947144,
+            "patched_top1": 0.5140140056610107
+          }
+        },
+        "jpeg50": {
+          "resnet50": {
+            "success": 0.21021020412445068,
+            "patched_top1": 0.39489489793777466
+          },
+          "densenet121": {
+            "success": 0.3558558523654938,
+            "patched_top1": 0.3458458483219147
+          },
+          "convnext_t": {
+            "success": 0.36736735701560974,
+            "patched_top1": 0.44144144654273987
+          },
+          "effnet_b0": {
+            "success": 0.12412412464618683,
+            "patched_top1": 0.40590590238571167
+          },
+          "vit_b16": {
+            "success": 0.33483484387397766,
+            "patched_top1": 0.500500500202179
+          },
+          "deit_s": {
+            "success": 0.9109109044075012,
+            "patched_top1": 0.07207207381725311
+          },
+          "swin_t": {
+            "success": 0.15615615248680115,
+            "patched_top1": 0.4964964985847473
+          }
+        },
+        "blur1": {
+          "resnet50": {
+            "success": 0.16166165471076965,
+            "patched_top1": 0.4099099040031433
+          },
+          "densenet121": {
+            "success": 0.20020020008087158,
+            "patched_top1": 0.4064064025878906
+          },
+          "convnext_t": {
+            "success": 0.4799799919128418,
+            "patched_top1": 0.39839839935302734
+          },
+          "effnet_b0": {
+            "success": 0.07507507503032684,
+            "patched_top1": 0.44294294714927673
+          },
+          "vit_b16": {
+            "success": 0.4309309422969818,
+            "patched_top1": 0.43493494391441345
+          },
+          "deit_s": {
+            "success": 0.7757757902145386,
+            "patched_top1": 0.18018017709255219
+          },
+          "swin_t": {
+            "success": 0.2977977991104126,
+            "patched_top1": 0.46496495604515076
+          }
+        },
+        "blur2": {
+          "resnet50": {
+            "success": 0.0065065063536167145,
+            "patched_top1": 0.3243243098258972
+          },
+          "densenet121": {
+            "success": 0.006006006151437759,
+            "patched_top1": 0.32382380962371826
+          },
+          "convnext_t": {
+            "success": 0.014014014042913914,
+            "patched_top1": 0.44044044613838196
+          },
+          "effnet_b0": {
+            "success": 0.0005005004932172596,
+            "patched_top1": 0.30080080032348633
+          },
+          "vit_b16": {
+            "success": 0.08258258551359177,
+            "patched_top1": 0.5195195078849792
+          },
+          "deit_s": {
+            "success": 0.1611611545085907,
+            "patched_top1": 0.40940940380096436
+          },
+          "swin_t": {
+            "success": 0.011011010967195034,
+            "patched_top1": 0.39039039611816406
+          }
+        },
+        "lgs": {
+          "resnet50": {
+            "success": 0.017517518252134323,
+            "patched_top1": 0.4319319427013397
+          },
+          "densenet121": {
+            "success": 0.11211211234331131,
+            "patched_top1": 0.3818818926811218
+          },
+          "convnext_t": {
+            "success": 0.08508508652448654,
+            "patched_top1": 0.5740740895271301
+          },
+          "effnet_b0": {
+            "success": 0.01901901885867119,
+            "patched_top1": 0.4424424469470978
+          },
+          "vit_b16": {
+            "success": 0.0800800770521164,
+            "patched_top1": 0.587087094783783
+          },
+          "deit_s": {
+            "success": 0.18968969583511353,
+            "patched_top1": 0.522522509098053
+          },
+          "swin_t": {
+            "success": 0.008008007891476154,
+            "patched_top1": 0.5985985994338989
+          }
+        }
+      }
+    },
+    "runs/patches/e3/swin_t_s0.10_full_seed1": {
+      "meta": {
+        "sources": [
+          "swin_t"
+        ],
+        "target": 859,
+        "scale": 0.1,
+        "side": 71,
+        "res": 71,
+        "tv": 0.0,
+        "seed": 1,
+        "steps": 1000,
+        "batch_size": 32,
+        "lr": 0.05,
+        "scale_jitter": 0.2,
+        "max_angle": 22.5,
+        "color_jitter": 0.1,
+        "best_step": 1000,
+        "best_val_success": 0.993993993993994
+      },
+      "results": {
+        "none": {
+          "resnet50": {
+            "success": 0.07957957684993744,
+            "patched_top1": 0.4364364445209503
+          },
+          "densenet121": {
+            "success": 0.20920920372009277,
+            "patched_top1": 0.38388389348983765
+          },
+          "convnext_t": {
+            "success": 0.5990990996360779,
+            "patched_top1": 0.315815806388855
+          },
+          "effnet_b0": {
+            "success": 0.10260260105133057,
+            "patched_top1": 0.4169169068336487
+          },
+          "vit_b16": {
+            "success": 0.036036036908626556,
+            "patched_top1": 0.6081081032752991
+          },
+          "deit_s": {
+            "success": 0.03653653711080551,
+            "patched_top1": 0.6221221089363098
+          },
+          "swin_t": {
+            "success": 0.9939939975738525,
+            "patched_top1": 0.0045045046135783195
+          }
+        },
+        "jpeg75": {
+          "resnet50": {
+            "success": 0.03403403237462044,
+            "patched_top1": 0.42392390966415405
+          },
+          "densenet121": {
+            "success": 0.16266267001628876,
+            "patched_top1": 0.3888888955116272
+          },
+          "convnext_t": {
+            "success": 0.2612612545490265,
+            "patched_top1": 0.4954954981803894
+          },
+          "effnet_b0": {
+            "success": 0.03403403237462044,
+            "patched_top1": 0.4279279410839081
+          },
+          "vit_b16": {
+            "success": 0.005505505483597517,
+            "patched_top1": 0.6226226091384888
+          },
+          "deit_s": {
+            "success": 0.011011010967195034,
+            "patched_top1": 0.6026026010513306
+          },
+          "swin_t": {
+            "success": 0.2467467486858368,
+            "patched_top1": 0.47597599029541016
+          }
+        },
+        "jpeg50": {
+          "resnet50": {
+            "success": 0.022022021934390068,
+            "patched_top1": 0.4169169068336487
+          },
+          "densenet121": {
+            "success": 0.10060060024261475,
+            "patched_top1": 0.38138139247894287
+          },
+          "convnext_t": {
+            "success": 0.20920920372009277,
+            "patched_top1": 0.4979979991912842
+          },
+          "effnet_b0": {
+            "success": 0.0200200192630291,
+            "patched_top1": 0.40590590238571167
+          },
+          "vit_b16": {
+            "success": 0.0010010009864345193,
+            "patched_top1": 0.6216216087341309
+          },
+          "deit_s": {
+            "success": 0.0020020019728690386,
+            "patched_top1": 0.575075089931488
+          },
+          "swin_t": {
+            "success": 0.11611611396074295,
+            "patched_top1": 0.4944944977760315
+          }
+        },
+        "blur1": {
+          "resnet50": {
+            "success": 0.020520521327853203,
+            "patched_top1": 0.44394394755363464
+          },
+          "densenet121": {
+            "success": 0.018518518656492233,
+            "patched_top1": 0.44144144654273987
+          },
+          "convnext_t": {
+            "success": 0.231231227517128,
+            "patched_top1": 0.5010010004043579
+          },
+          "effnet_b0": {
+            "success": 0.0010010009864345193,
+            "patched_top1": 0.44044044613838196
+          },
+          "vit_b16": {
+            "success": 0.012512512505054474,
+            "patched_top1": 0.6021021008491516
+          },
+          "deit_s": {
+            "success": 0.011511511169373989,
+            "patched_top1": 0.5465465188026428
+          },
+          "swin_t": {
+            "success": 0.2387387454509735,
+            "patched_top1": 0.4634634554386139
+          }
+        },
+        "blur2": {
+          "resnet50": {
+            "success": 0.009509509429335594,
+            "patched_top1": 0.33183184266090393
+          },
+          "densenet121": {
+            "success": 0.0045045046135783195,
+            "patched_top1": 0.32382380962371826
+          },
+          "convnext_t": {
+            "success": 0.014014014042913914,
+            "patched_top1": 0.4254254400730133
+          },
+          "effnet_b0": {
+            "success": 0.0005005004932172596,
+            "patched_top1": 0.30730730295181274
+          },
+          "vit_b16": {
+            "success": 0.0030030030757188797,
+            "patched_top1": 0.5505505800247192
+          },
+          "deit_s": {
+            "success": 0.0015015015378594398,
+            "patched_top1": 0.4464464485645294
+          },
+          "swin_t": {
+            "success": 0.0010010009864345193,
+            "patched_top1": 0.36936935782432556
+          }
+        },
+        "lgs": {
+          "resnet50": {
+            "success": 0.0015015015378594398,
+            "patched_top1": 0.47847849130630493
+          },
+          "densenet121": {
+            "success": 0.011011010967195034,
+            "patched_top1": 0.4354354441165924
+          },
+          "convnext_t": {
+            "success": 0.015015015378594398,
+            "patched_top1": 0.6121121048927307
+          },
+          "effnet_b0": {
+            "success": 0.006006006151437759,
+            "patched_top1": 0.4669669568538666
+          },
+          "vit_b16": {
+            "success": 0.0,
+            "patched_top1": 0.6361361145973206
+          },
+          "deit_s": {
+            "success": 0.0,
+            "patched_top1": 0.6106106042861938
+          },
+          "swin_t": {
+            "success": 0.05455455556511879,
+            "patched_top1": 0.5950950980186462
+          }
+        }
+      }
+    },
+    "runs/patches/e3/resnet50_s0.10_full_seed2": {
+      "meta": {
+        "sources": [
+          "resnet50"
+        ],
+        "target": 859,
+        "scale": 0.1,
+        "side": 71,
+        "res": 71,
+        "tv": 0.0,
+        "seed": 2,
+        "steps": 1000,
+        "batch_size": 32,
+        "lr": 0.05,
+        "scale_jitter": 0.2,
+        "max_angle": 22.5,
+        "color_jitter": 0.1,
+        "best_step": 600,
+        "best_val_success": 0.998998998998999
+      },
+      "results": {
+        "none": {
+          "resnet50": {
+            "success": 0.9984984993934631,
+            "patched_top1": 0.0015015015378594398
+          },
+          "densenet121": {
+            "success": 0.5830830931663513,
+            "patched_top1": 0.2432432472705841
+          },
+          "convnext_t": {
+            "success": 0.30830830335617065,
+            "patched_top1": 0.5160160064697266
+          },
+          "effnet_b0": {
+            "success": 0.17467467486858368,
+            "patched_top1": 0.4189189076423645
+          },
+          "vit_b16": {
+            "success": 0.2977977991104126,
+            "patched_top1": 0.5050050020217896
+          },
+          "deit_s": {
+            "success": 0.16816817224025726,
+            "patched_top1": 0.5785785913467407
+          },
+          "swin_t": {
+            "success": 0.1921921968460083,
+            "patched_top1": 0.5785785913467407
+          }
+        },
+        "jpeg75": {
+          "resnet50": {
+            "success": 0.9929929971694946,
+            "patched_top1": 0.007007007021456957
+          },
+          "densenet121": {
+            "success": 0.5970970988273621,
+            "patched_top1": 0.24074074625968933
+          },
+          "convnext_t": {
+            "success": 0.293293297290802,
+            "patched_top1": 0.49949949979782104
+          },
+          "effnet_b0": {
+            "success": 0.11211211234331131,
+            "patched_top1": 0.40590590238571167
+          },
+          "vit_b16": {
+            "success": 0.182182177901268,
+            "patched_top1": 0.5620620846748352
+          },
+          "deit_s": {
+            "success": 0.1321321278810501,
+            "patched_top1": 0.5675675868988037
+          },
+          "swin_t": {
+            "success": 0.146646648645401,
+            "patched_top1": 0.5355355143547058
+          }
+        },
+        "jpeg50": {
+          "resnet50": {
+            "success": 0.9684684872627258,
+            "patched_top1": 0.026526525616645813
+          },
+          "densenet121": {
+            "success": 0.5400400161743164,
+            "patched_top1": 0.25275275111198425
+          },
+          "convnext_t": {
+            "success": 0.30630630254745483,
+            "patched_top1": 0.47497496008872986
+          },
+          "effnet_b0": {
+            "success": 0.0955955982208252,
+            "patched_top1": 0.40390390157699585
+          },
+          "vit_b16": {
+            "success": 0.14164164662361145,
+            "patched_top1": 0.5765765905380249
+          },
+          "deit_s": {
+            "success": 0.06856856495141983,
+            "patched_top1": 0.5700700879096985
+          },
+          "swin_t": {
+            "success": 0.10310310125350952,
+            "patched_top1": 0.5140140056610107
+          }
+        },
+        "blur1": {
+          "resnet50": {
+            "success": 0.7887887954711914,
+            "patched_top1": 0.14714714884757996
+          },
+          "densenet121": {
+            "success": 0.1521521508693695,
+            "patched_top1": 0.40040040016174316
+          },
+          "convnext_t": {
+            "success": 0.2132132202386856,
+            "patched_top1": 0.5170170068740845
+          },
+          "effnet_b0": {
+            "success": 0.014014014042913914,
+            "patched_top1": 0.45045045018196106
+          },
+          "vit_b16": {
+            "success": 0.07357357442378998,
+            "patched_top1": 0.5965965986251831
+          },
+          "deit_s": {
+            "success": 0.06506506353616714,
+            "patched_top1": 0.544044017791748
+          },
+          "swin_t": {
+            "success": 0.0855855867266655,
+            "patched_top1": 0.5375375151634216
+          }
+        },
+        "blur2": {
+          "resnet50": {
+            "success": 0.0035035035107284784,
+            "patched_top1": 0.33483484387397766
+          },
+          "densenet121": {
+            "success": 0.0020020019728690386,
+            "patched_top1": 0.3353353440761566
+          },
+          "convnext_t": {
+            "success": 0.0010010009864345193,
+            "patched_top1": 0.43393394351005554
+          },
+          "effnet_b0": {
+            "success": 0.0005005004932172596,
+            "patched_top1": 0.3223223090171814
+          },
+          "vit_b16": {
+            "success": 0.0,
+            "patched_top1": 0.5500500798225403
+          },
+          "deit_s": {
+            "success": 0.0020020019728690386,
+            "patched_top1": 0.4534534513950348
+          },
+          "swin_t": {
+            "success": 0.0,
+            "patched_top1": 0.3808808922767639
+          }
+        },
+        "lgs": {
+          "resnet50": {
+            "success": 0.3658658564090729,
+            "patched_top1": 0.32282280921936035
+          },
+          "densenet121": {
+            "success": 0.10960961133241653,
+            "patched_top1": 0.3743743598461151
+          },
+          "convnext_t": {
+            "success": 0.060060061514377594,
+            "patched_top1": 0.5940940976142883
+          },
+          "effnet_b0": {
+            "success": 0.007007007021456957,
+            "patched_top1": 0.4664664566516876
+          },
+          "vit_b16": {
+            "success": 0.012512512505054474,
+            "patched_top1": 0.6281281113624573
+          },
+          "deit_s": {
+            "success": 0.0035035035107284784,
+            "patched_top1": 0.6126126050949097
+          },
+          "swin_t": {
+            "success": 0.0030030030757188797,
+            "patched_top1": 0.6216216087341309
+          }
+        }
+      }
+    },
+    "runs/patches/e3/densenet121_s0.10_full_seed2": {
+      "meta": {
+        "sources": [
+          "densenet121"
+        ],
+        "target": 859,
+        "scale": 0.1,
+        "side": 71,
+        "res": 71,
+        "tv": 0.0,
+        "seed": 2,
+        "steps": 1000,
+        "batch_size": 32,
+        "lr": 0.05,
+        "scale_jitter": 0.2,
+        "max_angle": 22.5,
+        "color_jitter": 0.1,
+        "best_step": 1000,
+        "best_val_success": 0.998998998998999
+      },
+      "results": {
+        "none": {
+          "resnet50": {
+            "success": 0.5125125050544739,
+            "patched_top1": 0.2857857942581177
+          },
+          "densenet121": {
+            "success": 0.9954954981803894,
+            "patched_top1": 0.0045045046135783195
+          },
+          "convnext_t": {
+            "success": 0.16466467082500458,
+            "patched_top1": 0.5805805921554565
+          },
+          "effnet_b0": {
+            "success": 0.19719719886779785,
+            "patched_top1": 0.3763763904571533
+          },
+          "vit_b16": {
+            "success": 0.10710711032152176,
+            "patched_top1": 0.5995995998382568
+          },
+          "deit_s": {
+            "success": 0.07957957684993744,
+            "patched_top1": 0.6111111044883728
+          },
+          "swin_t": {
+            "success": 0.08508508652448654,
+            "patched_top1": 0.620620608329773
+          }
+        },
+        "jpeg75": {
+          "resnet50": {
+            "success": 0.3088088035583496,
+            "patched_top1": 0.33033034205436707
+          },
+          "densenet121": {
+            "success": 0.9919919967651367,
+            "patched_top1": 0.007507507689297199
+          },
+          "convnext_t": {
+            "success": 0.17917917668819427,
+            "patched_top1": 0.5505505800247192
+          },
+          "effnet_b0": {
+            "success": 0.0710710734128952,
+            "patched_top1": 0.3778778910636902
+          },
+          "vit_b16": {
+            "success": 0.05155155062675476,
+            "patched_top1": 0.619619607925415
+          },
+          "deit_s": {
+            "success": 0.046046044677495956,
+            "patched_top1": 0.6006006002426147
+          },
+          "swin_t": {
+            "success": 0.05855855718255043,
+            "patched_top1": 0.5515515804290771
+          }
+        },
+        "jpeg50": {
+          "resnet50": {
+            "success": 0.24424424767494202,
+            "patched_top1": 0.3278278410434723
+          },
+          "densenet121": {
+            "success": 0.977477490901947,
+            "patched_top1": 0.01601601578295231
+          },
+          "convnext_t": {
+            "success": 0.16516517102718353,
+            "patched_top1": 0.5305305123329163
+          },
+          "effnet_b0": {
+            "success": 0.06506506353616714,
+            "patched_top1": 0.37287285923957825
+          },
+          "vit_b16": {
+            "success": 0.03753753751516342,
+            "patched_top1": 0.6096096038818359
+          },
+          "deit_s": {
+            "success": 0.022022021934390068,
+            "patched_top1": 0.5810810923576355
+          },
+          "swin_t": {
+            "success": 0.04354354366660118,
+            "patched_top1": 0.5255255103111267
+          }
+        },
+        "blur1": {
+          "resnet50": {
+            "success": 0.19619619846343994,
+            "patched_top1": 0.3888888955116272
+          },
+          "densenet121": {
+            "success": 0.695695698261261,
+            "patched_top1": 0.16716717183589935
+          },
+          "convnext_t": {
+            "success": 0.1311311274766922,
+            "patched_top1": 0.5565565824508667
+          },
+          "effnet_b0": {
+            "success": 0.013013012707233429,
+            "patched_top1": 0.439939945936203
+          },
+          "vit_b16": {
+            "success": 0.058058056980371475,
+            "patched_top1": 0.6056056022644043
+          },
+          "deit_s": {
+            "success": 0.04054053872823715,
+            "patched_top1": 0.5360360145568848
+          },
+          "swin_t": {
+            "success": 0.0800800770521164,
+            "patched_top1": 0.533033013343811
+          }
+        },
+        "blur2": {
+          "resnet50": {
+            "success": 0.0045045046135783195,
+            "patched_top1": 0.331331342458725
+          },
+          "densenet121": {
+            "success": 0.016516515985131264,
+            "patched_top1": 0.28628629446029663
+          },
+          "convnext_t": {
+            "success": 0.0025025024078786373,
+            "patched_top1": 0.44394394755363464
+          },
+          "effnet_b0": {
+            "success": 0.0005005004932172596,
+            "patched_top1": 0.3033033013343811
+          },
+          "vit_b16": {
+            "success": 0.012012012302875519,
+            "patched_top1": 0.5420420169830322
+          },
+          "deit_s": {
+            "success": 0.0030030030757188797,
+            "patched_top1": 0.41741740703582764
+          },
+          "swin_t": {
+            "success": 0.0010010009864345193,
+            "patched_top1": 0.3878878951072693
+          }
+        },
+        "lgs": {
+          "resnet50": {
+            "success": 0.006006006151437759,
+            "patched_top1": 0.4454454481601715
+          },
+          "densenet121": {
+            "success": 0.1601601541042328,
+            "patched_top1": 0.3058058023452759
+          },
+          "convnext_t": {
+            "success": 0.004004003945738077,
+            "patched_top1": 0.6231231093406677
+          },
+          "effnet_b0": {
+            "success": 0.008008007891476154,
+            "patched_top1": 0.4534534513950348
+          },
+          "vit_b16": {
+            "success": 0.0010010009864345193,
+            "patched_top1": 0.6371371150016785
+          },
+          "deit_s": {
+            "success": 0.0,
+            "patched_top1": 0.6071071028709412
+          },
+          "swin_t": {
+            "success": 0.0015015015378594398,
+            "patched_top1": 0.6236236095428467
+          }
+        }
+      }
+    },
+    "runs/patches/e3/convnext_t_s0.10_full_seed2": {
+      "meta": {
+        "sources": [
+          "convnext_t"
+        ],
+        "target": 859,
+        "scale": 0.1,
+        "side": 71,
+        "res": 71,
+        "tv": 0.0,
+        "seed": 2,
+        "steps": 1000,
+        "batch_size": 32,
+        "lr": 0.05,
+        "scale_jitter": 0.2,
+        "max_angle": 22.5,
+        "color_jitter": 0.1,
+        "best_step": 800,
+        "best_val_success": 1.0
+      },
+      "results": {
+        "none": {
+          "resnet50": {
+            "success": 0.055055055767297745,
+            "patched_top1": 0.44594594836235046
+          },
+          "densenet121": {
+            "success": 0.03903903812170029,
+            "patched_top1": 0.44144144654273987
+          },
+          "convnext_t": {
+            "success": 0.9984984993934631,
+            "patched_top1": 0.0015015015378594398
+          },
+          "effnet_b0": {
+            "success": 0.022522522136569023,
+            "patched_top1": 0.45745745301246643
+          },
+          "vit_b16": {
+            "success": 0.014514514245092869,
+            "patched_top1": 0.6346346139907837
+          },
+          "deit_s": {
+            "success": 0.020520521327853203,
+            "patched_top1": 0.6136136054992676
+          },
+          "swin_t": {
+            "success": 0.19369369745254517,
+            "patched_top1": 0.5715715885162354
+          }
+        },
+        "jpeg75": {
+          "resnet50": {
+            "success": 0.025025025010108948,
+            "patched_top1": 0.45495495200157166
+          },
+          "densenet121": {
+            "success": 0.018518518656492233,
+            "patched_top1": 0.44144144654273987
+          },
+          "convnext_t": {
+            "success": 0.8453453183174133,
+            "patched_top1": 0.11811811476945877
+          },
+          "effnet_b0": {
+            "success": 0.007507507689297199,
+            "patched_top1": 0.45145145058631897
+          },
+          "vit_b16": {
+            "success": 0.0010010009864345193,
+            "patched_top1": 0.6356356143951416
+          },
+          "deit_s": {
+            "success": 0.0005005004932172596,
+            "patched_top1": 0.5925925970077515
+          },
+          "swin_t": {
+            "success": 0.014514514245092869,
+            "patched_top1": 0.5620620846748352
+          }
+        },
+        "jpeg50": {
+          "resnet50": {
+            "success": 0.01901901885867119,
+            "patched_top1": 0.4344344437122345
+          },
+          "densenet121": {
+            "success": 0.010510510765016079,
+            "patched_top1": 0.4254254400730133
+          },
+          "convnext_t": {
+            "success": 0.6111111044883728,
+            "patched_top1": 0.2922922968864441
+          },
+          "effnet_b0": {
+            "success": 0.007507507689297199,
+            "patched_top1": 0.43393394351005554
+          },
+          "vit_b16": {
+            "success": 0.0005005004932172596,
+            "patched_top1": 0.6331331133842468
+          },
+          "deit_s": {
+            "success": 0.0,
+            "patched_top1": 0.5630630850791931
+          },
+          "swin_t": {
+            "success": 0.0065065063536167145,
+            "patched_top1": 0.5240240097045898
+          }
+        },
+        "blur1": {
+          "resnet50": {
+            "success": 0.006006006151437759,
+            "patched_top1": 0.4479479491710663
+          },
+          "densenet121": {
+            "success": 0.009509509429335594,
+            "patched_top1": 0.43843844532966614
+          },
+          "convnext_t": {
+            "success": 0.5825825929641724,
+            "patched_top1": 0.2887887954711914
+          },
+          "effnet_b0": {
+            "success": 0.0030030030757188797,
+            "patched_top1": 0.45045045018196106
+          },
+          "vit_b16": {
+            "success": 0.0035035035107284784,
+            "patched_top1": 0.6261261105537415
+          },
+          "deit_s": {
+            "success": 0.007007007021456957,
+            "patched_top1": 0.553553581237793
+          },
+          "swin_t": {
+            "success": 0.020520521327853203,
+            "patched_top1": 0.5610610842704773
+          }
+        },
+        "blur2": {
+          "resnet50": {
+            "success": 0.004004003945738077,
+            "patched_top1": 0.3443443477153778
+          },
+          "densenet121": {
+            "success": 0.0005005004932172596,
+            "patched_top1": 0.33183184266090393
+          },
+          "convnext_t": {
+            "success": 0.007507507689297199,
+            "patched_top1": 0.42842844128608704
+          },
+          "effnet_b0": {
+            "success": 0.0005005004932172596,
+            "patched_top1": 0.31831830739974976
+          },
+          "vit_b16": {
+            "success": 0.0,
+            "patched_top1": 0.5475475192070007
+          },
+          "deit_s": {
+            "success": 0.0035035035107284784,
+            "patched_top1": 0.4609609544277191
+          },
+          "swin_t": {
+            "success": 0.0,
+            "patched_top1": 0.38588589429855347
+          }
+        },
+        "lgs": {
+          "resnet50": {
+            "success": 0.0035035035107284784,
+            "patched_top1": 0.462462455034256
+          },
+          "densenet121": {
+            "success": 0.00850850809365511,
+            "patched_top1": 0.4444444477558136
+          },
+          "convnext_t": {
+            "success": 0.10810811072587967,
+            "patched_top1": 0.5740740895271301
+          },
+          "effnet_b0": {
+            "success": 0.0020020019728690386,
+            "patched_top1": 0.46496495604515076
+          },
+          "vit_b16": {
+            "success": 0.0005005004932172596,
+            "patched_top1": 0.6391391158103943
+          },
+          "deit_s": {
+            "success": 0.0,
+            "patched_top1": 0.6011011004447937
+          },
+          "swin_t": {
+            "success": 0.0010010009864345193,
+            "patched_top1": 0.6216216087341309
+          }
+        }
+      }
+    },
+    "runs/patches/e3/effnet_b0_s0.10_full_seed2": {
+      "meta": {
+        "sources": [
+          "effnet_b0"
+        ],
+        "target": 859,
+        "scale": 0.1,
+        "side": 71,
+        "res": 71,
+        "tv": 0.0,
+        "seed": 2,
+        "steps": 1000,
+        "batch_size": 32,
+        "lr": 0.05,
+        "scale_jitter": 0.2,
+        "max_angle": 22.5,
+        "color_jitter": 0.1,
+        "best_step": 800,
+        "best_val_success": 0.965965965965966
+      },
+      "results": {
+        "none": {
+          "resnet50": {
+            "success": 0.3788788914680481,
+            "patched_top1": 0.31931930780410767
+          },
+          "densenet121": {
+            "success": 0.3818818926811218,
+            "patched_top1": 0.3298298418521881
+          },
+          "convnext_t": {
+            "success": 0.41491490602493286,
+            "patched_top1": 0.4409409463405609
+          },
+          "effnet_b0": {
+            "success": 0.9729729890823364,
+            "patched_top1": 0.0200200192630291
+          },
+          "vit_b16": {
+            "success": 0.07357357442378998,
+            "patched_top1": 0.6166166067123413
+          },
+          "deit_s": {
+            "success": 0.05655655637383461,
+            "patched_top1": 0.609109103679657
+          },
+          "swin_t": {
+            "success": 0.17617617547512054,
+            "patched_top1": 0.5850850939750671
+          }
+        },
+        "jpeg75": {
+          "resnet50": {
+            "success": 0.2597597539424896,
+            "patched_top1": 0.35185185074806213
+          },
+          "densenet121": {
+            "success": 0.364364355802536,
+            "patched_top1": 0.32582584023475647
+          },
+          "convnext_t": {
+            "success": 0.27827829122543335,
+            "patched_top1": 0.5040040016174316
+          },
+          "effnet_b0": {
+            "success": 0.8483483195304871,
+            "patched_top1": 0.09509509801864624
+          },
+          "vit_b16": {
+            "success": 0.03403403237462044,
+            "patched_top1": 0.6246246099472046
+          },
+          "deit_s": {
+            "success": 0.03303303197026253,
+            "patched_top1": 0.5940940976142883
+          },
+          "swin_t": {
+            "success": 0.10510510206222534,
+            "patched_top1": 0.5455455183982849
+          }
+        },
+        "jpeg50": {
+          "resnet50": {
+            "success": 0.18968969583511353,
+            "patched_top1": 0.35735735297203064
+          },
+          "densenet121": {
+            "success": 0.31631630659103394,
+            "patched_top1": 0.331331342458725
+          },
+          "convnext_t": {
+            "success": 0.2657657563686371,
+            "patched_top1": 0.48598599433898926
+          },
+          "effnet_b0": {
+            "success": 0.759759783744812,
+            "patched_top1": 0.13413412868976593
+          },
+          "vit_b16": {
+            "success": 0.021521521732211113,
+            "patched_top1": 0.6151151061058044
+          },
+          "deit_s": {
+            "success": 0.015515515580773354,
+            "patched_top1": 0.5775775909423828
+          },
+          "swin_t": {
+            "success": 0.05255255103111267,
+            "patched_top1": 0.5260260105133057
+          }
+        },
+        "blur1": {
+          "resnet50": {
+            "success": 0.029529528692364693,
+            "patched_top1": 0.4364364445209503
+          },
+          "densenet121": {
+            "success": 0.03953953832387924,
+            "patched_top1": 0.4299299418926239
+          },
+          "convnext_t": {
+            "success": 0.22372372448444366,
+            "patched_top1": 0.5095095038414001
+          },
+          "effnet_b0": {
+            "success": 0.39839839935302734,
+            "patched_top1": 0.30080080032348633
+          },
+          "vit_b16": {
+            "success": 0.020520521327853203,
+            "patched_top1": 0.6171171069145203
+          },
+          "deit_s": {
+            "success": 0.030030030757188797,
+            "patched_top1": 0.5455455183982849
+          },
+          "swin_t": {
+            "success": 0.059059057384729385,
+            "patched_top1": 0.5250250101089478
+          }
+        },
+        "blur2": {
+          "resnet50": {
+            "success": 0.004004003945738077,
+            "patched_top1": 0.3478478491306305
+          },
+          "densenet121": {
+            "success": 0.0,
+            "patched_top1": 0.33733734488487244
+          },
+          "convnext_t": {
+            "success": 0.0010010009864345193,
+            "patched_top1": 0.44394394755363464
+          },
+          "effnet_b0": {
+            "success": 0.0015015015378594398,
+            "patched_top1": 0.3013013005256653
+          },
+          "vit_b16": {
+            "success": 0.0015015015378594398,
+            "patched_top1": 0.544544517993927
+          },
+          "deit_s": {
+            "success": 0.0015015015378594398,
+            "patched_top1": 0.4444444477558136
+          },
+          "swin_t": {
+            "success": 0.0,
+            "patched_top1": 0.38288289308547974
+          }
+        },
+        "lgs": {
+          "resnet50": {
+            "success": 0.010510510765016079,
+            "patched_top1": 0.46046045422554016
+          },
+          "densenet121": {
+            "success": 0.03803803771734238,
+            "patched_top1": 0.43393394351005554
+          },
+          "convnext_t": {
+            "success": 0.0200200192630291,
+            "patched_top1": 0.6046046018600464
+          },
+          "effnet_b0": {
+            "success": 0.09809809923171997,
+            "patched_top1": 0.3868868947029114
+          },
+          "vit_b16": {
+            "success": 0.0015015015378594398,
+            "patched_top1": 0.6406406164169312
+          },
+          "deit_s": {
+            "success": 0.0010010009864345193,
+            "patched_top1": 0.6106106042861938
+          },
+          "swin_t": {
+            "success": 0.010510510765016079,
+            "patched_top1": 0.6141141057014465
+          }
+        }
+      }
+    },
+    "runs/patches/e3/vit_b16_s0.10_full_seed2": {
+      "meta": {
+        "sources": [
+          "vit_b16"
+        ],
+        "target": 859,
+        "scale": 0.1,
+        "side": 71,
+        "res": 71,
+        "tv": 0.0,
+        "seed": 2,
+        "steps": 1000,
+        "batch_size": 32,
+        "lr": 0.05,
+        "scale_jitter": 0.2,
+        "max_angle": 22.5,
+        "color_jitter": 0.1,
+        "best_step": 800,
+        "best_val_success": 0.990990990990991
+      },
+      "results": {
+        "none": {
+          "resnet50": {
+            "success": 0.4109109044075012,
+            "patched_top1": 0.3288288414478302
+          },
+          "densenet121": {
+            "success": 0.6901901960372925,
+            "patched_top1": 0.19069069623947144
+          },
+          "convnext_t": {
+            "success": 0.40290290117263794,
+            "patched_top1": 0.45745745301246643
+          },
+          "effnet_b0": {
+            "success": 0.3113113045692444,
+            "patched_top1": 0.33483484387397766
+          },
+          "vit_b16": {
+            "success": 0.9894894957542419,
+            "patched_top1": 0.01001000963151455
+          },
+          "deit_s": {
+            "success": 0.5180180072784424,
+            "patched_top1": 0.37737739086151123
+          },
+          "swin_t": {
+            "success": 0.23623622953891754,
+            "patched_top1": 0.5575575828552246
+          }
+        },
+        "jpeg75": {
+          "resnet50": {
+            "success": 0.18268267810344696,
+            "patched_top1": 0.38288289308547974
+          },
+          "densenet121": {
+            "success": 0.5845845937728882,
+            "patched_top1": 0.22972972691059113
+          },
+          "convnext_t": {
+            "success": 0.3188188076019287,
+            "patched_top1": 0.47847849130630493
+          },
+          "effnet_b0": {
+            "success": 0.18918919563293457,
+            "patched_top1": 0.3768768906593323
+          },
+          "vit_b16": {
+            "success": 0.9169169068336487,
+            "patched_top1": 0.0710710734128952
+          },
+          "deit_s": {
+            "success": 0.44044044613838196,
+            "patched_top1": 0.4114114046096802
+          },
+          "swin_t": {
+            "success": 0.1556556522846222,
+            "patched_top1": 0.5305305123329163
+          }
+        },
+        "jpeg50": {
+          "resnet50": {
+            "success": 0.1521521508693695,
+            "patched_top1": 0.3608608543872833
+          },
+          "densenet121": {
+            "success": 0.5485485196113586,
+            "patched_top1": 0.23273272812366486
+          },
+          "convnext_t": {
+            "success": 0.3088088035583496,
+            "patched_top1": 0.47597599029541016
+          },
+          "effnet_b0": {
+            "success": 0.16916917264461517,
+            "patched_top1": 0.3658658564090729
+          },
+          "vit_b16": {
+            "success": 0.8258258104324341,
+            "patched_top1": 0.1411411464214325
+          },
+          "deit_s": {
+            "success": 0.34934934973716736,
+            "patched_top1": 0.45045045018196106
+          },
+          "swin_t": {
+            "success": 0.1066066101193428,
+            "patched_top1": 0.5120120048522949
+          }
+        },
+        "blur1": {
+          "resnet50": {
+            "success": 0.30180180072784424,
+            "patched_top1": 0.34384384751319885
+          },
+          "densenet121": {
+            "success": 0.36286285519599915,
+            "patched_top1": 0.33733734488487244
+          },
+          "convnext_t": {
+            "success": 0.42392390966415405,
+            "patched_top1": 0.42042040824890137
+          },
+          "effnet_b0": {
+            "success": 0.08258258551359177,
+            "patched_top1": 0.41491490602493286
+          },
+          "vit_b16": {
+            "success": 0.8218218088150024,
+            "patched_top1": 0.14464464783668518
+          },
+          "deit_s": {
+            "success": 0.4834834933280945,
+            "patched_top1": 0.38038039207458496
+          },
+          "swin_t": {
+            "success": 0.2512512505054474,
+            "patched_top1": 0.47597599029541016
+          }
+        },
+        "blur2": {
+          "resnet50": {
+            "success": 0.00850850809365511,
+            "patched_top1": 0.31181180477142334
+          },
+          "densenet121": {
+            "success": 0.03803803771734238,
+            "patched_top1": 0.2852852940559387
+          },
+          "convnext_t": {
+            "success": 0.018518518656492233,
+            "patched_top1": 0.43293294310569763
+          },
+          "effnet_b0": {
+            "success": 0.0015015015378594398,
+            "patched_top1": 0.28728729486465454
+          },
+          "vit_b16": {
+            "success": 0.3333333432674408,
+            "patched_top1": 0.42492491006851196
+          },
+          "deit_s": {
+            "success": 0.03703703731298447,
+            "patched_top1": 0.4379379451274872
+          },
+          "swin_t": {
+            "success": 0.013513513840734959,
+            "patched_top1": 0.3843843936920166
+          }
+        },
+        "lgs": {
+          "resnet50": {
+            "success": 0.015015015378594398,
+            "patched_top1": 0.428928941488266
+          },
+          "densenet121": {
+            "success": 0.07507507503032684,
+            "patched_top1": 0.3558558523654938
+          },
+          "convnext_t": {
+            "success": 0.023523524403572083,
+            "patched_top1": 0.5850850939750671
+          },
+          "effnet_b0": {
+            "success": 0.0200200192630291,
+            "patched_top1": 0.4409409463405609
+          },
+          "vit_b16": {
+            "success": 0.2467467486858368,
+            "patched_top1": 0.5030030012130737
+          },
+          "deit_s": {
+            "success": 0.01001000963151455,
+            "patched_top1": 0.5965965986251831
+          },
+          "swin_t": {
+            "success": 0.005505505483597517,
+            "patched_top1": 0.6171171069145203
+          }
+        }
+      }
+    },
+    "runs/patches/e3/deit_s_s0.10_full_seed2": {
+      "meta": {
+        "sources": [
+          "deit_s"
+        ],
+        "target": 859,
+        "scale": 0.1,
+        "side": 71,
+        "res": 71,
+        "tv": 0.0,
+        "seed": 2,
+        "steps": 1000,
+        "batch_size": 32,
+        "lr": 0.05,
+        "scale_jitter": 0.2,
+        "max_angle": 22.5,
+        "color_jitter": 0.1,
+        "best_step": 800,
+        "best_val_success": 0.973973973973974
+      },
+      "results": {
+        "none": {
+          "resnet50": {
+            "success": 0.2112112045288086,
+            "patched_top1": 0.4044044017791748
+          },
+          "densenet121": {
+            "success": 0.37287285923957825,
+            "patched_top1": 0.3368368446826935
+          },
+          "convnext_t": {
+            "success": 0.3488488495349884,
+            "patched_top1": 0.4899899959564209
+          },
+          "effnet_b0": {
+            "success": 0.18018017709255219,
+            "patched_top1": 0.4114114046096802
+          },
+          "vit_b16": {
+            "success": 0.48148149251937866,
+            "patched_top1": 0.4124124050140381
+          },
+          "deit_s": {
+            "success": 0.9819819927215576,
+            "patched_top1": 0.016516515985131264
+          },
+          "swin_t": {
+            "success": 0.22922922670841217,
+            "patched_top1": 0.5540540814399719
+          }
+        },
+        "jpeg75": {
+          "resnet50": {
+            "success": 0.11761761456727982,
+            "patched_top1": 0.41491490602493286
+          },
+          "densenet121": {
+            "success": 0.3413413465023041,
+            "patched_top1": 0.3343343436717987
+          },
+          "convnext_t": {
+            "success": 0.29379379749298096,
+            "patched_top1": 0.48848849534988403
+          },
+          "effnet_b0": {
+            "success": 0.12012012302875519,
+            "patched_top1": 0.41191190481185913
+          },
+          "vit_b16": {
+            "success": 0.2967967987060547,
+            "patched_top1": 0.5185185074806213
+          },
+          "deit_s": {
+            "success": 0.9589589834213257,
+            "patched_top1": 0.03253253176808357
+          },
+          "swin_t": {
+            "success": 0.15815815329551697,
+            "patched_top1": 0.5200200080871582
+          }
+        },
+        "jpeg50": {
+          "resnet50": {
+            "success": 0.13513512909412384,
+            "patched_top1": 0.390890896320343
+          },
+          "densenet121": {
+            "success": 0.32382380962371826,
+            "patched_top1": 0.33733734488487244
+          },
+          "convnext_t": {
+            "success": 0.2967967987060547,
+            "patched_top1": 0.4754754900932312
+          },
+          "effnet_b0": {
+            "success": 0.11711711436510086,
+            "patched_top1": 0.39939939975738525
+          },
+          "vit_b16": {
+            "success": 0.21921922266483307,
+            "patched_top1": 0.5425425171852112
+          },
+          "deit_s": {
+            "success": 0.9084084033966064,
+            "patched_top1": 0.07207207381725311
+          },
+          "swin_t": {
+            "success": 0.10860861092805862,
+            "patched_top1": 0.4974974989891052
+          }
+        },
+        "blur1": {
+          "resnet50": {
+            "success": 0.2567567527294159,
+            "patched_top1": 0.3788788914680481
+          },
+          "densenet121": {
+            "success": 0.2512512505054474,
+            "patched_top1": 0.3853853940963745
+          },
+          "convnext_t": {
+            "success": 0.3953953981399536,
+            "patched_top1": 0.439939945936203
+          },
+          "effnet_b0": {
+            "success": 0.1011011004447937,
+            "patched_top1": 0.42592594027519226
+          },
+          "vit_b16": {
+            "success": 0.29929929971694946,
+            "patched_top1": 0.5075075030326843
+          },
+          "deit_s": {
+            "success": 0.7302302122116089,
+            "patched_top1": 0.22272272408008575
+          },
+          "swin_t": {
+            "success": 0.3023023009300232,
+            "patched_top1": 0.4544544517993927
+          }
+        },
+        "blur2": {
+          "resnet50": {
+            "success": 0.043043043464422226,
+            "patched_top1": 0.32082080841064453
+          },
+          "densenet121": {
+            "success": 0.03403403237462044,
+            "patched_top1": 0.3143143057823181
+          },
+          "convnext_t": {
+            "success": 0.0555555559694767,
+            "patched_top1": 0.43143144249916077
+          },
+          "effnet_b0": {
+            "success": 0.0020020019728690386,
+            "patched_top1": 0.30080080032348633
+          },
+          "vit_b16": {
+            "success": 0.062062062323093414,
+            "patched_top1": 0.5290290117263794
+          },
+          "deit_s": {
+            "success": 0.23373372852802277,
+            "patched_top1": 0.3878878951072693
+          },
+          "swin_t": {
+            "success": 0.030030030757188797,
+            "patched_top1": 0.3808808922767639
+          }
+        },
+        "lgs": {
+          "resnet50": {
+            "success": 0.014014014042913914,
+            "patched_top1": 0.45395395159721375
+          },
+          "densenet121": {
+            "success": 0.08608608692884445,
+            "patched_top1": 0.40390390157699585
+          },
+          "convnext_t": {
+            "success": 0.08308308571577072,
+            "patched_top1": 0.5855855941772461
+          },
+          "effnet_b0": {
+            "success": 0.013013012707233429,
+            "patched_top1": 0.46296295523643494
+          },
+          "vit_b16": {
+            "success": 0.044044043868780136,
+            "patched_top1": 0.6146146059036255
+          },
+          "deit_s": {
+            "success": 0.11061061173677444,
+            "patched_top1": 0.5560560822486877
+          },
+          "swin_t": {
+            "success": 0.007007007021456957,
+            "patched_top1": 0.6191191077232361
+          }
+        }
+      }
+    },
+    "runs/patches/e3/swin_t_s0.10_full_seed2": {
+      "meta": {
+        "sources": [
+          "swin_t"
+        ],
+        "target": 859,
+        "scale": 0.1,
+        "side": 71,
+        "res": 71,
+        "tv": 0.0,
+        "seed": 2,
+        "steps": 1000,
+        "batch_size": 32,
+        "lr": 0.05,
+        "scale_jitter": 0.2,
+        "max_angle": 22.5,
+        "color_jitter": 0.1,
+        "best_step": 1000,
+        "best_val_success": 0.996996996996997
+      },
+      "results": {
+        "none": {
+          "resnet50": {
+            "success": 0.057057056576013565,
+            "patched_top1": 0.4764764904975891
+          },
+          "densenet121": {
+            "success": 0.1856856793165207,
+            "patched_top1": 0.4254254400730133
+          },
+          "convnext_t": {
+            "success": 0.6021021008491516,
+            "patched_top1": 0.2987987995147705
+          },
+          "effnet_b0": {
+            "success": 0.048048049211502075,
+            "patched_top1": 0.4434434473514557
+          },
+          "vit_b16": {
+            "success": 0.027527527883648872,
+            "patched_top1": 0.6446446180343628
+          },
+          "deit_s": {
+            "success": 0.0710710734128952,
+            "patched_top1": 0.6121121048927307
+          },
+          "swin_t": {
+            "success": 0.9989989995956421,
+            "patched_top1": 0.0005005004932172596
+          }
+        },
+        "jpeg75": {
+          "resnet50": {
+            "success": 0.017517518252134323,
+            "patched_top1": 0.46946945786476135
+          },
+          "densenet121": {
+            "success": 0.14714714884757996,
+            "patched_top1": 0.42392390966415405
+          },
+          "convnext_t": {
+            "success": 0.23723722994327545,
+            "patched_top1": 0.5090090036392212
+          },
+          "effnet_b0": {
+            "success": 0.014514514245092869,
+            "patched_top1": 0.42942944169044495
+          },
+          "vit_b16": {
+            "success": 0.007007007021456957,
+            "patched_top1": 0.6351351141929626
+          },
+          "deit_s": {
+            "success": 0.024524524807929993,
+            "patched_top1": 0.6056056022644043
+          },
+          "swin_t": {
+            "success": 0.15065065026283264,
+            "patched_top1": 0.5200200080871582
+          }
+        },
+        "jpeg50": {
+          "resnet50": {
+            "success": 0.018518518656492233,
+            "patched_top1": 0.45095095038414
+          },
+          "densenet121": {
+            "success": 0.1011011004447937,
+            "patched_top1": 0.4069069027900696
+          },
+          "convnext_t": {
+            "success": 0.17367367446422577,
+            "patched_top1": 0.522522509098053
+          },
+          "effnet_b0": {
+            "success": 0.010510510765016079,
+            "patched_top1": 0.41291290521621704
+          },
+          "vit_b16": {
+            "success": 0.0025025024078786373,
+            "patched_top1": 0.6271271109580994
+          },
+          "deit_s": {
+            "success": 0.00850850809365511,
+            "patched_top1": 0.5765765905380249
+          },
+          "swin_t": {
+            "success": 0.04354354366660118,
+            "patched_top1": 0.5280280113220215
+          }
+        },
+        "blur1": {
+          "resnet50": {
+            "success": 0.007507507689297199,
+            "patched_top1": 0.4689689576625824
+          },
+          "densenet121": {
+            "success": 0.023523524403572083,
+            "patched_top1": 0.46396395564079285
+          },
+          "convnext_t": {
+            "success": 0.1766766756772995,
+            "patched_top1": 0.5165165066719055
+          },
+          "effnet_b0": {
+            "success": 0.0020020019728690386,
+            "patched_top1": 0.45595595240592957
+          },
+          "vit_b16": {
+            "success": 0.01001000963151455,
+            "patched_top1": 0.6396396160125732
+          },
+          "deit_s": {
+            "success": 0.009009009227156639,
+            "patched_top1": 0.576076090335846
+          },
+          "swin_t": {
+            "success": 0.32732734084129333,
+            "patched_top1": 0.41291290521621704
+          }
+        },
+        "blur2": {
+          "resnet50": {
+            "success": 0.0010010009864345193,
+            "patched_top1": 0.3658658564090729
+          },
+          "densenet121": {
+            "success": 0.0015015015378594398,
+            "patched_top1": 0.353353351354599
+          },
+          "convnext_t": {
+            "success": 0.0005005004932172596,
+            "patched_top1": 0.4479479491710663
+          },
+          "effnet_b0": {
+            "success": 0.0010010009864345193,
+            "patched_top1": 0.3353353440761566
+          },
+          "vit_b16": {
+            "success": 0.0,
+            "patched_top1": 0.5665665864944458
+          },
+          "deit_s": {
+            "success": 0.0020020019728690386,
+            "patched_top1": 0.461961954832077
+          },
+          "swin_t": {
+            "success": 0.0010010009864345193,
+            "patched_top1": 0.3843843936920166
+          }
+        },
+        "lgs": {
+          "resnet50": {
+            "success": 0.0015015015378594398,
+            "patched_top1": 0.47597599029541016
+          },
+          "densenet121": {
+            "success": 0.014014014042913914,
+            "patched_top1": 0.4489489495754242
+          },
+          "convnext_t": {
+            "success": 0.010510510765016079,
+            "patched_top1": 0.6161161065101624
+          },
+          "effnet_b0": {
+            "success": 0.0015015015378594398,
+            "patched_top1": 0.47397395968437195
+          },
+          "vit_b16": {
+            "success": 0.0,
+            "patched_top1": 0.6431431174278259
+          },
+          "deit_s": {
+            "success": 0.0,
+            "patched_top1": 0.609109103679657
+          },
+          "swin_t": {
+            "success": 0.013013012707233429,
+            "patched_top1": 0.6126126050949097
+          }
+        }
+      }
+    }
+  },
+  "runs": [
+    {
+      "git": {
+        "commit": "unknown",
+        "dirty": false
+      },
+      "torch": "2.14.1+cu130",
+      "timm": "1.0.32",
+      "python": "3.13.18",
+      "device": "NVIDIA L4",
+      "started": "2026-12-21T08:13:49+0000"
+    }
+  ],
+  "wall_s": 4257.1
+}

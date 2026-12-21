@@ -471,8 +471,149 @@ def fig_ensembles() -> None:
     pd.DataFrame(table).to_csv(TABLE_DIR / "ensembles_recipe_vs_arch.csv", index=False)
 
 
+ATTACK_LABEL = {"pgd": "PGD", "mifgsm": "MI-FGSM", "difgsm": "DI-FGSM"}
+
+
+def block_means(matrix: pd.DataFrame) -> dict:
+    """Mean off-diagonal value of a source x target matrix within and across the CNN/ViT families."""
+    out = {}
+    for src_fam in ("cnn", "vit"):
+        for tgt_fam in ("cnn", "vit"):
+            vals = [matrix.at[s, t] for s in matrix.index for t in matrix.columns
+                    if s != t and FAMILY[s] == src_fam and FAMILY[t] == tgt_fam]
+            out[f"{src_fam}->{tgt_fam}"] = sum(vals) / len(vals) if vals else float("nan")
+    return out
+
+
+def fig_e1_noise_transfer() -> None:
+    """E1: 7x7 fooling-rate matrices of eps = 4/255 noise, one panel per attack (mean over seeds)."""
+    path = EVAL_DIR / "e1.json"
+    if not path.exists():
+        print("skip: runs/eval/e1.json not found")
+        return
+    e1 = json.loads(path.read_text())
+    attacks = [a for a in ATTACK_LABEL if a in e1["results"]]
+    if not attacks:
+        print("skip: runs/eval/e1.json has no finished attacks yet")
+        return
+    fig, axes = plt.subplots(1, len(attacks), figsize=(3.3 * len(attacks), 3.2), sharey=True)
+    axes = [axes] if len(attacks) == 1 else list(axes)
+    rows, groups = [], []
+    for ax, attack in zip(axes, attacks):
+        mean = pd.DataFrame(e1["results"][attack]).T  # rows = source, columns = target
+        order = [m for m in ORDER if m in mean.index and m in mean.columns]
+        mean = mean.loc[order, order]
+        seeds = len(e1["per_seed"][attack])
+        draw_heatmap(ax, mean, [DISPLAY[m] for m in order])
+        ax.set_title(f"{ATTACK_LABEL[attack]} (n={seeds} seed{'s' if seeds > 1 else ''})", loc="left")
+        ax.set_ylabel("Noise crafted on" if ax is axes[0] else "")
+        for s in order:
+            for t in order:
+                rows.append({"attack": attack, "source": s, "target": t, "fooling_rate": round(100 * mean.at[s, t], 1)})
+        groups.append({"attack": attack, **{k: round(100 * v, 1) for k, v in block_means(mean).items()}})
+    fig.suptitle(f"Untargeted fooling rate (%) of L-inf noise, eps = {round(e1['config']['eps'] * 255)}/255, "
+                 f"{e1['config']['n_images']} images", x=0.01, y=1.04, ha="left", fontsize=9.5)
+    save(fig, "e1_noise_transfer")
+    TABLE_DIR.mkdir(parents=True, exist_ok=True)
+    pd.DataFrame(rows).to_csv(TABLE_DIR / "e1_noise_transfer.csv", index=False)
+    # Family blocks (off-diagonal means), with the E3 stickers alongside for the noise-vs-sticker comparison.
+    e3 = load("e3")
+    if e3 is not None:
+        df = patch_rows(e3)
+        df = df[df["sources"].map(len) == 1]
+        df["source"] = df["sources"].map(lambda s: s[0])
+        sticker = df.pivot_table(index="source", columns="target_model", values="success", aggfunc="mean")
+        order = [m for m in ORDER if m in sticker.index]
+        groups.append({"attack": "sticker (E3, targeted)",
+                       **{k: round(100 * v, 1) for k, v in block_means(sticker.loc[order, order]).items()}})
+    pd.DataFrame(groups).to_csv(TABLE_DIR / "e1_family_blocks.csv", index=False)
+    if e3 is not None:  # does a pair that shares noise also share stickers? (42 off-diagonal source -> target pairs)
+        from scipy.stats import spearmanr
+
+        pairs = [(s, t) for s in order for t in order if s != t]
+        corr = []
+        for attack in attacks:
+            rho, p = spearmanr([e1["results"][attack][s][t] for s, t in pairs], [sticker.at[s, t] for s, t in pairs])
+            corr.append({"attack": attack, "spearman_vs_sticker": round(rho, 3), "p": round(p, 5), "pairs": len(pairs)})
+        pd.DataFrame(corr).to_csv(TABLE_DIR / "e1_noise_vs_sticker.csv", index=False)
+
+
+DEFENSE_LABEL = {"none": "none", "jpeg75": "JPEG q75", "jpeg50": "JPEG q50", "blur1": "blur σ=1",
+                 "blur2": "blur σ=2", "lgs": "LGS"}
+
+
+def fig_e6_defenses() -> None:
+    """E6: sticker success under each input-transformation defense (white-box and transferred), and its clean cost."""
+    path = EVAL_DIR / "e6.json"
+    if not path.exists():
+        print("skip: runs/eval/e6.json not found")
+        return
+    e6 = json.loads(path.read_text())
+    defenses = [d for d in DEFENSE_LABEL if d in e6["clean"]]
+    rows = []
+    for pid, entry in e6["patches"].items():
+        source = entry["meta"]["sources"][0]
+        for d, per_model in entry["results"].items():
+            for m, r in per_model.items():
+                rows.append({"patch": pid, "source": source, "seed": entry["meta"].get("seed"), "defense": d,
+                             "target": m, "white_box": m == source, "success": r["success"],
+                             "patched_top1": r["patched_top1"]})
+    df = pd.DataFrame(rows)
+    # Average over targets within each sticker first, then over stickers (each sticker counts once).
+    per_patch = df.groupby(["defense", "white_box", "patch"])["success"].mean().reset_index()
+    summary = per_patch.groupby(["defense", "white_box"])["success"].agg(["mean", "std", "count"]).reset_index()
+    clean = {d: sum(r["top1"] for r in e6["clean"][d].values()) / len(e6["clean"][d]) for d in defenses}
+
+    fig, ax = plt.subplots(figsize=(6.4, 2.6))
+    width = 0.27
+    series = [("white-box (sticker's own model)", True, BLUE), ("transferred (other 6 models)", False, ORANGE)]
+    for k, (label, wb, color) in enumerate(series):
+        s = summary[summary["white_box"] == wb].set_index("defense").reindex(defenses)
+        # no error bars: the spread is across very different stickers (see e6_white_box_by_source.csv), not noise
+        ax.bar([i + (k - 1) * width for i in range(len(defenses))], 100 * s["mean"], width, color=color, label=label)
+    ax.bar([i + width for i in range(len(defenses))], [100 * clean[d] for d in defenses], width, color=GREY_LIGHT,
+           label="clean top-1 accuracy (mean of 7 models)")
+    for i, d in enumerate(defenses):
+        ax.text(i + width, 100 * clean[d] + 1.5, f"{100 * clean[d]:.0f}", ha="center", fontsize=6.5, color=TEXT_2)
+    ax.set_xticks(range(len(defenses)), [DEFENSE_LABEL[d] for d in defenses])
+    ax.set_ylabel("%")
+    ax.set_ylim(0, 105)
+    ax.set_title("Toaster-sticker success under cheap input defenses (999 images x 2 placements)",
+                 loc="left")
+    ax.legend(loc="upper center", bbox_to_anchor=(0.5, -0.13), ncol=3, fontsize=7, handletextpad=0.4)
+    ax.set_axisbelow(True)
+    save(fig, "e6_defenses")
+    TABLE_DIR.mkdir(parents=True, exist_ok=True)
+    table = summary.pivot_table(index="defense", columns="white_box", values="mean").reindex(defenses)
+    table.columns = ["transfer_success" if not c else "white_box_success" for c in table.columns]
+    table["clean_top1"] = [clean[d] for d in defenses]
+    (100 * table).round(1).to_csv(TABLE_DIR / "e6_defenses.csv")
+    # Which stickers survive? Share of each sticker's spectral power in the upper half of its frequencies (above
+    # P/4 cycles per side) against its white-box success under each defense, over the 21 stickers.
+    from scipy.stats import spearmanr
+
+    from advpatch.patch import load_patch, radial_power_spectrum
+
+    hf = {}
+    for pid in e6["patches"]:
+        spectrum = radial_power_spectrum(load_patch(REPO_ROOT / pid / "patch.pt")[0])
+        hf[pid] = spectrum[len(spectrum) // 2:].sum() / spectrum[1:].sum()
+    wb = df[df["white_box"]]
+    freq = []
+    for d in defenses[1:]:
+        sub = wb[wb["defense"] == d]
+        rho, p = spearmanr(sub["patch"].map(hf), sub["success"])
+        freq.append({"defense": d, "spearman_highfreq_vs_success": round(rho, 3), "p": round(p, 5), "stickers": len(sub)})
+    pd.DataFrame(freq).to_csv(TABLE_DIR / "e6_frequency_vs_survival.csv", index=False)
+    per_source = df[df["white_box"]].pivot_table(index="source", columns="defense", values="success", aggfunc="mean")
+    (100 * per_source.reindex(index=[m for m in ORDER if m in per_source.index], columns=defenses)).round(1).to_csv(
+        TABLE_DIR / "e6_white_box_by_source.csv")
+
+
 def main() -> None:
     table_clean()
+    fig_e1_noise_transfer()
+    fig_e6_defenses()
     fig_e2_size_sweep()
     fig_e3_transfer()
     fig_recipe()

@@ -101,12 +101,14 @@ PYTHONPATH=src python scripts/failure_analysis.py    # per-class failures, uncer
 | Result | Command | Figure |
 |---|---|---|
 | Clean accuracy | `python -m advpatch.evaluate --models all --out runs/eval/clean_test.json` | `results/tables/clean_accuracy.csv` |
+| E1: invisible-noise baseline (PGD x 3 seeds, MI-FGSM, DI-FGSM; 7x7) | `bash scripts/run_e1.sh` | `e1_noise_transfer.png` |
 | E2: size sweep + controls | `bash scripts/run_e2.sh` | `e2_size_sweep.png` |
 | E3: 7x7 transfer, 3 seeds | `bash scripts/run_e3.sh` (ensembles: `ENSEMBLES="cnn4 vit3 mix4"`) | `e3_transfer_matrix.png` |
 | Recipe twins and recipe ensembles | `bash scripts/run_recipe.sh` (`VARIANTS="vit_s_augreg rec3 arch3"` for the second pair and the ensembles) | `recipe_transfer_matrix.png`, `ensembles_recipe_vs_arch.png` |
 | E4: low-frequency stickers | `bash scripts/run_e4.sh` | `e4_lowres.png` |
 | ResNet-50 zoo | `bash scripts/run_zoo.sh` | `zoo_resnet50_targets.png` |
 | CKA + gradient alignment | `bash scripts/run_alignment.sh` | `transfer_predictors.png` |
+| E6: JPEG / blur / LGS defenses against the E3 stickers | `bash scripts/run_e6.sh` (`SEEDS="0"` for seed 0 only) | `e6_defenses.png` |
 | Printable sticker sheet (E5) | `python scripts/make_print_sheet.py` | `report/print/stickers_letter.pdf` |
 
 Single runs:
