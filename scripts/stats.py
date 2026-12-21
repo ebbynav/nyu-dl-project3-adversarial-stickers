@@ -20,6 +20,7 @@ from __future__ import annotations
 
 import json
 import re
+import zlib
 from functools import lru_cache
 from pathlib import Path
 
@@ -33,7 +34,11 @@ from make_figures import BLUE, EVAL_DIR, GREY, ORANGE, REPO_ROOT, TABLE_DIR, TEX
 
 TARGET = 859
 N_BOOT = 2000
-RNG = np.random.default_rng(0)
+
+
+def rng_for(key: str) -> np.random.Generator:
+    """A generator seeded by the quantity's name, so each CI is reproducible whatever else the script computes."""
+    return np.random.default_rng([0, zlib.crc32(key.encode())])
 ENSEMBLES = ("cnn4", "vit3", "mix4", "rec3", "arch3")
 
 
@@ -84,16 +89,17 @@ def rows(hits, patches, targets) -> np.ndarray:
 
 
 # -------------------------------------------------------------------------------------------------- bootstrap
-def boot(groups: list[np.ndarray], combine=lambda m: m[0], n: int = N_BOOT) -> tuple[float, float, float]:
+def boot(groups: list[np.ndarray], key: str, combine=lambda m: m[0], n: int = N_BOOT) -> tuple[float, float, float]:
     """Point estimate and 95% CI of combine([mean of group_i]) under a two-level bootstrap: seeds (rows) are
     resampled within each group, images (columns) jointly across groups."""
     n_img = groups[0].shape[1]
+    rng = rng_for(key)
     draws = np.empty(n)
     for b in range(n):
-        img = RNG.integers(0, n_img, n_img)
+        img = rng.integers(0, n_img, n_img)
         means = []
         for g in groups:
-            seeds = RNG.integers(0, len(g), len(g))
+            seeds = rng.integers(0, len(g), len(g))
             means.append(g[np.ix_(seeds, img)].mean())
         draws[b] = combine(means)
     lo, hi = np.percentile(draws, [2.5, 97.5])
@@ -110,7 +116,7 @@ def transfer_table(hits) -> pd.DataFrame:
     out = []
     for source, targets in sorted(by_source.items()):
         for target, patches in sorted(targets.items()):
-            est, lo, hi = boot([rows(hits, sorted(patches), [target])])
+            est, lo, hi = boot([rows(hits, sorted(patches), [target])], f"{source}->{target}")
             out.append({"source": source, "target": target, "seeds": len(patches), "success": 100 * est,
                         "lo": 100 * lo, "hi": 100 * hi})
     return pd.DataFrame(out).round(2)
@@ -180,7 +186,7 @@ def contrasts(hits) -> pd.DataFrame:
         if any(len(g) == 0 for g in groups):
             print(f"skip contrast '{name}': no stickers")
             continue
-        est, lo, hi = boot(groups, combine)
+        est, lo, hi = boot(groups, name, combine)
         out.append({"contrast": name, "estimate_pp": 100 * est, "lo": 100 * lo, "hi": 100 * hi,
                     "seeds": "/".join(str(len(g)) for g in groups)})
     return pd.DataFrame(out).round(2)
@@ -228,9 +234,9 @@ def predictor_table(pairs: pd.DataFrame) -> pd.DataFrame:
             continue
         d = pairs.dropna(subset=[col])
         rho = spearmanr(d[col], d["success"]).statistic
-        draws = []
+        draws, rng = [], rng_for(col)
         for _ in range(N_BOOT):  # resample source models (pairs sharing a source are not independent)
-            pick = RNG.choice(sources, len(sources))
+            pick = rng.choice(sources, len(sources))
             dd = pd.concat([d[d["source"] == s] for s in pick])
             if dd[col].nunique() > 1:
                 draws.append(spearmanr(dd[col], dd["success"]).statistic)

@@ -1,0 +1,512 @@
+=== Sun 13:03 START train recipe pair 2 + rec3/arch3
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+step   200  loss 1.375  train 0.759  val 0.941  (73s)
+step   400  loss 0.259  train 0.937  val 0.958  (146s)
+step   600  loss 0.176  train 0.955  val 0.975  (222s)
+step   800  loss 0.130  train 0.966  val 0.978  (302s)
+step  1000  loss 0.107  train 0.974  val 0.983  (380s)
+saved runs/patches/recipe/vit_s_augreg_s0.10_full_seed0/patch.png  best val 0.983 at step 1000
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+step   200  loss 1.368  train 0.797  val 0.943  (274s)
+step   400  loss 0.311  train 0.944  val 0.966  (553s)
+step   600  loss 0.232  train 0.959  val 0.976  (839s)
+step   800  loss 0.160  train 0.975  val 0.984  (1127s)
+step  1000  loss 0.138  train 0.980  val 0.986  (1408s)
+saved runs/patches/recipe/rec3_s0.10_full_seed0/patch.png  best val 0.986 at step 1000
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+step   200  loss 1.141  train 0.814  val 0.945  (222s)
+step   400  loss 0.274  train 0.937  val 0.960  (444s)
+step   600  loss 0.225  train 0.947  val 0.968  (663s)
+step   800  loss 0.168  train 0.961  val 0.975  (887s)
+step  1000  loss 0.142  train 0.966  val 0.977  (1109s)
+saved runs/patches/recipe/arch3_s0.10_full_seed0/patch.png  best val 0.977 at step 1000
+step   200  loss 1.408  train 0.749  val 0.941  (84s)
+step   400  loss 0.221  train 0.946  val 0.955  (164s)
+step   600  loss 0.199  train 0.953  val 0.967  (244s)
+step   800  loss 0.139  train 0.965  val 0.974  (328s)
+step  1000  loss 0.114  train 0.972  val 0.976  (412s)
+saved runs/patches/recipe/vit_s_augreg_s0.10_full_seed1/patch.png  best val 0.976 at step 1000
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+step   200  loss 1.551  train 0.774  val 0.944  (284s)
+step   400  loss 0.369  train 0.944  val 0.955  (567s)
+step   600  loss 0.301  train 0.959  val 0.966  (850s)
+step   800  loss 0.252  train 0.962  val 0.975  (1133s)
+step  1000  loss 0.211  train 0.970  val 0.978  (1419s)
+saved runs/patches/recipe/rec3_s0.10_full_seed1/patch.png  best val 0.978 at step 1000
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+step   200  loss 1.160  train 0.814  val 0.947  (240s)
+step   400  loss 0.260  train 0.940  val 0.961  (462s)
+step   600  loss 0.205  train 0.954  val 0.972  (695s)
+step   800  loss 0.166  train 0.961  val 0.975  (923s)
+step  1000  loss 0.147  train 0.966  val 0.978  (1140s)
+saved runs/patches/recipe/arch3_s0.10_full_seed1/patch.png  best val 0.978 at step 1000
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+step   200  loss 1.489  train 0.746  val 0.947  (87s)
+step   400  loss 0.225  train 0.944  val 0.970  (170s)
+step   600  loss 0.165  train 0.958  val 0.978  (253s)
+step   800  loss 0.122  train 0.969  val 0.982  (335s)
+step  1000  loss 0.105  train 0.972  val 0.984  (424s)
+saved runs/patches/recipe/vit_s_augreg_s0.10_full_seed2/patch.png  best val 0.984 at step 1000
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+step   200  loss 1.576  train 0.761  val 0.926  (287s)
+step   400  loss 0.362  train 0.935  val 0.956  (569s)
+step   600  loss 0.273  train 0.954  val 0.971  (842s)
+step   800  loss 0.222  train 0.964  val 0.978  (1129s)
+step  1000  loss 0.199  train 0.970  val 0.979  (1403s)
+saved runs/patches/recipe/rec3_s0.10_full_seed2/patch.png  best val 0.979 at step 1000
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+step   200  loss 1.329  train 0.789  val 0.945  (217s)
+step   400  loss 0.280  train 0.935  val 0.956  (428s)
+step   600  loss 0.217  train 0.949  val 0.966  (657s)
+step   800  loss 0.171  train 0.959  val 0.970  (883s)
+step  1000  loss 0.158  train 0.963  val 0.972  (1105s)
+saved runs/patches/recipe/arch3_s0.10_full_seed2/patch.png  best val 0.972 at step 1000
+=== Sun 15:30 END rc=0
+=== Sun 15:30 START eval new recipe stickers
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+resnet50     (325s)
+densenet121  (598s)
+convnext_t   (990s)
+effnet_b0    (1109s)
+vit_b16      (2041s)
+deit_s       (2306s)
+swin_t       (2712s)
+resnet50_tv2 (3016s)
+resnet50_a1  (3318s)
+vit_s_augreg (3583s)
+runs/patches/recipe/vit_s_augreg_s0.10_full_seed0: resnet50=0.122  densenet121=0.535  convnext_t=0.179  effnet_b0=0.083  vit_b16=0.755  deit_s=0.248  swin_t=0.149  resnet50_tv2=0.024  resnet50_a1=0.132  vit_s_augreg=0.980
+runs/patches/recipe/vit_s_augreg_s0.10_full_seed1: resnet50=0.189  densenet121=0.415  convnext_t=0.241  effnet_b0=0.125  vit_b16=0.765  deit_s=0.224  swin_t=0.129  resnet50_tv2=0.048  resnet50_a1=0.201  vit_s_augreg=0.977
+runs/patches/recipe/vit_s_augreg_s0.10_full_seed2: resnet50=0.131  densenet121=0.412  convnext_t=0.370  effnet_b0=0.139  vit_b16=0.783  deit_s=0.238  swin_t=0.184  resnet50_tv2=0.030  resnet50_a1=0.078  vit_s_augreg=0.981
+runs/patches/recipe/rec3_s0.10_full_seed0: resnet50=0.993  densenet121=0.642  convnext_t=0.605  effnet_b0=0.368  vit_b16=0.377  deit_s=0.184  swin_t=0.333  resnet50_tv2=0.977  resnet50_a1=0.982  vit_s_augreg=0.201
+runs/patches/recipe/rec3_s0.10_full_seed1: resnet50=0.987  densenet121=0.613  convnext_t=0.638  effnet_b0=0.338  vit_b16=0.292  deit_s=0.243  swin_t=0.401  resnet50_tv2=0.961  resnet50_a1=0.973  vit_s_augreg=0.198
+runs/patches/recipe/rec3_s0.10_full_seed2: resnet50=0.991  densenet121=0.644  convnext_t=0.645  effnet_b0=0.393  vit_b16=0.199  deit_s=0.255  swin_t=0.360  resnet50_tv2=0.961  resnet50_a1=0.977  vit_s_augreg=0.174
+runs/patches/recipe/arch3_s0.10_full_seed0: resnet50=0.993  densenet121=0.981  convnext_t=0.696  effnet_b0=0.955  vit_b16=0.679  deit_s=0.287  swin_t=0.419  resnet50_tv2=0.640  resnet50_a1=0.909  vit_s_augreg=0.652
+runs/patches/recipe/arch3_s0.10_full_seed1: resnet50=0.992  densenet121=0.983  convnext_t=0.637  effnet_b0=0.956  vit_b16=0.577  deit_s=0.358  swin_t=0.394  resnet50_tv2=0.651  resnet50_a1=0.874  vit_s_augreg=0.606
+runs/patches/recipe/arch3_s0.10_full_seed2: resnet50=0.989  densenet121=0.983  convnext_t=0.599  effnet_b0=0.953  vit_b16=0.482  deit_s=0.205  swin_t=0.400  resnet50_tv2=0.592  resnet50_a1=0.724  vit_s_augreg=0.527
+=== Sun 16:30 END rc=0
+=== Sun 16:30 START recipe zoo
+27 older stickers, 9 new stickers
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+vit_s_augreg clean 0.679  (805s)
+runs/patches/e3/resnet50_s0.10_full_seed0: vit_s_augreg=0.115
+runs/patches/e3/resnet50_s0.10_full_seed1: vit_s_augreg=0.100
+runs/patches/e3/resnet50_s0.10_full_seed2: vit_s_augreg=0.190
+runs/patches/e3/densenet121_s0.10_full_seed0: vit_s_augreg=0.183
+runs/patches/e3/densenet121_s0.10_full_seed1: vit_s_augreg=0.227
+runs/patches/e3/densenet121_s0.10_full_seed2: vit_s_augreg=0.048
+runs/patches/e3/convnext_t_s0.10_full_seed0: vit_s_augreg=0.001
+runs/patches/e3/convnext_t_s0.10_full_seed1: vit_s_augreg=0.001
+runs/patches/e3/convnext_t_s0.10_full_seed2: vit_s_augreg=0.007
+runs/patches/e3/effnet_b0_s0.10_full_seed0: vit_s_augreg=0.227
+runs/patches/e3/effnet_b0_s0.10_full_seed1: vit_s_augreg=0.110
+runs/patches/e3/effnet_b0_s0.10_full_seed2: vit_s_augreg=0.079
+runs/patches/e3/vit_b16_s0.10_full_seed0: vit_s_augreg=0.446
+runs/patches/e3/vit_b16_s0.10_full_seed1: vit_s_augreg=0.450
+runs/patches/e3/vit_b16_s0.10_full_seed2: vit_s_augreg=0.617
+runs/patches/e3/deit_s_s0.10_full_seed0: vit_s_augreg=0.294
+runs/patches/e3/deit_s_s0.10_full_seed1: vit_s_augreg=0.513
+runs/patches/e3/deit_s_s0.10_full_seed2: vit_s_augreg=0.434
+runs/patches/e3/swin_t_s0.10_full_seed0: vit_s_augreg=0.012
+runs/patches/e3/swin_t_s0.10_full_seed1: vit_s_augreg=0.071
+runs/patches/e3/swin_t_s0.10_full_seed2: vit_s_augreg=0.029
+runs/patches/recipe/resnet50_tv2_s0.10_full_seed0: vit_s_augreg=0.005
+runs/patches/recipe/resnet50_tv2_s0.10_full_seed1: vit_s_augreg=0.011
+runs/patches/recipe/resnet50_tv2_s0.10_full_seed2: vit_s_augreg=0.025
+runs/patches/recipe/resnet50_a1_s0.10_full_seed0: vit_s_augreg=0.006
+runs/patches/recipe/resnet50_a1_s0.10_full_seed1: vit_s_augreg=0.004
+runs/patches/recipe/resnet50_a1_s0.10_full_seed2: vit_s_augreg=0.005
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+resnet50_ra  clean 0.680  (1229s)
+runs/patches/e3/resnet50_s0.10_full_seed0: resnet50_ra=0.480
+runs/patches/e3/resnet50_s0.10_full_seed1: resnet50_ra=0.489
+runs/patches/e3/resnet50_s0.10_full_seed2: resnet50_ra=0.563
+runs/patches/e3/densenet121_s0.10_full_seed0: resnet50_ra=0.500
+runs/patches/e3/densenet121_s0.10_full_seed1: resnet50_ra=0.407
+runs/patches/e3/densenet121_s0.10_full_seed2: resnet50_ra=0.413
+runs/patches/e3/convnext_t_s0.10_full_seed0: resnet50_ra=0.029
+runs/patches/e3/convnext_t_s0.10_full_seed1: resnet50_ra=0.012
+runs/patches/e3/convnext_t_s0.10_full_seed2: resnet50_ra=0.016
+runs/patches/e3/effnet_b0_s0.10_full_seed0: resnet50_ra=0.399
+runs/patches/e3/effnet_b0_s0.10_full_seed1: resnet50_ra=0.491
+runs/patches/e3/effnet_b0_s0.10_full_seed2: resnet50_ra=0.366
+runs/patches/e3/vit_b16_s0.10_full_seed0: resnet50_ra=0.402
+runs/patches/e3/vit_b16_s0.10_full_seed1: resnet50_ra=0.300
+runs/patches/e3/vit_b16_s0.10_full_seed2: resnet50_ra=0.505
+runs/patches/e3/deit_s_s0.10_full_seed0: resnet50_ra=0.479
+runs/patches/e3/deit_s_s0.10_full_seed1: resnet50_ra=0.549
+runs/patches/e3/deit_s_s0.10_full_seed2: resnet50_ra=0.480
+runs/patches/e3/swin_t_s0.10_full_seed0: resnet50_ra=0.036
+runs/patches/e3/swin_t_s0.10_full_seed1: resnet50_ra=0.137
+runs/patches/e3/swin_t_s0.10_full_seed2: resnet50_ra=0.059
+runs/patches/recipe/resnet50_tv2_s0.10_full_seed0: resnet50_ra=0.374
+runs/patches/recipe/resnet50_tv2_s0.10_full_seed1: resnet50_ra=0.188
+runs/patches/recipe/resnet50_tv2_s0.10_full_seed2: resnet50_ra=0.170
+runs/patches/recipe/resnet50_a1_s0.10_full_seed0: resnet50_ra=0.491
+runs/patches/recipe/resnet50_a1_s0.10_full_seed1: resnet50_ra=0.410
+runs/patches/recipe/resnet50_a1_s0.10_full_seed2: resnet50_ra=0.490
+runs/patches/recipe/vit_s_augreg_s0.10_full_seed0: resnet50_ra=0.221
+runs/patches/recipe/vit_s_augreg_s0.10_full_seed1: resnet50_ra=0.438
+runs/patches/recipe/vit_s_augreg_s0.10_full_seed2: resnet50_ra=0.317
+runs/patches/recipe/rec3_s0.10_full_seed0: resnet50_ra=0.653
+runs/patches/recipe/rec3_s0.10_full_seed1: resnet50_ra=0.801
+runs/patches/recipe/rec3_s0.10_full_seed2: resnet50_ra=0.754
+runs/patches/recipe/arch3_s0.10_full_seed0: resnet50_ra=0.860
+runs/patches/recipe/arch3_s0.10_full_seed1: resnet50_ra=0.845
+runs/patches/recipe/arch3_s0.10_full_seed2: resnet50_ra=0.706
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+resnet50_am  clean 0.676  (1224s)
+runs/patches/e3/resnet50_s0.10_full_seed0: resnet50_am=0.338
+runs/patches/e3/resnet50_s0.10_full_seed1: resnet50_am=0.326
+runs/patches/e3/resnet50_s0.10_full_seed2: resnet50_am=0.361
+runs/patches/e3/densenet121_s0.10_full_seed0: resnet50_am=0.348
+runs/patches/e3/densenet121_s0.10_full_seed1: resnet50_am=0.367
+runs/patches/e3/densenet121_s0.10_full_seed2: resnet50_am=0.325
+runs/patches/e3/convnext_t_s0.10_full_seed0: resnet50_am=0.001
+runs/patches/e3/convnext_t_s0.10_full_seed1: resnet50_am=0.001
+runs/patches/e3/convnext_t_s0.10_full_seed2: resnet50_am=0.048
+runs/patches/e3/effnet_b0_s0.10_full_seed0: resnet50_am=0.318
+runs/patches/e3/effnet_b0_s0.10_full_seed1: resnet50_am=0.347
+runs/patches/e3/effnet_b0_s0.10_full_seed2: resnet50_am=0.207
+runs/patches/e3/vit_b16_s0.10_full_seed0: resnet50_am=0.129
+runs/patches/e3/vit_b16_s0.10_full_seed1: resnet50_am=0.095
+runs/patches/e3/vit_b16_s0.10_full_seed2: resnet50_am=0.312
+runs/patches/e3/deit_s_s0.10_full_seed0: resnet50_am=0.162
+runs/patches/e3/deit_s_s0.10_full_seed1: resnet50_am=0.229
+runs/patches/e3/deit_s_s0.10_full_seed2: resnet50_am=0.214
+runs/patches/e3/swin_t_s0.10_full_seed0: resnet50_am=0.048
+runs/patches/e3/swin_t_s0.10_full_seed1: resnet50_am=0.184
+runs/patches/e3/swin_t_s0.10_full_seed2: resnet50_am=0.125
+runs/patches/recipe/resnet50_tv2_s0.10_full_seed0: resnet50_am=0.127
+runs/patches/recipe/resnet50_tv2_s0.10_full_seed1: resnet50_am=0.062
+runs/patches/recipe/resnet50_tv2_s0.10_full_seed2: resnet50_am=0.212
+runs/patches/recipe/resnet50_a1_s0.10_full_seed0: resnet50_am=0.073
+runs/patches/recipe/resnet50_a1_s0.10_full_seed1: resnet50_am=0.043
+runs/patches/recipe/resnet50_a1_s0.10_full_seed2: resnet50_am=0.050
+runs/patches/recipe/vit_s_augreg_s0.10_full_seed0: resnet50_am=0.085
+runs/patches/recipe/vit_s_augreg_s0.10_full_seed1: resnet50_am=0.178
+runs/patches/recipe/vit_s_augreg_s0.10_full_seed2: resnet50_am=0.120
+runs/patches/recipe/rec3_s0.10_full_seed0: resnet50_am=0.475
+runs/patches/recipe/rec3_s0.10_full_seed1: resnet50_am=0.468
+runs/patches/recipe/rec3_s0.10_full_seed2: resnet50_am=0.481
+runs/patches/recipe/arch3_s0.10_full_seed0: resnet50_am=0.602
+runs/patches/recipe/arch3_s0.10_full_seed1: resnet50_am=0.633
+runs/patches/recipe/arch3_s0.10_full_seed2: resnet50_am=0.604
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+resnet50_gluon clean 0.662  (1207s)
+runs/patches/e3/resnet50_s0.10_full_seed0: resnet50_gluon=0.592
+runs/patches/e3/resnet50_s0.10_full_seed1: resnet50_gluon=0.773
+runs/patches/e3/resnet50_s0.10_full_seed2: resnet50_gluon=0.825
+runs/patches/e3/densenet121_s0.10_full_seed0: resnet50_gluon=0.733
+runs/patches/e3/densenet121_s0.10_full_seed1: resnet50_gluon=0.800
+runs/patches/e3/densenet121_s0.10_full_seed2: resnet50_gluon=0.633
+runs/patches/e3/convnext_t_s0.10_full_seed0: resnet50_gluon=0.006
+runs/patches/e3/convnext_t_s0.10_full_seed1: resnet50_gluon=0.003
+runs/patches/e3/convnext_t_s0.10_full_seed2: resnet50_gluon=0.076
+runs/patches/e3/effnet_b0_s0.10_full_seed0: resnet50_gluon=0.572
+runs/patches/e3/effnet_b0_s0.10_full_seed1: resnet50_gluon=0.353
+runs/patches/e3/effnet_b0_s0.10_full_seed2: resnet50_gluon=0.527
+runs/patches/e3/vit_b16_s0.10_full_seed0: resnet50_gluon=0.248
+runs/patches/e3/vit_b16_s0.10_full_seed1: resnet50_gluon=0.309
+runs/patches/e3/vit_b16_s0.10_full_seed2: resnet50_gluon=0.658
+runs/patches/e3/deit_s_s0.10_full_seed0: resnet50_gluon=0.441
+runs/patches/e3/deit_s_s0.10_full_seed1: resnet50_gluon=0.538
+runs/patches/e3/deit_s_s0.10_full_seed2: resnet50_gluon=0.475
+runs/patches/e3/swin_t_s0.10_full_seed0: resnet50_gluon=0.012
+runs/patches/e3/swin_t_s0.10_full_seed1: resnet50_gluon=0.341
+runs/patches/e3/swin_t_s0.10_full_seed2: resnet50_gluon=0.124
+runs/patches/recipe/resnet50_tv2_s0.10_full_seed0: resnet50_gluon=0.444
+runs/patches/recipe/resnet50_tv2_s0.10_full_seed1: resnet50_gluon=0.198
+runs/patches/recipe/resnet50_tv2_s0.10_full_seed2: resnet50_gluon=0.603
+runs/patches/recipe/resnet50_a1_s0.10_full_seed0: resnet50_gluon=0.073
+runs/patches/recipe/resnet50_a1_s0.10_full_seed1: resnet50_gluon=0.058
+runs/patches/recipe/resnet50_a1_s0.10_full_seed2: resnet50_gluon=0.162
+runs/patches/recipe/vit_s_augreg_s0.10_full_seed0: resnet50_gluon=0.321
+runs/patches/recipe/vit_s_augreg_s0.10_full_seed1: resnet50_gluon=0.529
+runs/patches/recipe/vit_s_augreg_s0.10_full_seed2: resnet50_gluon=0.349
+runs/patches/recipe/rec3_s0.10_full_seed0: resnet50_gluon=0.818
+runs/patches/recipe/rec3_s0.10_full_seed1: resnet50_gluon=0.858
+runs/patches/recipe/rec3_s0.10_full_seed2: resnet50_gluon=0.891
+runs/patches/recipe/arch3_s0.10_full_seed0: resnet50_gluon=0.965
+runs/patches/recipe/arch3_s0.10_full_seed1: resnet50_gluon=0.959
+runs/patches/recipe/arch3_s0.10_full_seed2: resnet50_gluon=0.868
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+resnet50_a2  clean 0.683  (1228s)
+runs/patches/e3/resnet50_s0.10_full_seed0: resnet50_a2=0.502
+runs/patches/e3/resnet50_s0.10_full_seed1: resnet50_a2=0.587
+runs/patches/e3/resnet50_s0.10_full_seed2: resnet50_a2=0.539
+runs/patches/e3/densenet121_s0.10_full_seed0: resnet50_a2=0.443
+runs/patches/e3/densenet121_s0.10_full_seed1: resnet50_a2=0.327
+runs/patches/e3/densenet121_s0.10_full_seed2: resnet50_a2=0.294
+runs/patches/e3/convnext_t_s0.10_full_seed0: resnet50_a2=0.002
+runs/patches/e3/convnext_t_s0.10_full_seed1: resnet50_a2=0.005
+runs/patches/e3/convnext_t_s0.10_full_seed2: resnet50_a2=0.034
+runs/patches/e3/effnet_b0_s0.10_full_seed0: resnet50_a2=0.445
+runs/patches/e3/effnet_b0_s0.10_full_seed1: resnet50_a2=0.399
+runs/patches/e3/effnet_b0_s0.10_full_seed2: resnet50_a2=0.362
+runs/patches/e3/vit_b16_s0.10_full_seed0: resnet50_a2=0.027
+runs/patches/e3/vit_b16_s0.10_full_seed1: resnet50_a2=0.040
+runs/patches/e3/vit_b16_s0.10_full_seed2: resnet50_a2=0.337
+runs/patches/e3/deit_s_s0.10_full_seed0: resnet50_a2=0.355
+runs/patches/e3/deit_s_s0.10_full_seed1: resnet50_a2=0.426
+runs/patches/e3/deit_s_s0.10_full_seed2: resnet50_a2=0.346
+runs/patches/e3/swin_t_s0.10_full_seed0: resnet50_a2=0.010
+runs/patches/e3/swin_t_s0.10_full_seed1: resnet50_a2=0.109
+runs/patches/e3/swin_t_s0.10_full_seed2: resnet50_a2=0.037
+runs/patches/recipe/resnet50_tv2_s0.10_full_seed0: resnet50_a2=0.433
+runs/patches/recipe/resnet50_tv2_s0.10_full_seed1: resnet50_a2=0.277
+runs/patches/recipe/resnet50_tv2_s0.10_full_seed2: resnet50_a2=0.549
+runs/patches/recipe/resnet50_a1_s0.10_full_seed0: resnet50_a2=0.417
+runs/patches/recipe/resnet50_a1_s0.10_full_seed1: resnet50_a2=0.182
+runs/patches/recipe/resnet50_a1_s0.10_full_seed2: resnet50_a2=0.313
+runs/patches/recipe/vit_s_augreg_s0.10_full_seed0: resnet50_a2=0.039
+runs/patches/recipe/vit_s_augreg_s0.10_full_seed1: resnet50_a2=0.074
+runs/patches/recipe/vit_s_augreg_s0.10_full_seed2: resnet50_a2=0.136
+runs/patches/recipe/rec3_s0.10_full_seed0: resnet50_a2=0.784
+runs/patches/recipe/rec3_s0.10_full_seed1: resnet50_a2=0.884
+runs/patches/recipe/rec3_s0.10_full_seed2: resnet50_a2=0.847
+runs/patches/recipe/arch3_s0.10_full_seed0: resnet50_a2=0.856
+runs/patches/recipe/arch3_s0.10_full_seed1: resnet50_a2=0.844
+runs/patches/recipe/arch3_s0.10_full_seed2: resnet50_a2=0.754
+resnet50_a3  clean 0.662  (1229s)
+runs/patches/e3/resnet50_s0.10_full_seed0: resnet50_a3=0.579
+runs/patches/e3/resnet50_s0.10_full_seed1: resnet50_a3=0.546
+runs/patches/e3/resnet50_s0.10_full_seed2: resnet50_a3=0.618
+runs/patches/e3/densenet121_s0.10_full_seed0: resnet50_a3=0.270
+runs/patches/e3/densenet121_s0.10_full_seed1: resnet50_a3=0.198
+runs/patches/e3/densenet121_s0.10_full_seed2: resnet50_a3=0.165
+runs/patches/e3/convnext_t_s0.10_full_seed0: resnet50_a3=0.034
+runs/patches/e3/convnext_t_s0.10_full_seed1: resnet50_a3=0.008
+runs/patches/e3/convnext_t_s0.10_full_seed2: resnet50_a3=0.047
+runs/patches/e3/effnet_b0_s0.10_full_seed0: resnet50_a3=0.423
+runs/patches/e3/effnet_b0_s0.10_full_seed1: resnet50_a3=0.408
+runs/patches/e3/effnet_b0_s0.10_full_seed2: resnet50_a3=0.335
+runs/patches/e3/vit_b16_s0.10_full_seed0: resnet50_a3=0.185
+runs/patches/e3/vit_b16_s0.10_full_seed1: resnet50_a3=0.210
+runs/patches/e3/vit_b16_s0.10_full_seed2: resnet50_a3=0.337
+runs/patches/e3/deit_s_s0.10_full_seed0: resnet50_a3=0.243
+runs/patches/e3/deit_s_s0.10_full_seed1: resnet50_a3=0.317
+runs/patches/e3/deit_s_s0.10_full_seed2: resnet50_a3=0.189
+runs/patches/e3/swin_t_s0.10_full_seed0: resnet50_a3=0.063
+runs/patches/e3/swin_t_s0.10_full_seed1: resnet50_a3=0.134
+runs/patches/e3/swin_t_s0.10_full_seed2: resnet50_a3=0.102
+runs/patches/recipe/resnet50_tv2_s0.10_full_seed0: resnet50_a3=0.363
+runs/patches/recipe/resnet50_tv2_s0.10_full_seed1: resnet50_a3=0.276
+runs/patches/recipe/resnet50_tv2_s0.10_full_seed2: resnet50_a3=0.370
+runs/patches/recipe/resnet50_a1_s0.10_full_seed0: resnet50_a3=0.315
+runs/patches/recipe/resnet50_a1_s0.10_full_seed1: resnet50_a3=0.194
+runs/patches/recipe/resnet50_a1_s0.10_full_seed2: resnet50_a3=0.268
+runs/patches/recipe/vit_s_augreg_s0.10_full_seed0: resnet50_a3=0.049
+runs/patches/recipe/vit_s_augreg_s0.10_full_seed1: resnet50_a3=0.070
+runs/patches/recipe/vit_s_augreg_s0.10_full_seed2: resnet50_a3=0.054
+runs/patches/recipe/rec3_s0.10_full_seed0: resnet50_a3=0.734
+runs/patches/recipe/rec3_s0.10_full_seed1: resnet50_a3=0.755
+runs/patches/recipe/rec3_s0.10_full_seed2: resnet50_a3=0.735
+runs/patches/recipe/arch3_s0.10_full_seed0: resnet50_a3=0.783
+runs/patches/recipe/arch3_s0.10_full_seed1: resnet50_a3=0.737
+runs/patches/recipe/arch3_s0.10_full_seed2: resnet50_a3=0.535
+resnet50_d   clean 0.688  (1233s)
+runs/patches/e3/resnet50_s0.10_full_seed0: resnet50_d=0.281
+runs/patches/e3/resnet50_s0.10_full_seed1: resnet50_d=0.322
+runs/patches/e3/resnet50_s0.10_full_seed2: resnet50_d=0.452
+runs/patches/e3/densenet121_s0.10_full_seed0: resnet50_d=0.394
+runs/patches/e3/densenet121_s0.10_full_seed1: resnet50_d=0.499
+runs/patches/e3/densenet121_s0.10_full_seed2: resnet50_d=0.265
+runs/patches/e3/convnext_t_s0.10_full_seed0: resnet50_d=0.106
+runs/patches/e3/convnext_t_s0.10_full_seed1: resnet50_d=0.067
+runs/patches/e3/convnext_t_s0.10_full_seed2: resnet50_d=0.184
+runs/patches/e3/effnet_b0_s0.10_full_seed0: resnet50_d=0.525
+runs/patches/e3/effnet_b0_s0.10_full_seed1: resnet50_d=0.519
+runs/patches/e3/effnet_b0_s0.10_full_seed2: resnet50_d=0.548
+runs/patches/e3/vit_b16_s0.10_full_seed0: resnet50_d=0.158
+runs/patches/e3/vit_b16_s0.10_full_seed1: resnet50_d=0.149
+runs/patches/e3/vit_b16_s0.10_full_seed2: resnet50_d=0.513
+runs/patches/e3/deit_s_s0.10_full_seed0: resnet50_d=0.245
+runs/patches/e3/deit_s_s0.10_full_seed1: resnet50_d=0.402
+runs/patches/e3/deit_s_s0.10_full_seed2: resnet50_d=0.369
+runs/patches/e3/swin_t_s0.10_full_seed0: resnet50_d=0.079
+runs/patches/e3/swin_t_s0.10_full_seed1: resnet50_d=0.226
+runs/patches/e3/swin_t_s0.10_full_seed2: resnet50_d=0.168
+runs/patches/recipe/resnet50_tv2_s0.10_full_seed0: resnet50_d=0.392
+runs/patches/recipe/resnet50_tv2_s0.10_full_seed1: resnet50_d=0.306
+runs/patches/recipe/resnet50_tv2_s0.10_full_seed2: resnet50_d=0.338
+runs/patches/recipe/resnet50_a1_s0.10_full_seed0: resnet50_d=0.392
+runs/patches/recipe/resnet50_a1_s0.10_full_seed1: resnet50_d=0.518
+runs/patches/recipe/resnet50_a1_s0.10_full_seed2: resnet50_d=0.481
+runs/patches/recipe/vit_s_augreg_s0.10_full_seed0: resnet50_d=0.124
+runs/patches/recipe/vit_s_augreg_s0.10_full_seed1: resnet50_d=0.255
+runs/patches/recipe/vit_s_augreg_s0.10_full_seed2: resnet50_d=0.121
+runs/patches/recipe/rec3_s0.10_full_seed0: resnet50_d=0.710
+runs/patches/recipe/rec3_s0.10_full_seed1: resnet50_d=0.827
+runs/patches/recipe/rec3_s0.10_full_seed2: resnet50_d=0.822
+runs/patches/recipe/arch3_s0.10_full_seed0: resnet50_d=0.795
+runs/patches/recipe/arch3_s0.10_full_seed1: resnet50_d=0.789
+runs/patches/recipe/arch3_s0.10_full_seed2: resnet50_d=0.656
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+resnet50_ssl clean 0.689  (1240s)
+runs/patches/e3/resnet50_s0.10_full_seed0: resnet50_ssl=0.571
+runs/patches/e3/resnet50_s0.10_full_seed1: resnet50_ssl=0.605
+runs/patches/e3/resnet50_s0.10_full_seed2: resnet50_ssl=0.644
+runs/patches/e3/densenet121_s0.10_full_seed0: resnet50_ssl=0.469
+runs/patches/e3/densenet121_s0.10_full_seed1: resnet50_ssl=0.568
+runs/patches/e3/densenet121_s0.10_full_seed2: resnet50_ssl=0.330
+runs/patches/e3/convnext_t_s0.10_full_seed0: resnet50_ssl=0.001
+runs/patches/e3/convnext_t_s0.10_full_seed1: resnet50_ssl=0.001
+runs/patches/e3/convnext_t_s0.10_full_seed2: resnet50_ssl=0.052
+runs/patches/e3/effnet_b0_s0.10_full_seed0: resnet50_ssl=0.380
+runs/patches/e3/effnet_b0_s0.10_full_seed1: resnet50_ssl=0.333
+runs/patches/e3/effnet_b0_s0.10_full_seed2: resnet50_ssl=0.347
+runs/patches/e3/vit_b16_s0.10_full_seed0: resnet50_ssl=0.035
+runs/patches/e3/vit_b16_s0.10_full_seed1: resnet50_ssl=0.113
+runs/patches/e3/vit_b16_s0.10_full_seed2: resnet50_ssl=0.411
+runs/patches/e3/deit_s_s0.10_full_seed0: resnet50_ssl=0.122
+runs/patches/e3/deit_s_s0.10_full_seed1: resnet50_ssl=0.196
+runs/patches/e3/deit_s_s0.10_full_seed2: resnet50_ssl=0.192
+runs/patches/e3/swin_t_s0.10_full_seed0: resnet50_ssl=0.006
+runs/patches/e3/swin_t_s0.10_full_seed1: resnet50_ssl=0.162
+runs/patches/e3/swin_t_s0.10_full_seed2: resnet50_ssl=0.052
+runs/patches/recipe/resnet50_tv2_s0.10_full_seed0: resnet50_ssl=0.261
+runs/patches/recipe/resnet50_tv2_s0.10_full_seed1: resnet50_ssl=0.139
+runs/patches/recipe/resnet50_tv2_s0.10_full_seed2: resnet50_ssl=0.478
+runs/patches/recipe/resnet50_a1_s0.10_full_seed0: resnet50_ssl=0.012
+runs/patches/recipe/resnet50_a1_s0.10_full_seed1: resnet50_ssl=0.004
+runs/patches/recipe/resnet50_a1_s0.10_full_seed2: resnet50_ssl=0.002
+runs/patches/recipe/vit_s_augreg_s0.10_full_seed0: resnet50_ssl=0.059
+runs/patches/recipe/vit_s_augreg_s0.10_full_seed1: resnet50_ssl=0.175
+runs/patches/recipe/vit_s_augreg_s0.10_full_seed2: resnet50_ssl=0.054
+runs/patches/recipe/rec3_s0.10_full_seed0: resnet50_ssl=0.729
+runs/patches/recipe/rec3_s0.10_full_seed1: resnet50_ssl=0.767
+runs/patches/recipe/rec3_s0.10_full_seed2: resnet50_ssl=0.722
+runs/patches/recipe/arch3_s0.10_full_seed0: resnet50_ssl=0.835
+runs/patches/recipe/arch3_s0.10_full_seed1: resnet50_ssl=0.848
+runs/patches/recipe/arch3_s0.10_full_seed2: resnet50_ssl=0.797
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+resnet50_swsl clean 0.722  (1246s)
+runs/patches/e3/resnet50_s0.10_full_seed0: resnet50_swsl=0.735
+runs/patches/e3/resnet50_s0.10_full_seed1: resnet50_swsl=0.765
+runs/patches/e3/resnet50_s0.10_full_seed2: resnet50_swsl=0.734
+runs/patches/e3/densenet121_s0.10_full_seed0: resnet50_swsl=0.224
+runs/patches/e3/densenet121_s0.10_full_seed1: resnet50_swsl=0.294
+runs/patches/e3/densenet121_s0.10_full_seed2: resnet50_swsl=0.371
+runs/patches/e3/convnext_t_s0.10_full_seed0: resnet50_swsl=0.007
+runs/patches/e3/convnext_t_s0.10_full_seed1: resnet50_swsl=0.003
+runs/patches/e3/convnext_t_s0.10_full_seed2: resnet50_swsl=0.040
+runs/patches/e3/effnet_b0_s0.10_full_seed0: resnet50_swsl=0.381
+runs/patches/e3/effnet_b0_s0.10_full_seed1: resnet50_swsl=0.381
+runs/patches/e3/effnet_b0_s0.10_full_seed2: resnet50_swsl=0.243
+runs/patches/e3/vit_b16_s0.10_full_seed0: resnet50_swsl=0.152
+runs/patches/e3/vit_b16_s0.10_full_seed1: resnet50_swsl=0.157
+runs/patches/e3/vit_b16_s0.10_full_seed2: resnet50_swsl=0.511
+runs/patches/e3/deit_s_s0.10_full_seed0: resnet50_swsl=0.236
+runs/patches/e3/deit_s_s0.10_full_seed1: resnet50_swsl=0.322
+runs/patches/e3/deit_s_s0.10_full_seed2: resnet50_swsl=0.255
+runs/patches/e3/swin_t_s0.10_full_seed0: resnet50_swsl=0.035
+runs/patches/e3/swin_t_s0.10_full_seed1: resnet50_swsl=0.141
+runs/patches/e3/swin_t_s0.10_full_seed2: resnet50_swsl=0.101
+runs/patches/recipe/resnet50_tv2_s0.10_full_seed0: resnet50_swsl=0.354
+runs/patches/recipe/resnet50_tv2_s0.10_full_seed1: resnet50_swsl=0.229
+runs/patches/recipe/resnet50_tv2_s0.10_full_seed2: resnet50_swsl=0.592
+runs/patches/recipe/resnet50_a1_s0.10_full_seed0: resnet50_swsl=0.055
+runs/patches/recipe/resnet50_a1_s0.10_full_seed1: resnet50_swsl=0.042
+runs/patches/recipe/resnet50_a1_s0.10_full_seed2: resnet50_swsl=0.044
+runs/patches/recipe/vit_s_augreg_s0.10_full_seed0: resnet50_swsl=0.313
+runs/patches/recipe/vit_s_augreg_s0.10_full_seed1: resnet50_swsl=0.422
+runs/patches/recipe/vit_s_augreg_s0.10_full_seed2: resnet50_swsl=0.102
+runs/patches/recipe/rec3_s0.10_full_seed0: resnet50_swsl=0.785
+runs/patches/recipe/rec3_s0.10_full_seed1: resnet50_swsl=0.906
+runs/patches/recipe/rec3_s0.10_full_seed2: resnet50_swsl=0.834
+runs/patches/recipe/arch3_s0.10_full_seed0: resnet50_swsl=0.928
+runs/patches/recipe/arch3_s0.10_full_seed1: resnet50_swsl=0.854
+runs/patches/recipe/arch3_s0.10_full_seed2: resnet50_swsl=0.805
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+vit_s_augreg21k clean 0.709  (1114s)
+runs/patches/e3/resnet50_s0.10_full_seed0: vit_s_augreg21k=0.048
+runs/patches/e3/resnet50_s0.10_full_seed1: vit_s_augreg21k=0.046
+runs/patches/e3/resnet50_s0.10_full_seed2: vit_s_augreg21k=0.073
+runs/patches/e3/densenet121_s0.10_full_seed0: vit_s_augreg21k=0.072
+runs/patches/e3/densenet121_s0.10_full_seed1: vit_s_augreg21k=0.092
+runs/patches/e3/densenet121_s0.10_full_seed2: vit_s_augreg21k=0.048
+runs/patches/e3/convnext_t_s0.10_full_seed0: vit_s_augreg21k=0.000
+runs/patches/e3/convnext_t_s0.10_full_seed1: vit_s_augreg21k=0.001
+runs/patches/e3/convnext_t_s0.10_full_seed2: vit_s_augreg21k=0.003
+runs/patches/e3/effnet_b0_s0.10_full_seed0: vit_s_augreg21k=0.083
+runs/patches/e3/effnet_b0_s0.10_full_seed1: vit_s_augreg21k=0.082
+runs/patches/e3/effnet_b0_s0.10_full_seed2: vit_s_augreg21k=0.053
+runs/patches/e3/vit_b16_s0.10_full_seed0: vit_s_augreg21k=0.266
+runs/patches/e3/vit_b16_s0.10_full_seed1: vit_s_augreg21k=0.225
+runs/patches/e3/vit_b16_s0.10_full_seed2: vit_s_augreg21k=0.692
+runs/patches/e3/deit_s_s0.10_full_seed0: vit_s_augreg21k=0.290
+runs/patches/e3/deit_s_s0.10_full_seed1: vit_s_augreg21k=0.415
+runs/patches/e3/deit_s_s0.10_full_seed2: vit_s_augreg21k=0.338
+runs/patches/e3/swin_t_s0.10_full_seed0: vit_s_augreg21k=0.007
+runs/patches/e3/swin_t_s0.10_full_seed1: vit_s_augreg21k=0.023
+runs/patches/e3/swin_t_s0.10_full_seed2: vit_s_augreg21k=0.009
+runs/patches/recipe/resnet50_tv2_s0.10_full_seed0: vit_s_augreg21k=0.019
+runs/patches/recipe/resnet50_tv2_s0.10_full_seed1: vit_s_augreg21k=0.025
+runs/patches/recipe/resnet50_tv2_s0.10_full_seed2: vit_s_augreg21k=0.036
+runs/patches/recipe/resnet50_a1_s0.10_full_seed0: vit_s_augreg21k=0.002
+runs/patches/recipe/resnet50_a1_s0.10_full_seed1: vit_s_augreg21k=0.003
+runs/patches/recipe/resnet50_a1_s0.10_full_seed2: vit_s_augreg21k=0.002
+runs/patches/recipe/vit_s_augreg_s0.10_full_seed0: vit_s_augreg21k=0.533
+runs/patches/recipe/vit_s_augreg_s0.10_full_seed1: vit_s_augreg21k=0.498
+runs/patches/recipe/vit_s_augreg_s0.10_full_seed2: vit_s_augreg21k=0.635
+runs/patches/recipe/rec3_s0.10_full_seed0: vit_s_augreg21k=0.115
+runs/patches/recipe/rec3_s0.10_full_seed1: vit_s_augreg21k=0.142
+runs/patches/recipe/rec3_s0.10_full_seed2: vit_s_augreg21k=0.120
+runs/patches/recipe/arch3_s0.10_full_seed0: vit_s_augreg21k=0.431
+runs/patches/recipe/arch3_s0.10_full_seed1: vit_s_augreg21k=0.386
+runs/patches/recipe/arch3_s0.10_full_seed2: vit_s_augreg21k=0.276
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+convnext_t_22k clean 0.732  (1578s)
+runs/patches/e3/resnet50_s0.10_full_seed0: convnext_t_22k=0.285
+runs/patches/e3/resnet50_s0.10_full_seed1: convnext_t_22k=0.376
+runs/patches/e3/resnet50_s0.10_full_seed2: convnext_t_22k=0.398
+runs/patches/e3/densenet121_s0.10_full_seed0: convnext_t_22k=0.315
+runs/patches/e3/densenet121_s0.10_full_seed1: convnext_t_22k=0.395
+runs/patches/e3/densenet121_s0.10_full_seed2: convnext_t_22k=0.286
+runs/patches/e3/convnext_t_s0.10_full_seed0: convnext_t_22k=0.100
+runs/patches/e3/convnext_t_s0.10_full_seed1: convnext_t_22k=0.080
+runs/patches/e3/convnext_t_s0.10_full_seed2: convnext_t_22k=0.226
+runs/patches/e3/effnet_b0_s0.10_full_seed0: convnext_t_22k=0.451
+runs/patches/e3/effnet_b0_s0.10_full_seed1: convnext_t_22k=0.465
+runs/patches/e3/effnet_b0_s0.10_full_seed2: convnext_t_22k=0.364
+runs/patches/e3/vit_b16_s0.10_full_seed0: convnext_t_22k=0.243
+runs/patches/e3/vit_b16_s0.10_full_seed1: convnext_t_22k=0.248
+runs/patches/e3/vit_b16_s0.10_full_seed2: convnext_t_22k=0.490
+runs/patches/e3/deit_s_s0.10_full_seed0: convnext_t_22k=0.370
+runs/patches/e3/deit_s_s0.10_full_seed1: convnext_t_22k=0.462
+runs/patches/e3/deit_s_s0.10_full_seed2: convnext_t_22k=0.313
+runs/patches/e3/swin_t_s0.10_full_seed0: convnext_t_22k=0.127
+runs/patches/e3/swin_t_s0.10_full_seed1: convnext_t_22k=0.444
+runs/patches/e3/swin_t_s0.10_full_seed2: convnext_t_22k=0.322
+runs/patches/recipe/resnet50_tv2_s0.10_full_seed0: convnext_t_22k=0.321
+runs/patches/recipe/resnet50_tv2_s0.10_full_seed1: convnext_t_22k=0.169
+runs/patches/recipe/resnet50_tv2_s0.10_full_seed2: convnext_t_22k=0.466
+runs/patches/recipe/resnet50_a1_s0.10_full_seed0: convnext_t_22k=0.074
+runs/patches/recipe/resnet50_a1_s0.10_full_seed1: convnext_t_22k=0.104
+runs/patches/recipe/resnet50_a1_s0.10_full_seed2: convnext_t_22k=0.077
+runs/patches/recipe/vit_s_augreg_s0.10_full_seed0: convnext_t_22k=0.359
+runs/patches/recipe/vit_s_augreg_s0.10_full_seed1: convnext_t_22k=0.367
+runs/patches/recipe/vit_s_augreg_s0.10_full_seed2: convnext_t_22k=0.443
+runs/patches/recipe/rec3_s0.10_full_seed0: convnext_t_22k=0.595
+runs/patches/recipe/rec3_s0.10_full_seed1: convnext_t_22k=0.613
+runs/patches/recipe/rec3_s0.10_full_seed2: convnext_t_22k=0.611
+runs/patches/recipe/arch3_s0.10_full_seed0: convnext_t_22k=0.809
+runs/patches/recipe/arch3_s0.10_full_seed1: convnext_t_22k=0.754
+runs/patches/recipe/arch3_s0.10_full_seed2: convnext_t_22k=0.667
+=== Sun 20:13 END rc=0
+=== Sun 20:13 START gradient alignment
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/Users/abhinavsivakumar/Desktop/Kaggle/src/advpatch/alignment.py", line 136, in <module>
+    main()
+  File "/Users/abhinavsivakumar/Desktop/Kaggle/src/advpatch/alignment.py", line 119, in main
+    sums[name] = sticker_gradient_sums(model, images, placements, side, device, args.batch_size)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/abhinavsivakumar/Desktop/Kaggle/src/advpatch/alignment.py", line 48, in sticker_gradient_sums
+    unit = (flat / flat.norm(dim=1, keepdim=True).clamp_min(1e-20)).double().cpu()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: Cannot convert a MPS Tensor to float64 dtype as the MPS framework doesn't support float64. Please use float32 instead.
+=== Sun 20:13 END rc=1
+=== QUEUE DONE

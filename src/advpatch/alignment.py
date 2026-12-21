@@ -45,7 +45,7 @@ def sticker_gradient_sums(model, images_u8, placements, side, device, batch_size
         logits.log_softmax(1)[:, target].sum().backward()
         g = stickers.grad.detach()
         for key, flat in (("raw", g.flatten(1)), ("pooled", F.adaptive_avg_pool2d(g, POOL).flatten(1))):
-            unit = (flat / flat.norm(dim=1, keepdim=True).clamp_min(1e-20)).double().cpu()
+            unit = (flat / flat.norm(dim=1, keepdim=True).clamp_min(1e-20)).cpu().double()  # MPS has no float64
             parity = (rows % n) % 2
             for half in (0, 1):
                 sums[key][half] += unit[parity == half].sum(0)
@@ -60,7 +60,7 @@ def prelogit_features(model, images_u8, device, batch_size) -> torch.Tensor:
         x = to_float(images_u8[start : start + batch_size], device)
         x = (x - model.mean) / model.std
         f = model.net.forward_head(model.net.forward_features(x), pre_logits=True)
-        feats.append(f.flatten(1).double().cpu())
+        feats.append(f.flatten(1).cpu().double())
     f = torch.cat(feats)
     return f - f.mean(0, keepdim=True)
 
