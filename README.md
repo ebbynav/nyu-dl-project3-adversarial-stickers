@@ -24,41 +24,42 @@ seeds, with 95% bootstrap CIs over seeds and images in brackets (`scripts/stats.
 * **White-box stickers work; controls don't.** A 10% sticker reaches 97-100% on the model it was trained on (98.9%
   over 125,874 white-box trials). A real toaster photo of the same size reaches at most 3.7%, noise 0.0%.
 * **Transfer does not follow the CNN/ViT split** ([E3 matrix](report/figures/e3_transfer_matrix.png)). ResNet-50
-  stickers fool DenseNet-121 53.2% [49.8, 57.3] but ConvNeXt-T only 27.7%; Swin-T stickers fool ConvNeXt-T
-  58.7% [57.2, 60.1]; ConvNeXt-T stickers fool almost nothing else (ResNet-50: 1.7% [0.2, 4.0]). DeiT-S stickers
-  fool ViT-B/16 51.4% [46.3, 58.9].
+  stickers fool DenseNet-121 53.2% [49.7, 57.0] but ConvNeXt-T only 27.7%; Swin-T stickers fool ConvNeXt-T
+  58.6% [57.2, 60.1]; ConvNeXt-T stickers fool almost nothing else (ResNet-50: 1.7% [0.2, 4.2]). DeiT-S stickers
+  fool ViT-B/16 51.4% [46.1, 59.1].
 * **The training recipe matters more than the architecture** ([recipe matrix](report/figures/recipe_transfer_matrix.png)).
   The same ResNet-50 trained with the timm A1 recipe makes stickers that fool the classic ResNet-50 only 0.7%
-  [0.4, 1.0] but ConvNeXt-T 25.3% [22.1, 28.5] (difference +24.6 pp [21.3, 27.9]). Classic ResNet-50 stickers fool
+  [0.4, 1.0] but ConvNeXt-T 25.3% [21.9, 28.7] (difference +24.6 pp [21.4, 27.8]). Classic ResNet-50 stickers fool
   the A1 ResNet-50 more than they fool ConvNeXt-T (+29.5 pp [25.6, 32.9]). The transformer twin agrees: ViT-S trained
   with AugReg makes stickers that fool ViT-B/16 (also AugReg) 76.8% but DeiT-S (ViT-S's architecture and data, another
   recipe) only 23.7% (+53.1 pp [50.6, 55.3]).
 * **Eleven ResNet-50s split by recipe lineage** ([zoo figure](report/figures/zoo_resnet50_targets.png)). A1 stickers
-  fool the other timm-recipe ResNet-50s (RandAugment, A2, A3, D) 32.1 pp [27.7, 35.8] more often than the
+  fool the other timm-recipe ResNet-50s (RandAugment, A2, A3, D) 32.1 pp [27.8, 35.9] more often than the
   classic-recipe ones (Gluon, AugMix, semi-supervised YFCC100M and Instagram-1B); classic ResNet-50 stickers do the
-  opposite (-10.9 pp [-16.2, -5.3]). The split is not the loss: the RandAugment model uses cross-entropy like the
+  opposite (-10.9 pp [-16.2, -5.5]). The split is not the loss: the RandAugment model uses cross-entropy like the
   classic ones. ImageNet-22k pretraining does move ConvNeXt-T out of its group (its ImageNet-1k twin's stickers fool it
   13.5%), while the ImageNet-21k ViT-S stays with its recipe (ViT-S AugReg stickers: 55.5%).
 * **Architecture diversity beats recipe diversity in ensembles** ([figure](report/figures/ensembles_recipe_vs_arch.png)).
-  On five models neither saw, a ResNet-50 x 3 recipes ensemble transfers 16.1 pp [10.8, 20.8] worse than ResNet-50 +
-  DenseNet-121 + EfficientNet-B0, almost all of it on the ViTs; both beat a single ResNet-50 (+16.0 and +32.0 pp).
+  On five models neither saw, a ResNet-50 x 3 recipes ensemble transfers 16.1 pp [10.5, 20.9] worse than ResNet-50 +
+  DenseNet-121 + EfficientNet-B0, almost all of it on the ViTs; both beat a single ResNet-50 (+15.9 and +32.0 pp).
   One arch3 seed reached 94.7% white-box validation success on EfficientNet-B0, below our 95% target; the test-split
   mean over seeds is 95.5%.
 * **Low-frequency stickers do not transfer better** ([E4](report/figures/e4_lowres.png)). This was our own idea, and
   the result is negative. Optimizing at r = 16 or 32 and upsampling lowers transfer from ResNet-50 to the other
-  architectures (r = 16: -10.9 pp [-14.8, -7.3]; r = 32: -8.9 pp [-13.7, -3.9]); for ViT-B/16 the effect is within
-  seed noise (r = 32: +3.8 pp [-14.6, 21.7]). At r = 8 and below a sticker cannot even fool its own model reliably
+  architectures (r = 16: -10.9 pp [-14.8, -7.3]; r = 32: -8.9 pp [-13.6, -4.0]); for ViT-B/16 the effect is within
+  seed noise (r = 32: +3.8 pp [-16.6, 21.7]). At r = 8 and below a sticker cannot even fool its own model reliably
   (at most 42%).
 * **Failure analysis** ([figure](report/figures/failure_analysis.png)). White-box failures concentrate on large,
   distinctive objects (bearskin 59.5%, half track, balloon, slot machine, vehicles), and 85% of failures keep the
   true label. Transferred stickers succeed 1.5-2.35x more often on images the target model already gets wrong when
   clean, and near misses go to small round or shiny objects (bubble, thimble, buckle, perfume), not to appliances.
-* **What predicts transfer?** ([figure](report/figures/transfer_predictors.png)). Over the 72 directed pairs of
-  single-model stickers, same family (Spearman 0.19 [-0.11, 0.53]), same architecture (0.18 [-0.16, 0.45]) and clean
-  error consistency (0.11 [-0.05, 0.33]) are all weak predictors. Feature similarity (linear CKA) and gradient
-  alignment are being computed (`scripts/run_alignment.sh`).
+* **What predicts transfer?** ([figure](report/figures/transfer_predictors.png)). Over 190 directed pairs (10
+  single-model sticker sources x 19 targets), only feature similarity has a CI that excludes zero (linear CKA, Spearman
+  0.29 [0.03, 0.49]). Same family (0.28 [-0.05, 0.58]) and same architecture (0.27 [-0.00, 0.54]) are less consistent,
+  and clean error consistency (0.04 [-0.15, 0.25]) and gradient alignment at a grey sticker (0.08 [-0.04, 0.20]) do
+  not predict transfer, although the alignment is measured reliably (median split-half cosine 0.94).
 * **Running (Dec 20-21):** CNN/ViT/mixed ensembles and the mixed-ensemble E4 sweep on NYU HPC (trained; results not
-  yet collected), and feature similarity (CKA) and gradient alignment for all 20 models (`scripts/run_alignment.sh`).
+  yet collected).
 
 ## Setup
 
