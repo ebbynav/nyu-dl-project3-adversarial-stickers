@@ -356,49 +356,73 @@ def clean_top1(*names: str) -> dict:
     return out
 
 
-# Recipe zoo: every ResNet-50 in the study, as a target.
-R50_TARGETS = ["resnet50", "resnet50_gluon", "resnet50_am", "resnet50_ra", "resnet50_tv2", "resnet50_a3",
-               "resnet50_a2", "resnet50_d", "resnet50_a1", "resnet50_ssl", "resnet50_swsl"]
+# Recipe zoo: every ResNet-50 in the study, as a target, grouped by the lineage of its training recipe (from the
+# model cards, see RECIPE_NOTES): classic SGD/cross-entropy recipes (torchvision 2016, Gluon, AugMix, and the
+# semi-supervised models fine-tuned on ImageNet-1k), torchvision's 2021 recipe, and timm's recipes.
+R50_GROUPS = [
+    ("Classic recipes", ["resnet50", "resnet50_gluon", "resnet50_am", "resnet50_ssl", "resnet50_swsl"]),
+    ("torchvision 2021", ["resnet50_tv2"]),
+    ("timm recipes", ["resnet50_ra", "resnet50_a3", "resnet50_a2", "resnet50_d", "resnet50_a1"]),
+]
+R50_TARGETS = [t for _, ts in R50_GROUPS for t in ts]
 ZOO_GROUPS = [  # (sticker sources, legend label, colour, marker)
     (("resnet50",), "ResNet-50 (torchvision) stickers", BLUE, "o"),
-    (("resnet50_a1",), "ResNet-50 (A1) stickers", ORANGE, "s"),
+    (("resnet50_a1",), "ResNet-50 (A1, timm) stickers", ORANGE, "s"),
     (("convnext_t", "swin_t"), "ConvNeXt-T and Swin-T stickers", AQUA, "D"),
 ]
 
 
 def fig_zoo() -> None:
-    """Which stickers fool each ResNet-50? Every set of ResNet-50 weights (same architecture; recipes and data
-    differ) against stickers from the classic ResNet-50, the A1 ResNet-50, and two modern-recipe architectures.
-    Targets are sorted by clean accuracy on our test split. Also writes the full source x target table."""
+    """Which stickers fool each ResNet-50? Every set of ResNet-50 weights (same architecture; recipe and data differ),
+    grouped by recipe lineage, against stickers from the classic ResNet-50, the timm A1 ResNet-50, and two
+    modern-recipe architectures. Error bars: std over stickers (seeds; 6 = 2 sources x 3 seeds). Also writes the
+    full source x target table and every model's clean accuracy."""
     df = all_rows("e3", "recipe", "zoo")
     if df.empty or not df["target_model"].isin(ZOO_MODELS).any():
         print("skip: zoo results not found")
         return
     df = df[df["sources"].map(len) == 1]
     clean = clean_top1("clean_test", "recipe", "zoo")
-    targets = sorted([t for t in R50_TARGETS if t in set(df["target_model"])], key=lambda t: clean.get(t, 0))
+    have = set(df["target_model"])
+    y, labels, headers, pos = {}, [], [], 0  # top to bottom: header row, then that group's targets
+    for group, targets in R50_GROUPS:
+        targets = [t for t in targets if t in have]
+        if not targets:
+            continue
+        headers.append(pos)
+        labels.append(group)
+        pos += 1
+        for t in sorted(targets, key=lambda t: -clean.get(t, 0)):
+            y[t] = pos
+            labels.append(f"{DISPLAY[t]}  {100 * clean[t]:.1f}%" if t in clean else DISPLAY[t])
+            pos += 1
 
-    fig, ax = plt.subplots(figsize=(6.4, 0.3 * len(targets) + 1.4))
-    y = {t: i for i, t in enumerate(targets)}
+    fig, ax = plt.subplots(figsize=(6.4, 0.27 * pos + 1.3))
     spans = {}
     for k, (sources, label, color, marker) in enumerate(ZOO_GROUPS):
-        d = df[df["source"].isin(sources) & df["target_model"].isin(targets)]
+        d = df[df["source"].isin(sources) & df["target_model"].isin(y)]
         stats = d.groupby("target_model")["success"].agg(["mean", "std", "count"])
         if stats.empty:
             continue
-        ys = [y[t] + (k - 1) * 0.18 for t in stats.index]
+        ys = [y[t] + (k - 1) * 0.2 for t in stats.index]
         ax.errorbar(100 * stats["mean"], ys, xerr=100 * stats["std"].fillna(0), fmt=marker, color=color,
                     markersize=5, capsize=2, linewidth=1, label=f"{label} (n={int(stats['count'].max())})")
         for t, m in stats["mean"].items():
             spans.setdefault(t, []).append(100 * m)
     for t, xs in spans.items():
         ax.plot([min(xs), max(xs)], [y[t], y[t]], color=GREY_LIGHT, linewidth=1, zorder=0)
-    ax.set_yticks(range(len(targets)),
-                  [f"{DISPLAY[t]}  {100 * clean[t]:.1f}%" if t in clean else DISPLAY[t] for t in targets])
+    ax.set_yticks(range(pos), labels)
+    for i in headers:
+        tick = ax.get_yticklabels()[i]
+        tick.set_fontweight("bold")
+        tick.set_color(TEXT)
+        if i:
+            ax.axhline(i - 0.5, color=TEXT_2, linewidth=0.6)
+    ax.set_ylim(pos - 0.5, -0.5)
     ax.set_xlabel("Targeted success on this ResNet-50 (%)")
     ax.set_xlim(-2, 102)
-    ax.set_title("Same ResNet-50 architecture, eleven sets of weights (clean top-1 on our test split)", loc="left")
-    ax.legend(loc="upper center", bbox_to_anchor=(0.45, -0.16), ncol=3, frameon=False, fontsize=7,
+    ax.set_title("Eleven ResNet-50s as targets (clean top-1 on our test split)", loc="left")
+    ax.legend(loc="upper center", bbox_to_anchor=(0.42, -0.06 - 0.6 / pos), ncol=2, frameon=False, fontsize=7,
               handletextpad=0.2, columnspacing=1.0)
     ax.set_axisbelow(True)
     save(fig, "zoo_resnet50_targets")

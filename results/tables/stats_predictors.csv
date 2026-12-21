@@ -1,4 +1,4 @@
 predictor,column,spearman_rho,lo,hi,pairs,sources,targets
-same family (CNN/ViT),same_family,0.258,0.01,0.552,90,10,10
-same architecture,same_architecture,0.21,-0.027,0.421,90,10,10
-clean error consistency (kappa),error_consistency,0.034,-0.179,0.273,90,10,10
+same family (CNN/ViT),same_family,0.262,-0.081,0.584,170,10,18
+same architecture,same_architecture,0.272,-0.044,0.573,170,10,18
+clean error consistency (kappa),error_consistency,0.014,-0.183,0.221,170,10,18

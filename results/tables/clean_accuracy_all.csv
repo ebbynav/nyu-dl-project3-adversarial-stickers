@@ -1,0 +1,19 @@
+,top1
+ResNet-50,64.3
+DenseNet-121,63.9
+ConvNeXt-T,71.2
+EffNet-B0,67.5
+ViT-B/16,73.8
+DeiT-S,68.5
+Swin-T,70.2
+ResNet-50 (tv2),69.8
+ResNet-50 (A1),69.6
+ResNet-50 (A2),68.3
+ResNet-50 (A3),66.2
+ResNet-50 (AugMix),67.6
+ResNet-50 (D),68.8
+ResNet-50 (Gluon),66.2
+ResNet-50 (RA),68.0
+"ResNet-50 (SSL, YFCC100M)",68.9
+"ResNet-50 (SWSL, IG-1B)",72.2
+ViT-S (AugReg),67.9

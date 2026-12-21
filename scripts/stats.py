@@ -147,6 +147,14 @@ def contrasts(hits) -> pd.DataFrame:
         specs[f"Ensembles on {', '.join(DISPLAY[t] for t in held)}: {a} minus {b}"] = (
             lambda a=a, b=b: [rows(hits, stickers(hits, a), held), rows(hits, stickers(hits, b), held)], diff)
 
+    # Recipe zoo: the same stickers on timm-recipe vs classic-recipe ResNet-50s (excluding each sticker's own model).
+    timm = ["resnet50_ra", "resnet50_a3", "resnet50_a2", "resnet50_d"]
+    classic = ["resnet50_gluon", "resnet50_am", "resnet50_ssl", "resnet50_swsl"]
+    for src in ("resnet50_a1", "resnet50", "convnext_t"):
+        specs[f"Zoo: {DISPLAY[src]} stickers on timm ResNet-50s (RA, A3, A2, D) minus classic ones "
+              f"(Gluon, AugMix, SSL, SWSL)"] = (
+            lambda src=src: [rows(hits, stickers(hits, src), timm), rows(hits, stickers(hits, src), classic)], diff)
+
     # Family blocks of the E3 matrix: mean over the (source, target) cells of a block, each source's seeds resampled.
     fam = {"CNN": [m for m in MAIN_MODELS if FAMILY[m] == "cnn"], "ViT": [m for m in MAIN_MODELS if FAMILY[m] == "vit"]}
 
