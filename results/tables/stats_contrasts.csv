@@ -1,27 +1,32 @@
 contrast,estimate_pp,lo,hi,seeds
-A1 ResNet-50 stickers: ConvNeXt-T minus ResNet-50,24.57,21.46,28.03,3
-tv2 ResNet-50 stickers: ConvNeXt-T minus ResNet-50,-5.29,-20.79,3.66,3
-ConvNeXt-T stickers: A1 ResNet-50 minus ResNet-50,9.92,3.0,16.37,3
-Swin-T stickers: A1 ResNet-50 minus ResNet-50,12.0,10.08,14.05,3
-ResNet-50 stickers: A1 ResNet-50 minus ConvNeXt-T,29.5,25.56,32.97,3
-DeiT-S stickers: ViT-S AugReg minus ViT-B/16,-10.04,-17.87,-3.7,3
-ViT-S AugReg stickers: ViT-B/16 minus DeiT-S,53.09,50.49,55.27,3
-ViT-S AugReg stickers: ConvNeXt-T minus DeiT-S,2.67,-6.67,12.93,3
-ViT-B/16 stickers: ViT-S AugReg minus DeiT-S,20.78,10.71,27.11,3
-"E4 ResNet-50: r=16 minus full res, mean over other-architecture main models",-10.94,-14.84,-7.29,3/3
-"E4 ResNet-50: r=32 minus full res, mean over other-architecture main models",-8.89,-13.35,-4.03,3/3
-"E4 ViT-B/16: r=16 minus full res, mean over other-architecture main models",-10.66,-30.35,2.8,3/3
-"E4 ViT-B/16: r=32 minus full res, mean over other-architecture main models",3.76,-16.66,21.71,3/3
-"Ensembles on ConvNeXt-T, Swin-T, DeiT-S, ViT-B/16, ViT-S (AugReg): rec3 minus arch3",-16.07,-20.72,-10.41,3/3
-"Ensembles on ConvNeXt-T, Swin-T, DeiT-S, ViT-B/16, ViT-S (AugReg): rec3 minus resnet50",15.95,11.84,19.81,3/3
-"Ensembles on ConvNeXt-T, Swin-T, DeiT-S, ViT-B/16, ViT-S (AugReg): arch3 minus resnet50",32.02,25.62,38.13,3/3
-"Zoo: ResNet-50 (A1) stickers on timm ResNet-50s (RA, A3, A2, D) minus classic ones (Gluon, AugMix, SSL, SWSL)",32.14,27.71,35.81,3/3
-"Zoo: ResNet-50 stickers on timm ResNet-50s (RA, A3, A2, D) minus classic ones (Gluon, AugMix, SSL, SWSL)",-10.93,-16.15,-5.29,3/3
-"Zoo: ConvNeXt-T stickers on timm ResNet-50s (RA, A3, A2, D) minus classic ones (Gluon, AugMix, SSL, SWSL)",2.55,-0.98,5.93,3/3
-E3 block mean: CNN stickers on other CNNs,26.14,24.1,28.22,3/3/3/3
-E3 block mean: ViT stickers on other ViTs,20.69,16.88,25.47,3/3/3
-E3 block mean: CNN stickers on other ViTs,12.44,10.45,14.46,3/3/3/3
-E3 block mean: ViT stickers on other CNNs,24.28,19.4,30.64,3/3/3
-E3 blocks: ViT->CNN minus CNN->ViT,11.84,6.36,18.9,3/3/3/3/3/3/3
-E3 blocks: CNN->CNN minus CNN->ViT,13.7,10.9,16.57,3/3/3/3/3/3/3/3
-E3 blocks: ViT->CNN minus ViT->ViT,3.6,-3.55,11.12,3/3/3/3/3/3
+A1 ResNet-50 stickers: ConvNeXt-T minus ResNet-50,24.57,21.45,27.79,3
+tv2 ResNet-50 stickers: ConvNeXt-T minus ResNet-50,-5.29,-20.75,3.62,3
+ConvNeXt-T stickers: A1 ResNet-50 minus ResNet-50,9.92,2.79,16.4,3
+Swin-T stickers: A1 ResNet-50 minus ResNet-50,12.0,10.17,14.18,3
+ResNet-50 stickers: A1 ResNet-50 minus ConvNeXt-T,29.5,25.64,32.86,3
+DeiT-S stickers: ViT-S AugReg minus ViT-B/16,-10.04,-17.52,-4.05,3
+ViT-S AugReg stickers: ViT-B/16 minus DeiT-S,53.09,50.62,55.27,3
+ViT-S AugReg stickers: ConvNeXt-T minus DeiT-S,2.67,-6.64,12.7,3
+ViT-B/16 stickers: ViT-S AugReg minus DeiT-S,20.78,10.81,27.21,3
+Swin-T stickers: ConvNeXt-T minus ConvNeXt-T (IN-22k),28.91,15.2,44.55,3
+ConvNeXt-T stickers: ConvNeXt-T (IN-22k) minus ResNet-50,11.79,7.71,17.83,3
+ResNet-50 stickers: ConvNeXt-T (IN-22k) minus ConvNeXt-T,7.54,5.33,9.84,3
+ViT-B/16 stickers: ViT-S AugReg minus ViT-S AugReg (IN-21k),10.98,-7.32,22.29,3
+ViT-S AugReg stickers: ViT-S AugReg (IN-21k) minus DeiT-S,31.87,26.75,39.42,3
+"E4 ResNet-50: r=16 minus full res, mean over other-architecture main models",-10.94,-14.82,-7.27,3/3
+"E4 ResNet-50: r=32 minus full res, mean over other-architecture main models",-8.89,-13.64,-3.99,3/3
+"E4 ViT-B/16: r=16 minus full res, mean over other-architecture main models",-10.66,-30.04,2.61,3/3
+"E4 ViT-B/16: r=32 minus full res, mean over other-architecture main models",3.76,-16.65,21.73,3/3
+"Ensembles on ConvNeXt-T, Swin-T, DeiT-S, ViT-B/16, ViT-S (AugReg): rec3 minus arch3",-16.07,-20.87,-10.51,3/3
+"Ensembles on ConvNeXt-T, Swin-T, DeiT-S, ViT-B/16, ViT-S (AugReg): rec3 minus resnet50",15.95,11.44,19.84,3/3
+"Ensembles on ConvNeXt-T, Swin-T, DeiT-S, ViT-B/16, ViT-S (AugReg): arch3 minus resnet50",32.02,25.7,38.25,3/3
+"Zoo: ResNet-50 (A1) stickers on timm ResNet-50s (RA, A3, A2, D) minus classic ones (Gluon, AugMix, SSL, SWSL)",32.14,27.8,35.85,3/3
+"Zoo: ResNet-50 stickers on timm ResNet-50s (RA, A3, A2, D) minus classic ones (Gluon, AugMix, SSL, SWSL)",-10.93,-16.24,-5.51,3/3
+"Zoo: ConvNeXt-T stickers on timm ResNet-50s (RA, A3, A2, D) minus classic ones (Gluon, AugMix, SSL, SWSL)",2.55,-1.05,5.85,3/3
+E3 block mean: CNN stickers on other CNNs,26.14,24.06,28.4,3/3/3/3
+E3 block mean: ViT stickers on other ViTs,20.69,16.93,25.64,3/3/3
+E3 block mean: CNN stickers on other ViTs,12.44,10.49,14.37,3/3/3/3
+E3 block mean: ViT stickers on other CNNs,24.28,19.42,31.1,3/3/3
+E3 blocks: ViT->CNN minus CNN->ViT,11.84,6.38,18.04,3/3/3/3/3/3/3
+E3 blocks: CNN->CNN minus CNN->ViT,13.7,10.94,16.51,3/3/3/3/3/3/3/3
+E3 blocks: ViT->CNN minus ViT->ViT,3.6,-3.72,11.04,3/3/3/3/3/3

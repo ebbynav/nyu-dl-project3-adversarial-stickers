@@ -1,0 +1,25 @@
+=== Sun 20:13 START gradient alignment (rerun after MPS float64 fix)
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+resnet50         6000 gradients, features (3000, 2048) (1038s)
+densenet121      6000 gradients, features (3000, 1024) (2885s)
+convnext_t       6000 gradients, features (3000, 768) (176s)
+effnet_b0        6000 gradients, features (3000, 1280) (69s)
+vit_b16          6000 gradients, features (3000, 768) (434s)
+deit_s           6000 gradients, features (3000, 384) (642s)
+swin_t           6000 gradients, features (3000, 768) (102s)
+resnet50_tv2     6000 gradients, features (3000, 2048) (89s)
+resnet50_a1      6000 gradients, features (3000, 2048) (89s)
+vit_s_augreg     6000 gradients, features (3000, 384) (77s)
+resnet50_ra      6000 gradients, features (3000, 2048) (91s)
+resnet50_am      6000 gradients, features (3000, 2048) (97s)
+resnet50_gluon   6000 gradients, features (3000, 2048) (97s)
+resnet50_a2      6000 gradients, features (3000, 2048) (99s)
+resnet50_a3      6000 gradients, features (3000, 2048) (103s)
+resnet50_d       6000 gradients, features (3000, 2048) (104s)
+resnet50_ssl     6000 gradients, features (3000, 2048) (105s)
+resnet50_swsl    6000 gradients, features (3000, 2048) (106s)
+vit_s_augreg21k  6000 gradients, features (3000, 384) (93s)
+convnext_t_22k   6000 gradients, features (3000, 768) (118s)
+wrote runs/eval/alignment.json
+=== Sun 22:04 END rc=0
+=== QUEUE DONE
