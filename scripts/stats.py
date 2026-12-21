@@ -142,6 +142,12 @@ def contrasts(hits) -> pd.DataFrame:
         "ViT-S AugReg stickers: ViT-B/16 minus DeiT-S": lambda: same_stickers("vit_s_augreg", "vit_b16", "deit_s"),
         "ViT-S AugReg stickers: ConvNeXt-T minus DeiT-S": lambda: same_stickers("vit_s_augreg", "convnext_t", "deit_s"),
         "ViT-B/16 stickers: ViT-S AugReg minus DeiT-S": lambda: same_stickers("vit_b16", "vit_s_augreg", "deit_s"),
+        # Larger-pretraining twins (targets only): same architecture and recipe, ImageNet-21k/22k pretraining.
+        "Swin-T stickers: ConvNeXt-T minus ConvNeXt-T (IN-22k)": lambda: same_stickers("swin_t", "convnext_t", "convnext_t_22k"),
+        "ConvNeXt-T stickers: ConvNeXt-T (IN-22k) minus ResNet-50": lambda: same_stickers("convnext_t", "convnext_t_22k", "resnet50"),
+        "ResNet-50 stickers: ConvNeXt-T (IN-22k) minus ConvNeXt-T": lambda: same_stickers("resnet50", "convnext_t_22k", "convnext_t"),
+        "ViT-B/16 stickers: ViT-S AugReg minus ViT-S AugReg (IN-21k)": lambda: same_stickers("vit_b16", "vit_s_augreg", "vit_s_augreg21k"),
+        "ViT-S AugReg stickers: ViT-S AugReg (IN-21k) minus DeiT-S": lambda: same_stickers("vit_s_augreg", "vit_s_augreg21k", "deit_s"),
     }
     for src in ("resnet50", "vit_b16"):
         for r in (16, 32):

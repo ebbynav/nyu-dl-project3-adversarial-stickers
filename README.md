@@ -30,7 +30,20 @@ seeds, with 95% bootstrap CIs over seeds and images in brackets (`scripts/stats.
 * **The training recipe matters more than the architecture** ([recipe matrix](report/figures/recipe_transfer_matrix.png)).
   The same ResNet-50 trained with the timm A1 recipe makes stickers that fool the classic ResNet-50 only 0.7%
   [0.4, 1.0] but ConvNeXt-T 25.3% [22.1, 28.5] (difference +24.6 pp [21.3, 27.9]). Classic ResNet-50 stickers fool
-  the A1 ResNet-50 more than they fool ConvNeXt-T (+29.5 pp [25.6, 32.9]).
+  the A1 ResNet-50 more than they fool ConvNeXt-T (+29.5 pp [25.6, 32.9]). The transformer twin agrees: ViT-S trained
+  with AugReg makes stickers that fool ViT-B/16 (also AugReg) 76.8% but DeiT-S (ViT-S's architecture and data, another
+  recipe) only 23.7% (+53.1 pp [50.6, 55.3]).
+* **Eleven ResNet-50s split by recipe lineage** ([zoo figure](report/figures/zoo_resnet50_targets.png)). A1 stickers
+  fool the other timm-recipe ResNet-50s (RandAugment, A2, A3, D) 32.1 pp [27.7, 35.8] more often than the
+  classic-recipe ones (Gluon, AugMix, semi-supervised YFCC100M and Instagram-1B); classic ResNet-50 stickers do the
+  opposite (-10.9 pp [-16.2, -5.3]). The split is not the loss: the RandAugment model uses cross-entropy like the
+  classic ones. ImageNet-22k pretraining does move ConvNeXt-T out of its group (its ImageNet-1k twin's stickers fool it
+  13.5%), while the ImageNet-21k ViT-S stays with its recipe (ViT-S AugReg stickers: 55.5%).
+* **Architecture diversity beats recipe diversity in ensembles** ([figure](report/figures/ensembles_recipe_vs_arch.png)).
+  On five models neither saw, a ResNet-50 x 3 recipes ensemble transfers 16.1 pp [10.8, 20.8] worse than ResNet-50 +
+  DenseNet-121 + EfficientNet-B0, almost all of it on the ViTs; both beat a single ResNet-50 (+16.0 and +32.0 pp).
+  One arch3 seed reached 94.7% white-box validation success on EfficientNet-B0, below our 95% target; the test-split
+  mean over seeds is 95.5%.
 * **Low-frequency stickers do not transfer better** ([E4](report/figures/e4_lowres.png)). This was our own idea, and
   the result is negative. Optimizing at r = 16 or 32 and upsampling lowers transfer from ResNet-50 to the other
   architectures (r = 16: -10.9 pp [-14.8, -7.3]; r = 32: -8.9 pp [-13.7, -3.9]); for ViT-B/16 the effect is within
@@ -44,8 +57,8 @@ seeds, with 95% bootstrap CIs over seeds and images in brackets (`scripts/stats.
   single-model stickers, same family (Spearman 0.19 [-0.11, 0.53]), same architecture (0.18 [-0.16, 0.45]) and clean
   error consistency (0.11 [-0.05, 0.33]) are all weak predictors. Feature similarity (linear CKA) and gradient
   alignment are being computed (`scripts/run_alignment.sh`).
-* **Running (Dec 20):** ViT-S AugReg as DeiT-S's recipe twin, the 11-ResNet-50 zoo, recipe-diverse vs
-  architecture-diverse ensembles (rec3 vs arch3), and CNN/ViT/mixed ensembles on NYU HPC.
+* **Running (Dec 20-21):** CNN/ViT/mixed ensembles and the mixed-ensemble E4 sweep on NYU HPC (trained; results not
+  yet collected), and feature similarity (CKA) and gradient alignment for all 20 models (`scripts/run_alignment.sh`).
 
 ## Setup
 
