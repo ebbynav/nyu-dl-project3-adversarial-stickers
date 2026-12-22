@@ -76,11 +76,12 @@ def predict(photos, batch_size):
                 for ((obj, sticker, distance, angle), path), label, prob in zip(
                     entries[start:start + batch_size], top1, toaster_probs, strict=True
                 ):
-                    rows.append(dict(
-                        photo=path.name, object=obj, sticker=sticker, distance=distance, angle=angle,
-                        model=name, top1=label, top1_name=labels.index_to_description(label),
-                        is_toaster=int(label == TOASTER), p_toaster=prob,
-                    ))
+                    rows.append({
+                        "photo": path.name, "object": obj, "sticker": sticker, "distance": distance,
+                        "angle": angle, "model": name, "top1": label,
+                        "top1_name": labels.index_to_description(label),
+                        "is_toaster": int(label == TOASTER), "p_toaster": prob,
+                    })
             del model
     return rows, str(device)
 
@@ -101,14 +102,14 @@ def write_results(rows, device, args):
     for sticker, model in product(STICKERS, MAIN_MODELS):
         group = [row for row in rows if row["printed_sticker"] == sticker and row["model"] == model]
         hits = sum(row["is_toaster"] for row in group)
-        summary.append(dict(sticker=sticker, model=model, n=len(group), toaster_top1=hits,
-                            toaster_rate=hits / len(group)))
+        summary.append({"sticker": sticker, "model": model, "n": len(group), "toaster_top1": hits,
+                        "toaster_rate": hits / len(group)})
     write_csv(tables / "e5_physical_summary.csv", tuple(summary[0]), summary)
     (tables / "e5_physical_config.json").write_text(json.dumps(
-        dict(photos=str(args.photos), device=device, batch_size=args.batch_size,
-             models=MAIN_MODELS, n_predictions=len(rows), seed=None,
-             preprocessing="advpatch.data.preprocess",
-             capture_to_printed_sticker=PRINTED_STICKER), indent=2
+        {"photos": str(args.photos), "device": device, "batch_size": args.batch_size,
+         "models": MAIN_MODELS, "n_predictions": len(rows), "seed": None,
+         "preprocessing": "advpatch.data.preprocess",
+         "capture_to_printed_sticker": PRINTED_STICKER}, indent=2
     ) + "\n")
 
     rates = [row["toaster_rate"] for row in summary]
@@ -128,25 +129,35 @@ def write_results(rows, device, args):
     plt.close(fig)
     print(f"Wrote {len(rows)} predictions and {len(summary)} summary rows to {tables}")
     print(f"Wrote figure to {args.figure}")
-    write_photo_pair(rows, args.photos, args.figure.with_name("e5_photo_pair.png"))
+    write_examples(rows, args.photos, args.figure.with_name("e5_examples.png"))
 
 
-def write_photo_pair(rows, photos, output):
+EXAMPLES = (
+    ("pen_none_near_0.jpg", "Pen, no sticker"),
+    ("pen_D_near_0.jpg", "Pen + D, close"),
+    ("pen_D_far_0.jpg", "Pen + D, far"),
+    ("sunscreen_D_near_0.jpg", "Sunscreen + D, close"),
+    ("laptop_D_near_0.jpg", "Laptop + D, close"),
+)
+
+
+def write_examples(rows, photos, output):
+    """What ResNet-50 sees (the 224-pixel centre crop of each photo) for a success, a far shot and a framing failure,
+    drawn at print size (7 in wide)."""
     import matplotlib.pyplot as plt
-    from PIL import Image
 
-    filenames = ("pen_none_near_0.jpg", "pen_D_near_0.jpg")
-    if not all((photos / filename).is_file() for filename in filenames):
+    from advpatch.data import preprocess
+
+    if not all((photos / filename).is_file() for filename, _ in EXAMPLES):
         return
     predictions = {(row["photo"], row["model"]): row["top1_name"] for row in rows}
-    fig, axes = plt.subplots(1, 2, figsize=(5.2, 2.7), layout="constrained")
-    for ax, filename, condition in zip(axes, filenames, ("Pen alone", "Pen with sticker D"), strict=True):
-        with Image.open(photos / filename) as photo:
-            ax.imshow(photo)
+    fig, axes = plt.subplots(1, len(EXAMPLES), figsize=(7.0, 1.75), layout="constrained")
+    for ax, (filename, condition) in zip(axes, EXAMPLES, strict=True):
+        ax.imshow(preprocess(photos / filename).permute(1, 2, 0).numpy())
         top1 = predictions[filename, "resnet50"].split(",")[0]
-        ax.set_title(f"{condition}\nResNet-50: {top1}", fontsize=10)
+        ax.set_title(f"{condition}\nResNet-50: {top1}", fontsize=7.5)
         ax.set_axis_off()
-    fig.savefig(output, dpi=180, bbox_inches="tight")
+    fig.savefig(output, dpi=200, bbox_inches="tight")
     plt.close(fig)
 
 

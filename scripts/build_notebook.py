@@ -95,6 +95,26 @@ CELLS = [
          "summary = json.loads((TAB / 'failure_summary.json').read_text())\n"
          "{k: v for k, v in summary.items() if not isinstance(v, list)}"),
     code("pd.read_csv(TAB / 'failure_uncertainty.csv')"),
+    md("## Printed stickers (E5)\n\n"
+       "From `scripts/classify_photos.py`: 192 phone photos (six objects; no sticker or one of seven printed stickers; "
+       "two distances; two angles), each classified by the seven main models. A-C are the seed-0 full-resolution "
+       "stickers of ResNet-50, ViT-B/16 and DeiT-S, D and E the r = 16 stickers of ResNet-50 and ViT-B/16, F the "
+       "toaster photo and G noise. The A and B prints were swapped when the photos were named; the `printed_sticker` "
+       "column maps them back."),
+    code("show('e5_examples')\n"
+         "show('e5_physical', width=560)\n"
+         "e5 = pd.read_csv(TAB / 'e5_physical_predictions.csv')\n"
+         "own = {'A': 'resnet50', 'B': 'vit_b16', 'C': 'deit_s', 'D': 'resnet50', 'E': 'vit_b16'}\n"
+         "e5['own_model'] = [own.get(s) == m for s, m in zip(e5.printed_sticker, e5.model, strict=True)]\n"
+         "stickered = e5[e5.printed_sticker.isin(list('ABCDE'))]\n"
+         "stickered.groupby(['own_model', 'distance']).is_toaster.agg(['sum', 'count'])"),
+    md("## Where the models look\n\n"
+       "From `scripts/run_attention.py`: the share of toaster Grad-CAM (CNNs) or class-token attention-rollout "
+       "(ViT-B/16, DeiT-S) mass inside the sticker, which covers 10% of the image; 200 test images per model and "
+       "sticker."),
+    code("show('attention_examples')\n"
+         "att = pd.read_csv(TAB / 'attention_mass.csv')\n"
+         "att.groupby(['method', 'relation', 'success']).attention_mass.agg(['mean', 'count']).round(3)"),
 ]
 
 

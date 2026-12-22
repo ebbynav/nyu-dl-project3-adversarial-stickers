@@ -35,22 +35,21 @@ def cam_layer(net, target):
 
 
 def example_figure(examples, path):
-    fig, axes = plt.subplots(2, 4, figsize=(10, 5.4), layout="constrained")
-    for ax, (method, relation, success) in zip(
-        axes.flat, product(METHODS, ("own", "transfer"), (True, False)), strict=True
-    ):
+    """One transferred sticker that fooled the model and one that did not, per method, drawn at print size (7 in)."""
+    fig, axes = plt.subplots(1, 4, figsize=(7.0, 2.2), layout="constrained")
+    for ax, (method, success) in zip(axes.flat, product(METHODS, (True, False)), strict=True):
         ax.set_axis_off()
-        ax.set_title(f"{relation.title()} · {'success' if success else 'failure'}")
-        example = examples.get((method, relation, success))
+        ax.set_title(f"{method}\ntransfer {'success' if success else 'failure'}", fontsize=8)
+        example = examples.get((method, "transfer", success))
         if example is None:
             ax.text(0.5, 0.5, "No valid map", ha="center", va="center", transform=ax.transAxes)
             continue
         pixels, saliency, mask, target, source, mass = example
         ax.imshow(pixels.permute(1, 2, 0))
         ax.imshow(saliency, cmap="inferno", alpha=(0.65 * saliency).numpy(), vmin=0, vmax=1)
-        ax.contour(mask, levels=[0.5], colors=["#49f3ff"], linewidths=1)
-        ax.text(0.5, -0.035, f"{DISPLAY[source]} → {DISPLAY[target]}\n{method} · inside {mass:.1%}",
-                transform=ax.transAxes, ha="center", va="top", fontsize=8)
+        ax.contour(mask, levels=[0.5], colors=["#49f3ff"], linewidths=0.8)
+        ax.text(0.5, -0.03, f"{DISPLAY[source]} → {DISPLAY[target]}\n{mass:.1%} inside the sticker",
+                transform=ax.transAxes, ha="center", va="top", fontsize=7)
     path.parent.mkdir(parents=True, exist_ok=True)
     fig.savefig(path, dpi=170, bbox_inches="tight")
     plt.close(fig)
@@ -123,11 +122,11 @@ def main():
                     success = prediction == TOASTER
                     successes += success
                     valid_map = math.isfinite(mass)
-                    rows.append(dict(
-                        image_index=int(sample[start + offset]), source=source, model=target, method=method,
-                        relation=relation, top1=prediction, success=int(success), mask_area=area,
-                        attention_mass=mass if valid_map else "",
-                    ))
+                    rows.append({
+                        "image_index": int(sample[start + offset]), "source": source, "model": target,
+                        "method": method, "relation": relation, "top1": prediction, "success": int(success),
+                        "mask_area": area, "attention_mass": mass if valid_map else "",
+                    })
                     key = (method, relation, success)
                     if valid_map and key not in examples:
                         saliency = maps[offset].cpu()

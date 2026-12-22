@@ -1,5 +1,5 @@
 {
-  "photos": "/Users/dhanush/Documents/Deep Learning/project-3/data/physical",
+  "photos": "results/physical",
   "device": "mps",
   "batch_size": 16,
   "models": [

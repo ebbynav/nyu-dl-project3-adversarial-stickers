@@ -5,7 +5,7 @@ NYU Deep Learning (Fall 2026), Project 3, team Survey Corps:
 * **Abhinav Sivakumar:** the sticker library (`patch.py`, `train_patch.py`, `evaluate.py`), E2-E4, recipe twins, zoo
   and ensembles (Mac and NYU HPC), model similarity, statistics, failure analysis, figures, README and notebook.
 * **Vedant Pradhan:** E1 invisible-noise baseline and E6 defenses (`attacks.py`, `defenses.py`; see [`vedant/`](vedant)).
-* **Dhanushkumar Jayakumar Vasuki:** E5 printed stickers and attention maps.
+* **Dhanushkumar Jayakumar Vasuki:** E5 printed stickers (`classify_photos.py`, the photos in `results/physical/`), saliency maps (`viz.py`, `run_attention.py`) and the webcam demo.
 
 The task split we worked from is in [TEAM.md](TEAM.md).
 
@@ -86,6 +86,19 @@ seeds, with 95% bootstrap CIs over seeds and images in brackets (`scripts/stats.
   ConvNeXt-T stickers 34.3% and Swin-T stickers 6.3%. Survival tracks the source model more than the sticker's
   high-frequency content: across the 21 stickers only blur sigma 2 has a CI that excludes zero
   (Spearman -0.73 [-0.95, -0.30]).
+* **Printed stickers (E5)** ([examples](report/figures/e5_examples.png), [every sticker and model](report/figures/e5_physical.png)).
+  Seven printed stickers (A-C: seed-0 full-resolution ResNet-50, ViT-B/16, DeiT-S; D, E: r = 16 ResNet-50, ViT-B/16;
+  F: toaster photo; G: noise), six objects, two distances, two angles: 192 phone photos, each scored by the seven main
+  models. Printed stickers fool their own model in 22 of 120 photos (21 of 60 close-ups, 1 of 60 far ones) but the
+  other models in 4 of 720, and the controls in 0 of 504. Low-frequency stickers do not survive printing better (11 vs
+  7 of 48 photos on their source models, Fisher's exact p = 0.43). Successes come where the sticker fills about its
+  trained 10% of the model's 224-pixel centre crop. The A and B prints were swapped when the photos were named;
+  `scripts/classify_photos.py` maps them back. A live [webcam demo](https://drive.google.com/file/d/1Lh_-BtVyjleVj59PQlhkv2W0RNEEl8mM/view)
+  shows ResNet-50 switching from ballpoint to toaster when sticker D is added.
+* **Where the models look** ([examples](report/figures/attention_examples.png)). On 200 test images per model, the
+  sticker (10% of the image) holds 43-49% of the toaster Grad-CAM mass on the four CNNs and 13-16% of the attention
+  rollout mass on ViT-B/16 and DeiT-S, about the same whether or not it fools the model (transferred stickers: 43.1% vs
+  45.6% with Grad-CAM, 14.3% vs 13.4% with rollout).
 
 ## Setup
 
@@ -138,6 +151,9 @@ PYTHONPATH=src python scripts/build_notebook.py      # re-executes notebooks/res
 | CKA + gradient alignment | `bash scripts/run_alignment.sh` | `transfer_predictors.png` |
 | E6: JPEG / blur / LGS defenses against the E3 stickers | `bash scripts/run_e6.sh` (`SEEDS="0"` for seed 0 only) | `e6_defenses.png` |
 | Printable sticker sheet (E5) | `python scripts/make_print_sheet.py` | `report/print/stickers_letter.pdf` |
+| E5: score the 192 photos in `results/physical/` | `PYTHONPATH=src python scripts/classify_photos.py --photos results/physical` (add `--from-predictions results/tables/e5_physical_predictions.csv` to redraw without the models) | `e5_examples.png`, `e5_physical.png` |
+| Saliency inside the sticker (Grad-CAM, attention rollout) | `PYTHONPATH=src python scripts/run_attention.py` | `attention_examples.png` |
+| Live webcam demo (needs a camera; optional) | `PYTHONPATH=src python scripts/webcam_demo.py --model resnet50` (`--record out.mp4` to save) | - |
 
 Single runs:
 
@@ -157,6 +173,7 @@ python -m advpatch.evaluate --patches runs/patches/e2/*/patch.pt --models all --
 | Single-model and recipe stickers (E2, E3, E4, recipe twins, rec3/arch3), their evaluation, the zoo, CKA and gradient alignment | 16 GB Apple-silicon Mac (PyTorch MPS) | per sticker about 8 min for ResNet-50, 6-7 min for DeiT-S or ViT-S, 21 min for ViT-B/16 and 19-24 min for a three-model ensemble (arch3, rec3); about 5 min to score 9 stickers on one model |
 | CNN/ViT/mixed ensemble stickers (cnn4, vit3, mix4; E4 mix4 sweep) and their evaluation on the 7 main models | NYU HPC, one A100 per job (`scripts/hpc/`) | 2-3 min per ensemble sticker |
 | E1 noise baseline and E6 defenses | Google Colab, NVIDIA L4 | about 1.5 h each |
+| E5 photo scoring and the saliency maps | Apple-silicon Mac (PyTorch MPS) | a few minutes each |
 | Figures, statistics, failure analysis, tests | CPU | under 2 min in total |
 
 `scripts/hpc/bundle.sh` packs code and splits; `bootstrap.sh` builds a Singularity overlay and submits `jobs.txt`;
@@ -177,6 +194,10 @@ python -m advpatch.evaluate --patches runs/patches/e2/*/patch.pt --models all --
   noise (PGD, MI-FGSM, DI-FGSM from torchattacks; eps 4/255, step 1/255, 10 steps) on the first test image of each
   class and scores it on all seven models. E6 applies JPEG (q75, q50), Gaussian blur (sigma 1, 2) or Local Gradient
   Smoothing to the stickered test images before classification.
+* **Printed stickers and saliency** (`scripts/classify_photos.py`, `src/advpatch/viz.py`, `scripts/run_attention.py`):
+  E5 classifies phone photos with the same resize-and-centre-crop as the test images. Saliency is the share of positive
+  toaster-targeted Grad-CAM (Selvaraju et al., 2017; CNNs) or class-token attention rollout (Abnar and Zuidema, 2020;
+  ViT-B/16, DeiT-S) inside the sticker, for each model's own seed-0 sticker and one transferred sticker.
 * **Statistics** (`scripts/stats.py`): 95% CIs from a two-level bootstrap (resample seeds, then images; 2,000 draws).
   Contrasts resample images jointly, because every sticker is scored on the same images and placements.
 * **Model similarity** (`src/advpatch/alignment.py`): gradient alignment (Demontis et al., 2019) of log p(toaster)
@@ -186,20 +207,23 @@ python -m advpatch.evaluate --patches runs/patches/e2/*/patch.pt --models all --
 ## Repository layout
 
 ```
-src/advpatch/   data.py models.py patch.py train_patch.py evaluate.py alignment.py attacks.py (E1) defenses.py (E6) utils.py
+src/advpatch/   data.py models.py patch.py train_patch.py evaluate.py alignment.py attacks.py (E1) defenses.py (E6)
+                viz.py (Grad-CAM, attention rollout) utils.py
 scripts/        run_e1/e2/e3/e4/e6/recipe/zoo/alignment.sh, ensembles.sh, make_figures.py, stats.py,
-                failure_analysis.py, make_controls.py, make_print_sheet.py, build_notebook.py, hpc/ (NYU cluster jobs)
-tests/          test_patch.py test_analysis.py test_attacks_defenses.py
+                failure_analysis.py, make_controls.py, make_print_sheet.py, build_notebook.py, hpc/ (NYU cluster jobs),
+                classify_photos.py (E5), run_attention.py (saliency), webcam_demo.py
+tests/          test_patch.py test_analysis.py test_attacks_defenses.py test_viz_e5.py
 notebooks/      results.ipynb (executed: every figure and headline table from the committed results)
 vedant/         E1/E6 index, the Colab notebook used for those runs, draft report sections
 splits/         imagenetv2_seed0.json
 runs/           patches/<exp>/<sticker>/ (patch.png, patch.pt, meta.json, train.json), eval/ (JSON + per-image .npz), logs/
 report/         figures/, print/ (printable stickers)
-results/        tables/ (the CSV behind every figure and statistic)
+results/        tables/ (the CSV behind every figure and statistic), physical/ (the 192 E5 photos)
 ```
 
 ## Acknowledgments
 
-Code written with help from Claude Code (Anthropic); all results were checked by the team. Pretrained models from
+Code written with help from Claude Code (Anthropic) and, for the E5, saliency and webcam code, OpenAI Codex; all
+results were checked by the team. Pretrained models from
 [timm](https://github.com/huggingface/pytorch-image-models); baseline attacks from
 [torchattacks](https://github.com/Harry24k/adversarial-attacks-pytorch). Data: ImageNetV2 (Recht et al., 2019).
