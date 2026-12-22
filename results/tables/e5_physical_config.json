@@ -1,0 +1,17 @@
+{
+  "photos": "/Users/dhanush/Documents/Deep Learning/project-3/data/physical",
+  "device": "mps",
+  "batch_size": 16,
+  "models": [
+    "resnet50",
+    "densenet121",
+    "convnext_t",
+    "effnet_b0",
+    "vit_b16",
+    "deit_s",
+    "swin_t"
+  ],
+  "n_predictions": 1344,
+  "seed": null,
+  "preprocessing": "advpatch.data.preprocess"
+}
