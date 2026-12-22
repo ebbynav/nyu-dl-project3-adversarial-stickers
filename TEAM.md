@@ -1,5 +1,8 @@
 # Team guide: who does what, Dec 20 to 22
 
+> Historical: the plan we worked from on Dec 20. Every experiment below is finished; the final results are in the
+> [README](README.md#results), [`results/tables/`](results/tables) and the executed [notebook](notebooks/results.ipynb).
+
 Project 3 (NYU DL Fall 2026), topic 8 "adversarial stickers". **Due Tue Dec 22, 11:59 pm**: one PDF report (max 8
 pages including citations) uploaded to Brightspace by one of us, plus this repo, which must reproduce every number.
 
