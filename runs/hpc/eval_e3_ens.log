@@ -1,0 +1,19 @@
+Sun Dec 20 18:56:07 UTC 2026 job 85884 on b-19-10: EVAL_ONLY=1 EVAL_PATCHES="runs/patches/e3/cnn4_*/patch.pt runs/patches/e3/vit3_*/patch.pt runs/patches/e3/mix4_*/patch.pt" EVAL_OUT=runs/eval/e3__ensembles.json EVAL_ARGS="--batch-size 250" bash scripts/run_e3.sh
+NVIDIA A100-SXM4-40GB, 40960 MiB, 610.43.02
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+resnet50     (26s)
+densenet121  (54s)
+convnext_t   (77s)
+effnet_b0    (91s)
+vit_b16      (129s)
+deit_s       (146s)
+swin_t       (179s)
+runs/patches/e3/cnn4_s0.10_full_seed0: resnet50=0.991  densenet121=0.981  convnext_t=0.970  effnet_b0=0.948  vit_b16=0.643  deit_s=0.412  swin_t=0.507
+runs/patches/e3/cnn4_s0.10_full_seed1: resnet50=0.990  densenet121=0.980  convnext_t=0.968  effnet_b0=0.943  vit_b16=0.662  deit_s=0.456  swin_t=0.543
+runs/patches/e3/cnn4_s0.10_full_seed2: resnet50=0.993  densenet121=0.985  convnext_t=0.973  effnet_b0=0.947  vit_b16=0.676  deit_s=0.442  swin_t=0.540
+runs/patches/e3/vit3_s0.10_full_seed0: resnet50=0.639  densenet121=0.726  convnext_t=0.832  effnet_b0=0.511  vit_b16=0.970  deit_s=0.955  swin_t=0.953
+runs/patches/e3/vit3_s0.10_full_seed1: resnet50=0.747  densenet121=0.726  convnext_t=0.816  effnet_b0=0.502  vit_b16=0.974  deit_s=0.957  swin_t=0.955
+runs/patches/e3/vit3_s0.10_full_seed2: resnet50=0.802  densenet121=0.768  convnext_t=0.855  effnet_b0=0.498  vit_b16=0.975  deit_s=0.958  swin_t=0.961
+runs/patches/e3/mix4_s0.10_full_seed0: resnet50=0.993  densenet121=0.987  convnext_t=0.805  effnet_b0=0.647  vit_b16=0.958  deit_s=0.948  swin_t=0.543
+runs/patches/e3/mix4_s0.10_full_seed1: resnet50=0.993  densenet121=0.989  convnext_t=0.821  effnet_b0=0.612  vit_b16=0.968  deit_s=0.953  swin_t=0.499
+runs/patches/e3/mix4_s0.10_full_seed2: resnet50=0.995  densenet121=0.988  convnext_t=0.778  effnet_b0=0.617  vit_b16=0.965  deit_s=0.947  swin_t=0.476

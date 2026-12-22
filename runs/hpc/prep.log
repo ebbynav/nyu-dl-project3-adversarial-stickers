@@ -1,0 +1,4 @@
+Sun Dec 20 18:36:07 UTC 2026 job 85875 on b-19-5: python -c "from advpatch.data import load_split_tensors as f; [f(s) for s in ('train', 'val', 'test')]" && python -c "from advpatch.models import MAIN_MODELS, load_model; [load_model(m) for m in MAIN_MODELS]"
+NVIDIA A100-SXM4-40GB, 40960 MiB, 610.43.02
+Downloading https://huggingface.co/datasets/vaishaal/ImageNetV2/resolve/main/imagenetv2-matched-frequency.tar.gz -> $SCRATCH/dl3/data/raw/imagenetv2-matched-frequency.tar.gz
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.

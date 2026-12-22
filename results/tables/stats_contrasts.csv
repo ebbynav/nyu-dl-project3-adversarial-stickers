@@ -17,9 +17,17 @@ ViT-S AugReg stickers: ViT-S AugReg (IN-21k) minus DeiT-S,31.87,26.75,39.42,3
 "E4 ResNet-50: r=32 minus full res, mean over other-architecture main models",-8.89,-13.64,-3.99,3/3
 "E4 ViT-B/16: r=16 minus full res, mean over other-architecture main models",-10.66,-30.04,2.61,3/3
 "E4 ViT-B/16: r=32 minus full res, mean over other-architecture main models",3.76,-16.65,21.73,3/3
+"E4 mix4 ensemble: r=16 minus full res, mean over ConvNeXt-T, EfficientNet-B0 and Swin-T",-43.87,-45.97,-41.85,3/3
+"E4 mix4 ensemble: r=32 minus full res, mean over ConvNeXt-T, EfficientNet-B0 and Swin-T",-20.22,-22.44,-18.06,3/3
 "Ensembles on ConvNeXt-T, Swin-T, DeiT-S, ViT-B/16, ViT-S (AugReg): rec3 minus arch3",-16.07,-20.87,-10.51,3/3
 "Ensembles on ConvNeXt-T, Swin-T, DeiT-S, ViT-B/16, ViT-S (AugReg): rec3 minus resnet50",15.95,11.44,19.84,3/3
 "Ensembles on ConvNeXt-T, Swin-T, DeiT-S, ViT-B/16, ViT-S (AugReg): arch3 minus resnet50",32.02,25.7,38.25,3/3
+Ensembles: 3-ViT stickers on the 4 CNNs minus 4-CNN stickers on the 3 ViTs,15.95,12.95,19.26,3/3
+Ensembles: 4-CNN stickers on the 3 ViTs minus single-CNN stickers on the 3 ViTs,41.8,39.04,44.32,3/3/3/3/3
+Ensembles: 3-ViT stickers on the 4 CNNs minus single-ViT stickers on the 4 CNNs,45.91,38.9,51.63,3/3/3/3
+Ensembles on the 13 extra models: mix4 minus cnn4,3.76,1.94,5.45,3/3
+Ensembles on the 13 extra models: mix4 minus vit3,11.74,9.75,13.37,3/3
+Ensembles on the 13 extra models: cnn4 minus vit3,7.97,5.48,10.34,3/3
 "Zoo: ResNet-50 (A1) stickers on timm ResNet-50s (RA, A3, A2, D) minus classic ones (Gluon, AugMix, SSL, SWSL)",32.14,27.8,35.85,3/3
 "Zoo: ResNet-50 stickers on timm ResNet-50s (RA, A3, A2, D) minus classic ones (Gluon, AugMix, SSL, SWSL)",-10.93,-16.24,-5.51,3/3
 "Zoo: ConvNeXt-T stickers on timm ResNet-50s (RA, A3, A2, D) minus classic ones (Gluon, AugMix, SSL, SWSL)",2.55,-1.05,5.85,3/3

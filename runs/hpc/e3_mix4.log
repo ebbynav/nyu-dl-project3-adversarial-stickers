@@ -1,0 +1,23 @@
+Sun Dec 20 18:46:06 UTC 2026 job 85878 on b-19-117: TRAIN_ONLY=1 MODELS="" ENSEMBLES=mix4 bash scripts/run_e3.sh
+NVIDIA A100-SXM4-40GB, 40960 MiB, 610.43.02
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+step   200  loss 1.043  train 0.801  val 0.936  (35s)
+step   400  loss 0.243  train 0.932  val 0.953  (67s)
+step   600  loss 0.201  train 0.947  val 0.961  (98s)
+step   800  loss 0.153  train 0.962  val 0.969  (130s)
+step  1000  loss 0.143  train 0.966  val 0.972  (161s)
+saved runs/patches/e3/mix4_s0.10_full_seed0/patch.png  best val 0.972 at step 1000
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+step   200  loss 1.071  train 0.790  val 0.942  (32s)
+step   400  loss 0.198  train 0.948  val 0.959  (64s)
+step   600  loss 0.170  train 0.957  val 0.968  (96s)
+step   800  loss 0.148  train 0.964  val 0.972  (127s)
+step  1000  loss 0.126  train 0.972  val 0.973  (158s)
+saved runs/patches/e3/mix4_s0.10_full_seed1/patch.png  best val 0.973 at step 1000
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+step   200  loss 1.031  train 0.808  val 0.939  (33s)
+step   400  loss 0.223  train 0.938  val 0.959  (64s)
+step   600  loss 0.178  train 0.954  val 0.966  (95s)
+step   800  loss 0.148  train 0.965  val 0.973  (127s)
+step  1000  loss 0.138  train 0.968  val 0.975  (158s)
+saved runs/patches/e3/mix4_s0.10_full_seed2/patch.png  best val 0.975 at step 1000

@@ -1,0 +1,108 @@
+{
+  "meta": {
+    "sources": [
+      "resnet50",
+      "densenet121",
+      "vit_b16",
+      "deit_s"
+    ],
+    "target": 859,
+    "scale": 0.1,
+    "side": 71,
+    "res": 32,
+    "tv": 0.0,
+    "seed": 0,
+    "steps": 1000,
+    "batch_size": 32,
+    "lr": 0.05,
+    "scale_jitter": 0.2,
+    "max_angle": 22.5,
+    "color_jitter": 0.1,
+    "best_step": 1000,
+    "best_val_success": 0.8408408408408408
+  },
+  "history": [
+    {
+      "step": 200,
+      "train_loss": 1.98788090307964,
+      "train_success": 0.62953125,
+      "val_success": 0.7947947947947948,
+      "val_success_per_source": {
+        "resnet50": 0.9319319319319319,
+        "densenet121": 0.8618618618618619,
+        "vit_b16": 0.7827827827827828,
+        "deit_s": 0.6026026026026026
+      },
+      "lr": 0.045464153616404976,
+      "elapsed_s": 31.8
+    },
+    {
+      "step": 400,
+      "train_loss": 0.6898820033401717,
+      "train_success": 0.79828125,
+      "val_success": 0.8138138138138138,
+      "val_success_per_source": {
+        "resnet50": 0.943943943943944,
+        "densenet121": 0.8688688688688688,
+        "vit_b16": 0.8088088088088088,
+        "deit_s": 0.6336336336336337
+      },
+      "lr": 0.03358915361640498,
+      "elapsed_s": 62.8
+    },
+    {
+      "step": 600,
+      "train_loss": 0.6364525040352601,
+      "train_success": 0.8073828125,
+      "val_success": 0.8245745745745745,
+      "val_success_per_source": {
+        "resnet50": 0.950950950950951,
+        "densenet121": 0.8828828828828829,
+        "vit_b16": 0.8298298298298298,
+        "deit_s": 0.6346346346346347
+      },
+      "lr": 0.01891084638359479,
+      "elapsed_s": 93.8
+    },
+    {
+      "step": 800,
+      "train_loss": 0.5915508970836527,
+      "train_success": 0.818125,
+      "val_success": 0.8340840840840841,
+      "val_success_per_source": {
+        "resnet50": 0.958958958958959,
+        "densenet121": 0.8858858858858859,
+        "vit_b16": 0.8358358358358359,
+        "deit_s": 0.6556556556556556
+      },
+      "lr": 0.007035846383594931,
+      "elapsed_s": 124.9
+    },
+    {
+      "step": 1000,
+      "train_loss": 0.5507353081689508,
+      "train_success": 0.8351171875,
+      "val_success": 0.8408408408408408,
+      "val_success_per_source": {
+        "resnet50": 0.95995995995996,
+        "densenet121": 0.8938938938938938,
+        "vit_b16": 0.8428428428428428,
+        "deit_s": 0.6666666666666666
+      },
+      "lr": 0.0025000000000000005,
+      "elapsed_s": 155.9
+    }
+  ],
+  "run": {
+    "git": {
+      "commit": "unknown",
+      "dirty": false
+    },
+    "torch": "2.16.0+cu132",
+    "timm": "1.0.32",
+    "python": "3.12.16",
+    "device": "NVIDIA A100-SXM4-40GB",
+    "started": "2026-12-20T13:56:59-0500"
+  },
+  "wall_s": 156.0
+}

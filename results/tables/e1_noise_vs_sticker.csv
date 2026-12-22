@@ -1,4 +1,4 @@
-attack,spearman_vs_sticker,p,pairs
-pgd,0.541,0.00022,42
-mifgsm,0.5,0.00075,42
-difgsm,0.392,0.01023,42
+attack,spearman_vs_sticker,ci_low,ci_high,pairs,source_models
+pgd,0.541,0.241,0.793,42,7
+mifgsm,0.5,0.222,0.789,42,7
+difgsm,0.392,0.168,0.685,42,7

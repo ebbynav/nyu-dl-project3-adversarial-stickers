@@ -1,0 +1,30 @@
+Mon Dec 21 23:19:55 UTC 2026 job 86813 on b-19-4: TRAIN_ONLY=1 SOURCES=mix4 SEEDS=2 bash scripts/run_e4.sh
+NVIDIA A100-SXM4-40GB, 40960 MiB, 610.43.02
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+step   200  loss 10.811  train 0.000  val 0.000  (37s)
+step   400  loss 10.557  train 0.000  val 0.000  (68s)
+step   600  loss 10.631  train 0.000  val 0.000  (100s)
+step   800  loss 10.646  train 0.000  val 0.000  (132s)
+step  1000  loss 10.568  train 0.000  val 0.000  (164s)
+saved runs/patches/e4/mix4_s0.10_r4_seed2/patch.png  best val 0.000 at step 200
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+step   200  loss 7.862  train 0.039  val 0.082  (32s)
+step   400  loss 6.260  train 0.094  val 0.105  (64s)
+step   600  loss 6.134  train 0.103  val 0.112  (96s)
+step   800  loss 6.006  train 0.105  val 0.113  (127s)
+step  1000  loss 6.070  train 0.105  val 0.112  (159s)
+saved runs/patches/e4/mix4_s0.10_r8_seed2/patch.png  best val 0.113 at step 800
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+step   200  loss 2.958  train 0.481  val 0.646  (33s)
+step   400  loss 1.301  train 0.650  val 0.669  (64s)
+step   600  loss 1.218  train 0.668  val 0.686  (97s)
+step   800  loss 1.144  train 0.685  val 0.692  (128s)
+step  1000  loss 1.112  train 0.686  val 0.697  (160s)
+saved runs/patches/e4/mix4_s0.10_r16_seed2/patch.png  best val 0.697 at step 1000
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+step   200  loss 1.908  train 0.635  val 0.815  (32s)
+step   400  loss 0.619  train 0.817  val 0.845  (64s)
+step   600  loss 0.531  train 0.842  val 0.853  (96s)
+step   800  loss 0.471  train 0.858  val 0.866  (127s)
+step  1000  loss 0.430  train 0.872  val 0.868  (159s)
+saved runs/patches/e4/mix4_s0.10_r32_seed2/patch.png  best val 0.868 at step 1000

@@ -1,0 +1,22 @@
+Mon Dec 21 23:32:56 UTC 2026 job 86814 on b-19-6: EVAL_ONLY=1 EVAL_PATCHES="runs/patches/e4/mix4_*/patch.pt" EVAL_OUT=runs/eval/e4__mix4.json EVAL_ARGS="--batch-size 250" bash scripts/run_e4.sh
+NVIDIA A100-SXM4-40GB, 40960 MiB, 610.43.02
+resnet50     (33s)
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+densenet121  (69s)
+convnext_t   (98s)
+effnet_b0    (117s)
+vit_b16      (164s)
+deit_s       (186s)
+swin_t       (228s)
+runs/patches/e4/mix4_s0.10_r16_seed0: resnet50=0.858  densenet121=0.781  convnext_t=0.230  effnet_b0=0.287  vit_b16=0.717  deit_s=0.427  swin_t=0.112
+runs/patches/e4/mix4_s0.10_r16_seed1: resnet50=0.864  densenet121=0.782  convnext_t=0.188  effnet_b0=0.285  vit_b16=0.714  deit_s=0.450  swin_t=0.125
+runs/patches/e4/mix4_s0.10_r16_seed2: resnet50=0.872  densenet121=0.768  convnext_t=0.215  effnet_b0=0.277  vit_b16=0.738  deit_s=0.405  swin_t=0.130
+runs/patches/e4/mix4_s0.10_r32_seed0: resnet50=0.949  densenet121=0.899  convnext_t=0.566  effnet_b0=0.426  vit_b16=0.842  deit_s=0.678  swin_t=0.333
+runs/patches/e4/mix4_s0.10_r32_seed1: resnet50=0.965  densenet121=0.926  convnext_t=0.550  effnet_b0=0.488  vit_b16=0.873  deit_s=0.749  swin_t=0.310
+runs/patches/e4/mix4_s0.10_r32_seed2: resnet50=0.967  densenet121=0.925  convnext_t=0.532  effnet_b0=0.488  vit_b16=0.875  deit_s=0.729  swin_t=0.284
+runs/patches/e4/mix4_s0.10_r4_seed0: resnet50=0.000  densenet121=0.000  convnext_t=0.000  effnet_b0=0.000  vit_b16=0.000  deit_s=0.000  swin_t=0.000
+runs/patches/e4/mix4_s0.10_r4_seed1: resnet50=0.000  densenet121=0.000  convnext_t=0.000  effnet_b0=0.000  vit_b16=0.000  deit_s=0.001  swin_t=0.000
+runs/patches/e4/mix4_s0.10_r4_seed2: resnet50=0.000  densenet121=0.000  convnext_t=0.000  effnet_b0=0.000  vit_b16=0.001  deit_s=0.000  swin_t=0.000
+runs/patches/e4/mix4_s0.10_r8_seed0: resnet50=0.228  densenet121=0.144  convnext_t=0.005  effnet_b0=0.020  vit_b16=0.133  deit_s=0.056  swin_t=0.016
+runs/patches/e4/mix4_s0.10_r8_seed1: resnet50=0.130  densenet121=0.130  convnext_t=0.008  effnet_b0=0.026  vit_b16=0.106  deit_s=0.037  swin_t=0.010
+runs/patches/e4/mix4_s0.10_r8_seed2: resnet50=0.184  densenet121=0.115  convnext_t=0.003  effnet_b0=0.036  vit_b16=0.100  deit_s=0.019  swin_t=0.009

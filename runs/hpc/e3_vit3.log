@@ -1,0 +1,23 @@
+Sun Dec 20 18:45:35 UTC 2026 job 85877 on b-19-5: TRAIN_ONLY=1 MODELS="" ENSEMBLES=vit3 bash scripts/run_e3.sh
+NVIDIA A100-SXM4-40GB, 40960 MiB, 610.43.02
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+step   200  loss 1.040  train 0.735  val 0.895  (28s)
+step   400  loss 0.369  train 0.895  val 0.926  (52s)
+step   600  loss 0.299  train 0.923  val 0.949  (77s)
+step   800  loss 0.235  train 0.947  val 0.960  (101s)
+step  1000  loss 0.220  train 0.953  val 0.965  (126s)
+saved runs/patches/e3/vit3_s0.10_full_seed0/patch.png  best val 0.965 at step 1000
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+step   200  loss 1.145  train 0.721  val 0.896  (25s)
+step   400  loss 0.321  train 0.914  val 0.933  (50s)
+step   600  loss 0.260  train 0.939  val 0.950  (74s)
+step   800  loss 0.221  train 0.951  val 0.960  (99s)
+step  1000  loss 0.200  train 0.956  val 0.962  (124s)
+saved runs/patches/e3/vit3_s0.10_full_seed1/patch.png  best val 0.962 at step 1000
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+step   200  loss 1.123  train 0.723  val 0.887  (25s)
+step   400  loss 0.371  train 0.894  val 0.926  (50s)
+step   600  loss 0.272  train 0.929  val 0.946  (74s)
+step   800  loss 0.223  train 0.950  val 0.961  (99s)
+step  1000  loss 0.202  train 0.956  val 0.966  (124s)
+saved runs/patches/e3/vit3_s0.10_full_seed2/patch.png  best val 0.966 at step 1000

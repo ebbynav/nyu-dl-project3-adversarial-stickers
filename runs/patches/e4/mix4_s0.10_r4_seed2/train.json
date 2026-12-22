@@ -1,0 +1,108 @@
+{
+  "meta": {
+    "sources": [
+      "resnet50",
+      "densenet121",
+      "vit_b16",
+      "deit_s"
+    ],
+    "target": 859,
+    "scale": 0.1,
+    "side": 71,
+    "res": 4,
+    "tv": 0.0,
+    "seed": 2,
+    "steps": 1000,
+    "batch_size": 32,
+    "lr": 0.05,
+    "scale_jitter": 0.2,
+    "max_angle": 22.5,
+    "color_jitter": 0.1,
+    "best_step": 200,
+    "best_val_success": 0.0
+  },
+  "history": [
+    {
+      "step": 200,
+      "train_loss": 10.811396916508675,
+      "train_success": 0.0002734375,
+      "val_success": 0.0,
+      "val_success_per_source": {
+        "resnet50": 0.0,
+        "densenet121": 0.0,
+        "vit_b16": 0.0,
+        "deit_s": 0.0
+      },
+      "lr": 0.045464153616404976,
+      "elapsed_s": 36.6
+    },
+    {
+      "step": 400,
+      "train_loss": 10.556781684160233,
+      "train_success": 0.000390625,
+      "val_success": 0.0,
+      "val_success_per_source": {
+        "resnet50": 0.0,
+        "densenet121": 0.0,
+        "vit_b16": 0.0,
+        "deit_s": 0.0
+      },
+      "lr": 0.03358915361640498,
+      "elapsed_s": 68.5
+    },
+    {
+      "step": 600,
+      "train_loss": 10.630745475888252,
+      "train_success": 0.0003515625,
+      "val_success": 0.0,
+      "val_success_per_source": {
+        "resnet50": 0.0,
+        "densenet121": 0.0,
+        "vit_b16": 0.0,
+        "deit_s": 0.0
+      },
+      "lr": 0.01891084638359479,
+      "elapsed_s": 100.3
+    },
+    {
+      "step": 800,
+      "train_loss": 10.646328737735749,
+      "train_success": 0.0004296875,
+      "val_success": 0.0,
+      "val_success_per_source": {
+        "resnet50": 0.0,
+        "densenet121": 0.0,
+        "vit_b16": 0.0,
+        "deit_s": 0.0
+      },
+      "lr": 0.007035846383594931,
+      "elapsed_s": 132.1
+    },
+    {
+      "step": 1000,
+      "train_loss": 10.5684030854702,
+      "train_success": 0.0003125,
+      "val_success": 0.0,
+      "val_success_per_source": {
+        "resnet50": 0.0,
+        "densenet121": 0.0,
+        "vit_b16": 0.0,
+        "deit_s": 0.0
+      },
+      "lr": 0.0025000000000000005,
+      "elapsed_s": 163.9
+    }
+  ],
+  "run": {
+    "git": {
+      "commit": "unknown",
+      "dirty": false
+    },
+    "torch": "2.16.0+cu132",
+    "timm": "1.0.32",
+    "python": "3.12.16",
+    "device": "NVIDIA A100-SXM4-40GB",
+    "started": "2026-12-21T18:23:18-0500"
+  },
+  "wall_s": 164.1
+}

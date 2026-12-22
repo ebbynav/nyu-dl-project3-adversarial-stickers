@@ -1,0 +1,23 @@
+Sun Dec 20 18:41:36 UTC 2026 job 85876 on b-19-10: TRAIN_ONLY=1 MODELS="" ENSEMBLES=cnn4 bash scripts/run_e3.sh
+NVIDIA A100-SXM4-40GB, 40960 MiB, 610.43.02
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+step   200  loss 1.028  train 0.820  val 0.939  (34s)
+step   400  loss 0.287  train 0.936  val 0.954  (62s)
+step   600  loss 0.243  train 0.946  val 0.964  (90s)
+step   800  loss 0.197  train 0.956  val 0.969  (117s)
+step  1000  loss 0.174  train 0.964  val 0.972  (145s)
+saved runs/patches/e3/cnn4_s0.10_full_seed0/patch.png  best val 0.972 at step 1000
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+step   200  loss 1.102  train 0.809  val 0.936  (29s)
+step   400  loss 0.293  train 0.935  val 0.948  (57s)
+step   600  loss 0.248  train 0.946  val 0.961  (85s)
+step   800  loss 0.207  train 0.955  val 0.967  (113s)
+step  1000  loss 0.187  train 0.961  val 0.970  (140s)
+saved runs/patches/e3/cnn4_s0.10_full_seed1/patch.png  best val 0.970 at step 1000
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+step   200  loss 1.126  train 0.810  val 0.943  (29s)
+step   400  loss 0.260  train 0.942  val 0.958  (57s)
+step   600  loss 0.204  train 0.957  val 0.968  (85s)
+step   800  loss 0.172  train 0.963  val 0.971  (112s)
+step  1000  loss 0.159  train 0.968  val 0.974  (140s)
+saved runs/patches/e3/cnn4_s0.10_full_seed2/patch.png  best val 0.974 at step 1000
