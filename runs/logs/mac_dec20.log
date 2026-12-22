@@ -499,12 +499,12 @@ Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF
 Traceback (most recent call last):
   File "<frozen runpy>", line 198, in _run_module_as_main
   File "<frozen runpy>", line 88, in _run_code
-  File "/Users/abhinavsivakumar/Desktop/Kaggle/src/advpatch/alignment.py", line 136, in <module>
+  File "src/advpatch/alignment.py", line 136, in <module>
     main()
-  File "/Users/abhinavsivakumar/Desktop/Kaggle/src/advpatch/alignment.py", line 119, in main
+  File "src/advpatch/alignment.py", line 119, in main
     sums[name] = sticker_gradient_sums(model, images, placements, side, device, args.batch_size)
                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/Users/abhinavsivakumar/Desktop/Kaggle/src/advpatch/alignment.py", line 48, in sticker_gradient_sums
+  File "src/advpatch/alignment.py", line 48, in sticker_gradient_sums
     unit = (flat / flat.norm(dim=1, keepdim=True).clamp_min(1e-20)).double().cpu()
            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 TypeError: Cannot convert a MPS Tensor to float64 dtype as the MPS framework doesn't support float64. Please use float32 instead.

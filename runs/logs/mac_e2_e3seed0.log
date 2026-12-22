@@ -40,7 +40,7 @@ step  1000  loss 0.003  train 1.000  val 1.000  (1283s)
 saved runs/patches/e2/vit_b16_s0.25_full_seed0/patch.png  best val 1.000 at step 200
 Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
 toaster photo: train toaster #0; mean p(toaster) per photo: [0.17, 0.06, 0.03, 0.009, 0.051, 0.0]
-wrote controls for scales [0.05, 0.1, 0.15, 0.2, 0.25] to /Users/abhinavsivakumar/Desktop/Kaggle/runs/patches/controls
+wrote controls for scales [0.05, 0.1, 0.15, 0.2, 0.25] to runs/patches/controls
 Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
 resnet50     (852s)
 densenet121  (1592s)

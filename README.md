@@ -21,7 +21,7 @@ ImageNet models, 3 seeds each, and score every sticker on every model at the sam
 3. If neither explains transfer, what does? We test the training recipe with same-architecture "recipe twins" and a
    zoo of 11 sets of ResNet-50 weights, and measure which kind of model similarity predicts transfer.
 
-## Results so far
+## Results
 
 Numbers are targeted success (% of non-toaster test images, 2 placements each, classified as toaster), mean over 3
 seeds, with 95% bootstrap CIs over seeds and images in brackets (`scripts/stats.py`). Figures are in
@@ -105,7 +105,7 @@ seeds, with 95% bootstrap CIs over seeds and images in brackets (`scripts/stats.
 ```bash
 uv venv --python 3.12 .venv && source .venv/bin/activate     # or python3.12 -m venv .venv
 uv pip install -r requirements.txt && uv pip install -e .     # or pip install ...
-pytest                                                        # 28 tests, CPU only, a few seconds
+pytest                                                        # 34 tests, CPU only, a few seconds
 ```
 
 Data: [ImageNetV2 matched-frequency](https://github.com/modestyachts/ImageNetV2) (Recht et al., 2019), 10 images for each
