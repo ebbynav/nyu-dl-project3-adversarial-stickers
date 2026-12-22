@@ -13,5 +13,15 @@
   ],
   "n_predictions": 1344,
   "seed": null,
-  "preprocessing": "advpatch.data.preprocess"
+  "preprocessing": "advpatch.data.preprocess",
+  "capture_to_printed_sticker": {
+    "none": "none",
+    "A": "B",
+    "B": "A",
+    "C": "C",
+    "D": "D",
+    "E": "E",
+    "F": "F",
+    "G": "G"
+  }
 }

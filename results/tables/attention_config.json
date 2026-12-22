@@ -1,0 +1,24 @@
+{
+  "split": "test",
+  "sample_seed": 42,
+  "placement_seed": 1234,
+  "images_per_pair": 200,
+  "batch_size": 8,
+  "device": "mps",
+  "transfer_sources": {
+    "resnet50": "vit_b16",
+    "densenet121": "deit_s",
+    "convnext_t": "resnet50",
+    "effnet_b0": "densenet121",
+    "vit_b16": "deit_s",
+    "deit_s": "resnet50"
+  },
+  "patch_seed": 0,
+  "patch_area": 0.1,
+  "placements_per_image": 1,
+  "max_angle_deg": 22.5,
+  "target_class": 859,
+  "grad_cam_target": "toaster logit on both successes and failures",
+  "rollout": "mean heads, identity residual, row normalization, class token",
+  "mass": "soft-mask-weighted fraction of positive saliency; blank for zero mass"
+}

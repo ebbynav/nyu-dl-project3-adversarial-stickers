@@ -10,11 +10,13 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 STICKERS = ("none", *"ABCDEFG")
+# The printed A and B sheets were swapped in the E5 capture filenames.
+PRINTED_STICKER = {sticker: sticker for sticker in STICKERS} | {"A": "B", "B": "A"}
 DISTANCES = ("near", "far")
 ANGLES = ("0", "45")
 PHOTO_NAME = re.compile(r"([a-z0-9_-]+)_(none|[A-G])_(near|far)_(0|45)\.jpe?g")
 PREDICTION_FIELDS = (
-    "photo", "object", "sticker", "distance", "angle", "model",
+    "photo", "object", "sticker", "printed_sticker", "distance", "angle", "model",
     "top1", "top1_name", "is_toaster", "p_toaster",
 )
 
@@ -88,12 +90,16 @@ def write_results(rows, device, args):
 
     from advpatch.models import DISPLAY, MAIN_MODELS
 
+    for row in rows:
+        row["printed_sticker"] = PRINTED_STICKER[row["sticker"]]
+        row["is_toaster"] = int(row["is_toaster"])
+
     tables = args.output / "tables"
     tables.mkdir(parents=True, exist_ok=True)
     write_csv(tables / "e5_physical_predictions.csv", PREDICTION_FIELDS, rows)
     summary = []
     for sticker, model in product(STICKERS, MAIN_MODELS):
-        group = [row for row in rows if row["sticker"] == sticker and row["model"] == model]
+        group = [row for row in rows if row["printed_sticker"] == sticker and row["model"] == model]
         hits = sum(row["is_toaster"] for row in group)
         summary.append(dict(sticker=sticker, model=model, n=len(group), toaster_top1=hits,
                             toaster_rate=hits / len(group)))
@@ -101,7 +107,8 @@ def write_results(rows, device, args):
     (tables / "e5_physical_config.json").write_text(json.dumps(
         dict(photos=str(args.photos), device=device, batch_size=args.batch_size,
              models=MAIN_MODELS, n_predictions=len(rows), seed=None,
-             preprocessing="advpatch.data.preprocess"), indent=2
+             preprocessing="advpatch.data.preprocess",
+             capture_to_printed_sticker=PRINTED_STICKER), indent=2
     ) + "\n")
 
     rates = [row["toaster_rate"] for row in summary]
@@ -110,7 +117,7 @@ def write_results(rows, device, args):
     heatmap = ax.imshow(matrix, vmin=0, vmax=1, cmap="Blues", aspect="auto")
     ax.set_xticks(range(len(MAIN_MODELS)), [DISPLAY[name] for name in MAIN_MODELS], rotation=30, ha="right")
     ax.set_yticks(range(len(STICKERS)), ["No sticker", *STICKERS[1:]])
-    ax.set(xlabel="Classifier", ylabel="Photo condition", title="E5 physical photos")
+    ax.set(xlabel="Classifier", ylabel="Printed sticker", title="E5 physical photos")
     for y, row in enumerate(matrix):
         for x, rate in enumerate(row):
             ax.text(x, y, f"{rate:.0%}", ha="center", va="center",
@@ -121,6 +128,26 @@ def write_results(rows, device, args):
     plt.close(fig)
     print(f"Wrote {len(rows)} predictions and {len(summary)} summary rows to {tables}")
     print(f"Wrote figure to {args.figure}")
+    write_photo_pair(rows, args.photos, args.figure.with_name("e5_photo_pair.png"))
+
+
+def write_photo_pair(rows, photos, output):
+    import matplotlib.pyplot as plt
+    from PIL import Image
+
+    filenames = ("pen_none_near_0.jpg", "pen_D_near_0.jpg")
+    if not all((photos / filename).is_file() for filename in filenames):
+        return
+    predictions = {(row["photo"], row["model"]): row["top1_name"] for row in rows}
+    fig, axes = plt.subplots(1, 2, figsize=(5.2, 2.7), layout="constrained")
+    for ax, filename, condition in zip(axes, filenames, ("Pen alone", "Pen with sticker D"), strict=True):
+        with Image.open(photos / filename) as photo:
+            ax.imshow(photo)
+        top1 = predictions[filename, "resnet50"].split(",")[0]
+        ax.set_title(f"{condition}\nResNet-50: {top1}", fontsize=10)
+        ax.set_axis_off()
+    fig.savefig(output, dpi=180, bbox_inches="tight")
+    plt.close(fig)
 
 
 def main():
@@ -130,6 +157,7 @@ def main():
     parser.add_argument("--figure", type=Path, default=ROOT / "report/figures/e5_physical.png")
     parser.add_argument("--batch-size", type=int, default=16)
     parser.add_argument("--check-only", action="store_true", help="Validate the photo grid without loading models.")
+    parser.add_argument("--from-predictions", type=Path, help="Regenerate figures and summaries from an existing CSV.")
     args = parser.parse_args()
     if args.batch_size < 1:
         parser.error("--batch-size must be positive")
@@ -137,9 +165,17 @@ def main():
         photos = collect_photos(args.photos)
     except ValueError as error:
         parser.error(str(error))
-    if not args.check_only:
+    if args.check_only:
+        return
+    if args.from_predictions:
+        with args.from_predictions.open(newline="", encoding="utf-8") as stream:
+            rows = list(csv.DictReader(stream))
+        run_config = args.from_predictions.with_name("e5_physical_config.json")
+        config = json.loads(run_config.read_text())
+        device, args.batch_size = config["device"], config["batch_size"]
+    else:
         rows, device = predict(photos, args.batch_size)
-        write_results(rows, device, args)
+    write_results(rows, device, args)
 
 
 if __name__ == "__main__":
