@@ -125,7 +125,7 @@ def figure(unc: pd.DataFrame, near: pd.DataFrame) -> None:
     ax1.set_yticks(y, [DISPLAY[t] for t in unc["target"]])
     ax1.set_xlabel("Transferred-sticker success (%)")
     ax1.set_xlim(0, max(55, unc["success_clean_wrong"].max() + 5))
-    ax1.set_title("Stickers transfer more on images\nthe target is already unsure about", loc="left")
+    ax1.set_title("Transferred stickers succeed more often on\nimages the target gets wrong without them", loc="left")
     ax1.grid(axis="y", visible=False)
     ax1.legend(loc="upper center", bbox_to_anchor=(0.45, -0.2), ncol=2, fontsize=7, handletextpad=0.1,
                columnspacing=0.8)
@@ -140,7 +140,7 @@ def figure(unc: pd.DataFrame, near: pd.DataFrame) -> None:
     ax2.set_yticks(y, adv["class"])
     ax2.axvline(0, color=TEXT, linewidth=0.8)
     ax2.set_xlabel("Extra predictions of the class per 1000 stickered images")
-    ax2.set_title("When it misses 'toaster', it lands on\nshiny objects (not seen with controls)", loc="left")
+    ax2.set_title("Classes that gain predictions when a\ntransferred sticker misses toaster", loc="left")
     ax2.set_axisbelow(True)
     ax2.grid(axis="y", visible=False)
     ax2.legend(loc="upper center", bbox_to_anchor=(0.4, -0.2), ncol=3, fontsize=7, handletextpad=0.1,

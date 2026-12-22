@@ -154,7 +154,7 @@ python -m advpatch.evaluate --patches runs/patches/e2/*/patch.pt --models all --
 
 | Part | Hardware | Time |
 |---|---|---|
-| Single-model and recipe stickers (E2, E3, E4, recipe twins, rec3/arch3), their evaluation, the zoo, CKA and gradient alignment | 16 GB Apple-silicon Mac (PyTorch MPS) | about 8 min per ResNet-50 sticker, 23 min per ViT-S sticker; about 5 min to score 9 stickers on one model |
+| Single-model and recipe stickers (E2, E3, E4, recipe twins, rec3/arch3), their evaluation, the zoo, CKA and gradient alignment | 16 GB Apple-silicon Mac (PyTorch MPS) | per sticker about 8 min for ResNet-50, 6-7 min for DeiT-S or ViT-S, 21 min for ViT-B/16 and 19-24 min for a three-model ensemble (arch3, rec3); about 5 min to score 9 stickers on one model |
 | CNN/ViT/mixed ensemble stickers (cnn4, vit3, mix4; E4 mix4 sweep) and their evaluation on the 7 main models | NYU HPC, one A100 per job (`scripts/hpc/`) | 2-3 min per ensemble sticker |
 | E1 noise baseline and E6 defenses | Google Colab, NVIDIA L4 | about 1.5 h each |
 | Figures, statistics, failure analysis, tests | CPU | under 2 min in total |

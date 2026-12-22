@@ -18,15 +18,20 @@ CELLS = [
        "(per-sticker JSON summaries and per-image `.npz` predictions). Nothing here trains or evaluates a model; "
        "the commands that produced the inputs are in the README. Success = % of the 2,997 non-toaster test images "
        "x 2 fixed placements classified as *toaster*; mean over 3 seeds unless stated."),
-    code("import sys, warnings\n"
-         "warnings.filterwarnings('ignore')  # library deprecation notices\n"
+    code("import json\n"
+         "import sys\n"
+         "import warnings\n"
          "from pathlib import Path\n"
-         "REPO = Path.cwd().parent if Path.cwd().name == 'notebooks' else Path.cwd()\n"
-         "sys.path[:0] = [str(REPO / 'src'), str(REPO / 'scripts')]\n"
+         "\n"
          "import pandas as pd\n"
          "from IPython.display import Image, display\n"
-         "import make_figures as mf\n"
+         "\n"
+         "warnings.filterwarnings('ignore')  # library deprecation notices\n"
+         "REPO = Path.cwd().parent if Path.cwd().name == 'notebooks' else Path.cwd()\n"
+         "sys.path[:0] = [str(REPO / 'src'), str(REPO / 'scripts')]\n"
+         "import make_figures as mf  # importable once the path above is set\n"
          "import stats\n"
+         "\n"
          "pd.set_option('display.width', 160)\n"
          "FIG, TAB = REPO / 'report' / 'figures', REPO / 'results' / 'tables'\n"
          "def show(name, width=720):\n"
@@ -87,7 +92,6 @@ CELLS = [
        "From `scripts/failure_analysis.py`: white-box failures by class, transfer on images the target already gets "
        "wrong, and the classes that stickers push images toward when they miss."),
     code("show('failure_analysis')\n"
-         "import json\n"
          "summary = json.loads((TAB / 'failure_summary.json').read_text())\n"
          "{k: v for k, v in summary.items() if not isinstance(v, list)}"),
     code("pd.read_csv(TAB / 'failure_uncertainty.csv')"),

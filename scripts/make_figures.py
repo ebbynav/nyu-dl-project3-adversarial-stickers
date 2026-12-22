@@ -180,7 +180,7 @@ def fig_e3_transfer() -> None:
     (100 * std).round(1).to_csv(TABLE_DIR / "e3_transfer_std.csv")
 
 
-def draw_heatmap(ax, mean: pd.DataFrame, ylabels: list[str]) -> None:
+def draw_heatmap(ax, mean: pd.DataFrame, ylabels: list[str], fontsize: float = 7.5) -> None:
     """Success matrix (fractions) as a single-hue heatmap with the percentage printed in every cell."""
     from matplotlib.colors import LinearSegmentedColormap
 
@@ -191,7 +191,7 @@ def draw_heatmap(ax, mean: pd.DataFrame, ylabels: list[str]) -> None:
             v = 100 * mean.iat[i, j]
             if pd.isna(v):  # not evaluated
                 continue
-            ax.text(j, i, f"{v:.0f}", ha="center", va="center", fontsize=7.5, color="white" if v >= 55 else TEXT)
+            ax.text(j, i, f"{v:.0f}", ha="center", va="center", fontsize=fontsize, color="white" if v >= 55 else TEXT)
     ax.set_xticks(range(mean.shape[1]), [DISPLAY[c] for c in mean.columns], rotation=35, ha="right")
     ax.set_yticks(range(mean.shape[0]), ylabels)
     ax.set_xlabel("Evaluated on")
@@ -262,12 +262,12 @@ def fig_e4_lowres() -> None:
 
     resolutions = sorted(df["res"].unique())
     xpos = {r: i for i, r in enumerate(resolutions)}
-    fig, axes = plt.subplots(1, len(sources), figsize=(3.3 * len(sources), 2.6), sharey=True, squeeze=False)
+    fig, axes = plt.subplots(1, len(sources), figsize=(2.3 * len(sources), 1.4), sharey=True, squeeze=False)
     table = []
     for ax, src in zip(axes[0], sources):
         d = df[df["sources"] == src]
         groups = [  # (label, target models, colour, style)
-            ("its own model" if len(src) == 1 else "its source models", list(src), TEXT, "-"),
+            ("its own model(s)", list(src), TEXT, "-"),
             ("unseen CNNs (mean)", [m for m in CNNS if m not in src], BLUE, "--"),
             ("unseen ViTs (mean)", [m for m in VITS if m not in src], ORANGE, "--"),
         ]
@@ -282,14 +282,18 @@ def fig_e4_lowres() -> None:
             for r, row in stats.iterrows():
                 table.append({"source": source_name(src), "targets": label, "res": r, "mean": round(100 * row["mean"], 1),
                               "std": round(100 * row["std"], 1) if row["count"] > 1 else None, "seeds": int(row["count"])})
-        name = DISPLAY.get(src[0]) if len(src) == 1 else ENSEMBLE_LABEL.get(source_name(src), source_name(src))
         n_seeds = d["seed"].nunique()
-        ax.set_title(f"Trained on {name}\n(n={n_seeds} seeds)", fontsize=9)
+        if len(src) == 1:
+            title = f"Trained on {DISPLAY.get(src[0])}\n(n={n_seeds} seeds)"
+        else:  # the member list is too long for one panel-wide line
+            title = f"Trained on the {len(src)}-model ensemble\n({ENSEMBLE_LABEL.get(source_name(src), source_name(src))}; n={n_seeds})"
+        ax.set_title(title, fontsize=8)
         ax.set_xticks(range(len(resolutions)), [f"{r}\n(full)" if r == FULL_RES else str(r) for r in resolutions])
-        ax.set_xlabel("Parameter resolution r (r x r)")
         ax.set_ylim(-2, 102)
+    axes[0][len(sources) // 2].set_xlabel("Parameter resolution r (r x r)")
     axes[0][0].set_ylabel("Targeted success (%)")
-    axes[0][-1].legend(loc="center left", bbox_to_anchor=(1.02, 0.5))
+    axes[0][len(sources) // 2].legend(loc="upper center", bbox_to_anchor=(0.5, -0.52), ncol=3, fontsize=7.5,
+                                      handlelength=2.5, columnspacing=1.5)
     save(fig, "e4_lowres")
     TABLE_DIR.mkdir(parents=True, exist_ok=True)
     pd.DataFrame(table).to_csv(TABLE_DIR / "e4_lowres.csv", index=False)
@@ -316,9 +320,9 @@ def fig_transfer_all() -> None:
     rows, cols = singles + ensembles, [m for m in RECIPE_ORDER if m in mean.columns]
     mean, std = mean.reindex(index=rows, columns=cols), std.reindex(index=rows, columns=cols)
 
-    fig, ax = plt.subplots(figsize=(6.6, 0.36 * len(rows) + 1.5))
+    fig, ax = plt.subplots(figsize=(5.4, 0.175 * len(rows) + 0.35))  # with its labels about 7 in wide: print at 100%
     labels = [f"{DISPLAY.get(r) or ENSEMBLE_LABEL[r]} (n={seeds[r]})" for r in rows]
-    draw_heatmap(ax, mean, labels)
+    draw_heatmap(ax, mean, labels, fontsize=7)
     for i, r in enumerate(rows):
         for j, c in enumerate(cols):
             if c in members[r]:
@@ -395,16 +399,16 @@ def fig_zoo() -> None:
             labels.append(f"{DISPLAY[t]}  {100 * clean[t]:.1f}%" if t in clean else DISPLAY[t])
             pos += 1
 
-    fig, ax = plt.subplots(figsize=(6.4, 0.27 * pos + 1.3))
+    fig, ax = plt.subplots(figsize=(3.4, 0.15 * pos + 0.15))  # with labels and legend about 7 in wide
     spans = {}
     for k, (sources, label, color, marker) in enumerate(ZOO_GROUPS):
         d = df[df["source"].isin(sources) & df["target_model"].isin(y)]
         stats = d.groupby("target_model")["success"].agg(["mean", "std", "count"])
         if stats.empty:
             continue
-        ys = [y[t] + (k - 1) * 0.2 for t in stats.index]
+        ys = [y[t] + (k - 1) * 0.24 for t in stats.index]
         ax.errorbar(100 * stats["mean"], ys, xerr=100 * stats["std"].fillna(0), fmt=marker, color=color,
-                    markersize=5, capsize=2, linewidth=1, label=f"{label} (n={int(stats['count'].max())})")
+                    markersize=4.5, capsize=2, linewidth=1, label=f"{label} (n={int(stats['count'].max())})")
         for t, m in stats["mean"].items():
             spans.setdefault(t, []).append(100 * m)
     for t, xs in spans.items():
@@ -420,8 +424,8 @@ def fig_zoo() -> None:
     ax.set_xlabel("Targeted success on this ResNet-50 (%)")
     ax.set_xlim(-2, 102)
     ax.set_title("Eleven ResNet-50s as targets (clean top-1 on our test split)", loc="left")
-    ax.legend(loc="upper center", bbox_to_anchor=(0.42, -0.06 - 0.6 / pos), ncol=2, frameon=False, fontsize=7,
-              handletextpad=0.2, columnspacing=1.0)
+    ax.legend(loc="center left", bbox_to_anchor=(1.02, 0.5), ncol=1, frameon=False, fontsize=7.5,
+              handletextpad=0.3, labelspacing=0.9)
     ax.set_axisbelow(True)
     save(fig, "zoo_resnet50_targets")
 
@@ -591,7 +595,7 @@ def fig_e6_defenses() -> None:
     summary = per_patch.groupby(["defense", "white_box"])["success"].agg(["mean", "std", "count"]).reset_index()
     clean = {d: sum(r["top1"] for r in e6["clean"][d].values()) / len(e6["clean"][d]) for d in defenses}
 
-    fig, ax = plt.subplots(figsize=(6.4, 2.6))
+    fig, ax = plt.subplots(figsize=(6.6, 1.6))
     width = 0.27
     series = [("white-box (sticker's own model)", True, BLUE), ("transferred (other 6 models)", False, ORANGE)]
     for k, (label, wb, color) in enumerate(series):
@@ -603,11 +607,11 @@ def fig_e6_defenses() -> None:
     for i, d in enumerate(defenses):
         ax.text(i + width, 100 * clean[d] + 1.5, f"{100 * clean[d]:.0f}", ha="center", fontsize=6.5, color=TEXT_2)
     ax.set_xticks(range(len(defenses)), [DEFENSE_LABEL[d] for d in defenses])
-    ax.set_ylabel("%")
+    ax.set_ylabel("Success or accuracy (%)", fontsize=8)
     ax.set_ylim(0, 105)
     ax.set_title("Toaster-sticker success under cheap input defenses (999 images x 2 placements)",
                  loc="left")
-    ax.legend(loc="upper center", bbox_to_anchor=(0.5, -0.13), ncol=3, fontsize=7, handletextpad=0.4)
+    ax.legend(loc="upper center", bbox_to_anchor=(0.5, -0.17), ncol=3, fontsize=7.5, handletextpad=0.4)
     ax.set_axisbelow(True)
     save(fig, "e6_defenses")
     TABLE_DIR.mkdir(parents=True, exist_ok=True)
