@@ -11,6 +11,7 @@ from advpatch.patch import (
     Patch,
     Placement,
     apply_patch,
+    high_frequency_share,
     radial_power_spectrum,
     sample_placements,
     side_for_scale,
@@ -21,7 +22,7 @@ SIZE = 224
 
 def centred(scale: float, angle_deg: float = 0.0, n: int = 1) -> Placement:
     """A placement at the image centre with no colour jitter."""
-    full = lambda v: torch.full((n,), float(v))  # noqa: E731
+    full = lambda v: torch.full((n,), float(v))
     return Placement(full(scale), full(math.radians(angle_deg)), full(SIZE / 2), full(SIZE / 2), full(1.0), full(0.0))
 
 
@@ -86,8 +87,18 @@ def test_low_resolution_patch_is_in_range_and_smooth():
     smooth = Patch(side=64, res=8, generator=gen)()
     sharp = Patch(side=64, generator=gen)()
     assert smooth.shape == (3, 64, 64) and smooth.min() >= 0 and smooth.max() <= 1
-    high = lambda p: radial_power_spectrum(p)[12:].sum() / radial_power_spectrum(p)[1:].sum()  # noqa: E731
+    high = lambda p: radial_power_spectrum(p)[12:].sum() / radial_power_spectrum(p)[1:].sum()
     assert high(smooth) < 0.05 < high(sharp)
+
+
+def test_high_frequency_share_matches_the_spectrum_and_orders_patches():
+    gen = torch.Generator().manual_seed(6)
+    smooth = Patch(side=71, res=8, generator=gen)()
+    sharp = Patch(side=71, generator=gen)()
+    spectrum = radial_power_spectrum(sharp)  # 36 bins for a 71-pixel patch; a quarter of them is bin 9 onwards
+    assert high_frequency_share(sharp) == pytest.approx(spectrum[9:].sum() / spectrum[1:].sum())
+    assert 0 <= high_frequency_share(smooth) < high_frequency_share(sharp) <= 1
+    assert high_frequency_share(sharp, cutoff=0.5) < high_frequency_share(sharp)
 
 
 def test_project_clamps_parameters():

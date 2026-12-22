@@ -6,7 +6,16 @@ from pathlib import Path
 import torch
 
 from advpatch.alignment import linear_cka, similarity
-from advpatch.models import ARCH, DISPLAY, FAMILY, MAIN_MODELS, MODEL_ZOO, RECIPE_NOTES, ZOO_MODELS, parse_models
+from advpatch.models import (
+    ARCH,
+    DISPLAY,
+    FAMILY,
+    MAIN_MODELS,
+    MODEL_ZOO,
+    RECIPE_NOTES,
+    ZOO_MODELS,
+    parse_models,
+)
 from advpatch.patch import apply_patch, sample_placements
 
 REPO = Path(__file__).resolve().parents[1]

@@ -32,7 +32,7 @@ import torch
 import torchattacks
 
 from .data import TOASTER, load_split_tensors, to_float
-from .models import MAIN_MODELS, get_device, load_model, parse_models
+from .models import get_device, load_model, parse_models
 from .utils import run_metadata, write_json
 
 EPS = 4 / 255

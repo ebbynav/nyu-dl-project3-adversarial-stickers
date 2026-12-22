@@ -191,7 +191,7 @@ def main(argv: list[str] | None = None) -> dict:
         for j in range(args.k):
             rows = index + j * n_all  # placement j of each selected image, exactly as in evaluate.py
 
-            def make_batch(start, rows=rows):
+            def make_batch(start, rows=rows, patch=patch, placements=placements):
                 x = to_float(images[start : start + args.batch_size], device)
                 return apply_patch(x, patch, placements[rows[start : start + args.batch_size]])
 

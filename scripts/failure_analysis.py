@@ -19,9 +19,8 @@ from collections import Counter
 
 import numpy as np
 import pandas as pd
+from make_figures import BLUE, DISPLAY, EVAL_DIR, GREY, ORANGE, ORDER, TABLE_DIR, TEXT, TEXT_2, plt, save
 from timm.data import ImageNetInfo
-
-from make_figures import (BLUE, DISPLAY, EVAL_DIR, GREY, ORANGE, ORDER, TABLE_DIR, TEXT, TEXT_2, plt, save)
 
 TARGET = 859  # toaster
 CONTROLS = {"noise_s0.10": "random-noise sticker", "gray_s0.10": "grey sticker",
@@ -39,7 +38,7 @@ def load_e3_predictions() -> dict[tuple[str, int, str], np.ndarray]:
     preds = {}
     for f in sorted(EVAL_DIR.glob("e3*.npz")):
         z = np.load(f)
-        for key in z.keys():
+        for key in z:
             m = pat.match(key)
             if m and m.group(1) in ORDER and m.group(3) in ORDER:
                 preds[(m.group(1), int(m.group(2)), m.group(3))] = z[key].astype(int)

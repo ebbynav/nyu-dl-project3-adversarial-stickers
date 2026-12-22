@@ -35,6 +35,14 @@ CELLS = [
     code("mf.table_clean()\n"
          "path = TAB / 'clean_accuracy_all.csv'\n"
          "pd.read_csv(path if path.exists() else TAB / 'clean_accuracy.csv')"),
+    md("## What the stickers look like\n\n"
+       "Three test images with the ResNet-50 sticker at their first evaluation placement (labels are the predictions "
+       "saved by the evaluation), and the seed-0 sticker of eight source models."),
+    code("mf.fig_gallery()\nshow('sticker_gallery')"),
+    md("## E1: the invisible-noise baseline (untargeted L-inf, eps 4/255; fooling rate on 999 images)"),
+    code("mf.fig_e1_noise_transfer()\nshow('e1_noise_transfer')\n"
+         "display(pd.read_csv(TAB / 'e1_family_blocks.csv'))\n"
+         "pd.read_csv(TAB / 'e1_noise_vs_sticker.csv')"),
     md("## E2: sticker size sweep (reproduction of Brown et al., 2017) with controls"),
     code("mf.fig_e2_size_sweep()\nshow('e2_size_sweep')"),
     md("## E3: transfer matrix (rows: sticker trained on; columns: model attacked)"),
@@ -52,12 +60,21 @@ CELLS = [
          "    show('ensembles_recipe_vs_arch', 640)\n    display(pd.read_csv(TAB / 'ensembles_recipe_vs_arch.csv'))"),
     md("## E4: low-frequency stickers (our extension; negative result)"),
     code("mf.fig_e4_lowres()\nshow('e4_lowres')"),
+    md("## E6: input defenses against the E3 stickers"),
+    code("mf.fig_e6_defenses()\nshow('e6_defenses')\n"
+         "display(pd.read_csv(TAB / 'e6_defenses.csv'))\n"
+         "display(pd.read_csv(TAB / 'e6_white_box_by_source.csv'))\n"
+         "pd.read_csv(TAB / 'e6_frequency_vs_survival.csv')"),
     md("## Uncertainty: bootstrap CIs and contrasts\n\n"
        "Two-level bootstrap (resample seeds, then images; 2,000 draws). Contrasts resample images jointly."),
     code("hits, clean, labels = stats.load_predictions()\n"
          "table = stats.transfer_table(hits)\n"
          "contrasts = stats.contrasts(hits)\n"
          "contrasts"),
+    md("## Does the ViT-to-CNN asymmetry rest on one model?\n\n"
+       "Mean transfer from ViT stickers to CNNs minus CNN stickers to ViTs (7 main models), with each model left out "
+       "in turn."),
+    code("stats.asymmetry_loo(hits)"),
     md("## What predicts transfer between two models?\n\n"
        "Spearman correlation over directed (source, target) pairs of single-model stickers; CIs resample source models."),
     code("pairs = stats.predictor_pairs(table, clean, labels)\n"

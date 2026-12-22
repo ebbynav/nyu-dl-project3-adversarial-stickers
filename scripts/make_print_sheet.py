@@ -17,13 +17,13 @@ from pathlib import Path
 import matplotlib
 
 matplotlib.use("Agg")
-import matplotlib.pyplot as plt  # noqa: E402
-import numpy as np  # noqa: E402
-from matplotlib.backends.backend_pdf import PdfPages  # noqa: E402
-from PIL import Image  # noqa: E402
+import matplotlib.pyplot as plt
+import numpy as np
+from matplotlib.backends.backend_pdf import PdfPages
+from PIL import Image
 
-from advpatch.data import REPO_ROOT  # noqa: E402
-from advpatch.patch import load_patch  # noqa: E402
+from advpatch.data import REPO_ROOT
+from advpatch.patch import load_patch
 
 CM = 1 / 2.54  # inches per cm
 PAGE_W, PAGE_H = 8.5, 11.0  # US Letter, inches

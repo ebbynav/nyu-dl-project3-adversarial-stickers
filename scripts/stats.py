@@ -19,18 +19,17 @@ Parts whose inputs are missing (e.g. before the zoo or alignment runs) are skipp
 from __future__ import annotations
 
 import json
-import re
 import zlib
-from functools import lru_cache
+from functools import cache
 from pathlib import Path
 
 import numpy as np
 import pandas as pd
+from make_figures import BLUE, EVAL_DIR, ORANGE, REPO_ROOT, TABLE_DIR, TEXT, plt, save
 from scipy.stats import spearmanr
 
-from advpatch.models import ARCH, DISPLAY, FAMILY, MAIN_MODELS
-from advpatch.patch import load_patch, radial_power_spectrum
-from make_figures import BLUE, EVAL_DIR, GREY, ORANGE, REPO_ROOT, TABLE_DIR, TEXT, TEXT_2, plt, save
+from advpatch.models import ARCH, DISPLAY, FAMILY, MAIN_MODELS, ZOO_MODELS
+from advpatch.patch import high_frequency_share, load_patch
 
 TARGET = 859
 N_BOOT = 2000
@@ -40,6 +39,7 @@ def rng_for(key: str) -> np.random.Generator:
     """A generator seeded by the quantity's name, so each CI is reproducible whatever else the script computes."""
     return np.random.default_rng([0, zlib.crc32(key.encode())])
 ENSEMBLES = ("cnn4", "vit3", "mix4", "rec3", "arch3")
+N_TEST = 2997  # non-toaster test images, the set every sticker is scored on
 
 
 # ---------------------------------------------------------------------------------------------------- loading
@@ -47,9 +47,12 @@ def load_predictions():
     """hits[(patch dir, model)] = bool (k, N) 'top-1 is toaster'; clean[model] = int (N,); labels (N,)."""
     hits, clean, labels = {}, {}, None
     for f in sorted(EVAL_DIR.glob("*.npz")):
-        if f.stem == "smoke":  # 100-image smoke test
+        # smoke: a 100-image test run; e1 (noise) and e6 (defenses): 999 images and their own key layout
+        if f.stem in ("smoke", "e1", "e6"):
             continue
         z = np.load(f)
+        if len(z["labels"]) != N_TEST:
+            raise ValueError(f"{f.name}: {len(z['labels'])} images, expected the {N_TEST} non-toaster test images")
         for key in z.files:
             if key == "labels":
                 labels = z[key].astype(int) if labels is None else labels
@@ -61,7 +64,7 @@ def load_predictions():
     return hits, clean, labels
 
 
-@lru_cache(maxsize=None)
+@cache
 def meta(patch: str) -> dict:
     m = json.loads((REPO_ROOT / patch / "meta.json").read_text())
     name = Path(patch).name.split("_s0.")[0]  # resnet50, rec3, vit_s_augreg, ...
@@ -131,7 +134,7 @@ def contrasts(hits) -> pd.DataFrame:
         p = stickers(hits, name)
         return [rows(hits, p, [target_a]) - rows(hits, p, [target_b])]
 
-    unseen = lambda src: [m for m in MAIN_MODELS if ARCH[m] != ARCH.get(src, src)]  # noqa: E731
+    unseen = lambda src: [m for m in MAIN_MODELS if ARCH[m] != ARCH.get(src, src)]
     specs = {
         "A1 ResNet-50 stickers: ConvNeXt-T minus ResNet-50": lambda: same_stickers("resnet50_a1", "convnext_t", "resnet50"),
         "tv2 ResNet-50 stickers: ConvNeXt-T minus ResNet-50": lambda: same_stickers("resnet50_tv2", "convnext_t", "resnet50"),
@@ -154,10 +157,32 @@ def contrasts(hits) -> pd.DataFrame:
             specs[f"E4 {DISPLAY[src]}: r={r} minus full res, mean over other-architecture main models"] = (
                 lambda src=src, r=r: [rows(hits, stickers(hits, src, r), unseen(src)),
                                       rows(hits, stickers(hits, src), unseen(src))], diff)
+    mix_held = [m for m in MAIN_MODELS if m not in ("resnet50", "densenet121", "vit_b16", "deit_s")]
+    for r in (16, 32):  # the mixed CNN+ViT ensemble (NYU HPC), on the three main models outside it
+        specs[f"E4 mix4 ensemble: r={r} minus full res, mean over ConvNeXt-T, EfficientNet-B0 and Swin-T"] = (
+            lambda r=r: [rows(hits, stickers(hits, "mix4", r), mix_held), rows(hits, stickers(hits, "mix4"), mix_held)],
+            diff)
     held = ["convnext_t", "swin_t", "deit_s", "vit_b16", "vit_s_augreg"]  # held out by rec3, arch3 and ResNet-50
     for a, b in (("rec3", "arch3"), ("rec3", "resnet50"), ("arch3", "resnet50")):
         specs[f"Ensembles on {', '.join(DISPLAY[t] for t in held)}: {a} minus {b}"] = (
             lambda a=a, b=b: [rows(hits, stickers(hits, a), held), rows(hits, stickers(hits, b), held)], diff)
+
+    # HPC ensembles of one or both families (cnn4, vit3, mix4), on the main models outside each ensemble.
+    cnns = [m for m in MAIN_MODELS if FAMILY[m] == "cnn"]
+    vits = [m for m in MAIN_MODELS if FAMILY[m] == "vit"]
+    specs["Ensembles: 3-ViT stickers on the 4 CNNs minus 4-CNN stickers on the 3 ViTs"] = (
+        lambda: [rows(hits, stickers(hits, "vit3"), cnns), rows(hits, stickers(hits, "cnn4"), vits)], diff)
+    specs["Ensembles: 4-CNN stickers on the 3 ViTs minus single-CNN stickers on the 3 ViTs"] = (
+        lambda: [rows(hits, stickers(hits, "cnn4"), vits)] + [rows(hits, stickers(hits, c), vits) for c in cnns],
+        lambda m: m[0] - np.mean(m[1:]))
+    specs["Ensembles: 3-ViT stickers on the 4 CNNs minus single-ViT stickers on the 4 CNNs"] = (
+        lambda: [rows(hits, stickers(hits, "vit3"), cnns)] + [rows(hits, stickers(hits, v), cnns) for v in vits],
+        lambda m: m[0] - np.mean(m[1:]))
+    # ... and on the 13 models no ensemble trained on (recipe twins and zoo), all evaluated at the same placements.
+    extra = ["resnet50_tv2", "resnet50_a1", "vit_s_augreg", *ZOO_MODELS]
+    for a, b in (("mix4", "cnn4"), ("mix4", "vit3"), ("cnn4", "vit3")):
+        specs[f"Ensembles on the 13 extra models: {a} minus {b}"] = (
+            lambda a=a, b=b: [rows(hits, stickers(hits, a), extra), rows(hits, stickers(hits, b), extra)], diff)
 
     # Recipe zoo: the same stickers on timm-recipe vs classic-recipe ResNet-50s (excluding each sticker's own model).
     timm = ["resnet50_ra", "resnet50_a3", "resnet50_a2", "resnet50_d"]
@@ -281,10 +306,8 @@ def predictor_figure(pairs: pd.DataFrame, pred: pd.DataFrame) -> None:
 
 
 # --------------------------------------------------------------------------------------------------- frequency
-def high_frequency_share(patch: str) -> float:
-    p, _ = load_patch(REPO_ROOT / patch / "patch.pt")
-    spec = radial_power_spectrum(p)
-    return float(spec[len(spec) // 4:].sum() / spec[1:].sum())
+def sticker_hf_share(patch: str) -> float:
+    return high_frequency_share(load_patch(REPO_ROOT / patch / "patch.pt")[0])
 
 
 def frequency(hits) -> tuple[pd.DataFrame, pd.DataFrame]:
@@ -301,7 +324,7 @@ def frequency(hits) -> tuple[pd.DataFrame, pd.DataFrame]:
             continue
         out.append({"patch": p, "source": src, "res": m["res"] or 71, "seed": m["seed"],
                     "whitebox": 100 * hits[(p, src)].mean(), "transfer": 100 * rows(hits, [p], others).mean(),
-                    "hf_share": high_frequency_share(p)})
+                    "hf_share": sticker_hf_share(p)})
     df = pd.DataFrame(out)
     ok = df[df["whitebox"] >= 50]
     summary = [{"subset": "all working stickers", "n": len(ok),
@@ -319,6 +342,26 @@ def frequency(hits) -> tuple[pd.DataFrame, pd.DataFrame]:
     return df.round(4), pd.DataFrame(summary).round(3)
 
 
+def asymmetry_loo(hits) -> pd.DataFrame:
+    """The E3 family asymmetry (ViT stickers on CNNs minus CNN stickers on ViTs), recomputed with each of the seven
+    main models left out as both source and target. The bootstrap resamples seeds and images, not models, so this
+    shows how much the family-level number rests on individual models."""
+    out = []
+    for left_out in [None, *MAIN_MODELS]:
+        keep = [m for m in MAIN_MODELS if m != left_out]
+        cnn = [m for m in keep if FAMILY[m] == "cnn"]
+        vit = [m for m in keep if FAMILY[m] == "vit"]
+        vc = [rows(hits, stickers(hits, v), cnn) for v in vit]
+        cv = [rows(hits, stickers(hits, c), vit) for c in cnn]
+        n_vc = len(vc)
+        key = f"loo:{left_out}" if left_out else "E3 blocks: ViT->CNN minus CNN->ViT"  # (none) = that contrast
+        est, lo, hi = boot(vc + cv, key, lambda m, n=n_vc: np.mean(m[:n]) - np.mean(m[n:]))
+        out.append({"left_out": left_out or "(none)", "vit_to_cnn": 100 * np.mean([g.mean() for g in vc]),
+                    "cnn_to_vit": 100 * np.mean([g.mean() for g in cv]), "asymmetry_pp": 100 * est,
+                    "lo": 100 * lo, "hi": 100 * hi})
+    return pd.DataFrame(out).round(2)
+
+
 def main() -> None:
     hits, clean, labels = load_predictions()
     TABLE_DIR.mkdir(parents=True, exist_ok=True)
@@ -328,6 +371,9 @@ def main() -> None:
     con = contrasts(hits)
     con.to_csv(TABLE_DIR / "stats_contrasts.csv", index=False)
     print(con.to_string(index=False))
+    loo = asymmetry_loo(hits)
+    loo.to_csv(TABLE_DIR / "stats_asymmetry_loo.csv", index=False)
+    print(loo.to_string(index=False))
     pairs = predictor_pairs(table, clean, labels)
     pairs.to_csv(TABLE_DIR / "stats_pairs.csv", index=False)
     pred = predictor_table(pairs)

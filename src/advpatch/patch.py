@@ -180,6 +180,14 @@ def radial_power_spectrum(patch: torch.Tensor) -> np.ndarray:
     return (totals / np.maximum(counts, 1))[: size // 2 + 1]
 
 
+def high_frequency_share(patch: torch.Tensor, cutoff: float = 0.25) -> float:
+    """Share of a patch's spectral power (radially averaged, DC removed) at spatial frequencies above ``cutoff``
+    of the highest one (P // 2 cycles per side). The one definition used by the report: the E4 frequency
+    analysis (scripts/stats.py) and the E6 defense-survival analysis (scripts/make_figures.py)."""
+    spectrum = radial_power_spectrum(patch)
+    return float(spectrum[int(len(spectrum) * cutoff):].sum() / spectrum[1:].sum())
+
+
 def save_patch(out_dir: Path, patch: torch.Tensor, meta: dict) -> None:
     """Write patch.pt ({"patch": 3xPxP float tensor, "meta": dict}) and patch.png into ``out_dir``."""
     out_dir.mkdir(parents=True, exist_ok=True)

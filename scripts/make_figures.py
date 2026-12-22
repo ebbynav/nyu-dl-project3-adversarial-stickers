@@ -9,17 +9,15 @@ Colours follow one fixed scheme: CNN sources blue, ViT sources orange, controls 
 from __future__ import annotations
 
 import json
-import re
-from pathlib import Path
 
 import matplotlib
 
 matplotlib.use("Agg")
-import matplotlib.pyplot as plt  # noqa: E402
-import pandas as pd  # noqa: E402
+import matplotlib.pyplot as plt
+import pandas as pd
 
-from advpatch.data import REPO_ROOT  # noqa: E402
-from advpatch.models import DISPLAY, FAMILY, MODEL_ZOO, ZOO_MODELS  # noqa: E402
+from advpatch.data import REPO_ROOT
+from advpatch.models import DISPLAY, FAMILY, MODEL_ZOO, ZOO_MODELS
 
 EVAL_DIR = REPO_ROOT / "runs" / "eval"
 FIG_DIR = REPO_ROOT / "report" / "figures"
@@ -191,7 +189,7 @@ def draw_heatmap(ax, mean: pd.DataFrame, ylabels: list[str]) -> None:
     for i in range(mean.shape[0]):
         for j in range(mean.shape[1]):
             v = 100 * mean.iat[i, j]
-            if v != v:  # NaN: not evaluated
+            if pd.isna(v):  # not evaluated
                 continue
             ax.text(j, i, f"{v:.0f}", ha="center", va="center", fontsize=7.5, color="white" if v >= 55 else TEXT)
     ax.set_xticks(range(mean.shape[1]), [DISPLAY[c] for c in mean.columns], rotation=35, ha="right")
@@ -286,7 +284,7 @@ def fig_e4_lowres() -> None:
                               "std": round(100 * row["std"], 1) if row["count"] > 1 else None, "seeds": int(row["count"])})
         name = DISPLAY.get(src[0]) if len(src) == 1 else ENSEMBLE_LABEL.get(source_name(src), source_name(src))
         n_seeds = d["seed"].nunique()
-        ax.set_title(f"Sticker trained on {name} (n={n_seeds})")
+        ax.set_title(f"Trained on {name}\n(n={n_seeds} seeds)", fontsize=9)
         ax.set_xticks(range(len(resolutions)), [f"{r}\n(full)" if r == FULL_RES else str(r) for r in resolutions])
         ax.set_xlabel("Parameter resolution r (r x r)")
         ax.set_ylim(-2, 102)
@@ -474,6 +472,34 @@ def fig_ensembles() -> None:
 ATTACK_LABEL = {"pgd": "PGD", "mifgsm": "MI-FGSM", "difgsm": "DI-FGSM"}
 
 
+def spearman_ci_by_source(items, x: dict, y: dict, source, key: str, n: int = 2000) -> tuple[float, float, float]:
+    """Spearman rho of x[i] against y[i] over ``items``, with a 95% interval from resampling source models.
+
+    Items that share a source model (the pairs of one noise source, the three seeds of one sticker source) are not
+    independent, so the bootstrap draws whole source models with replacement, as for the predictors in stats.py.
+    """
+    import zlib
+
+    import numpy as np
+    from scipy.stats import spearmanr
+
+    items = list(items)
+    rho = float(spearmanr([x[i] for i in items], [y[i] for i in items]).statistic)
+    groups: dict = {}
+    for i in items:
+        groups.setdefault(source(i), []).append(i)
+    names = sorted(groups)
+    rng = np.random.default_rng([0, zlib.crc32(key.encode())])
+    draws = []
+    for _ in range(n):
+        pick = [i for s in rng.choice(names, len(names)) for i in groups[s]]
+        xs, ys = [x[i] for i in pick], [y[i] for i in pick]
+        if len(set(xs)) > 1 and len(set(ys)) > 1:
+            draws.append(spearmanr(xs, ys).statistic)
+    lo, hi = np.nanpercentile(draws, [2.5, 97.5])
+    return rho, float(lo), float(hi)
+
+
 def block_means(matrix: pd.DataFrame) -> dict:
     """Mean off-diagonal value of a source x target matrix within and across the CNN/ViT families."""
     out = {}
@@ -528,13 +554,14 @@ def fig_e1_noise_transfer() -> None:
                        **{k: round(100 * v, 1) for k, v in block_means(sticker.loc[order, order]).items()}})
     pd.DataFrame(groups).to_csv(TABLE_DIR / "e1_family_blocks.csv", index=False)
     if e3 is not None:  # does a pair that shares noise also share stickers? (42 off-diagonal source -> target pairs)
-        from scipy.stats import spearmanr
-
         pairs = [(s, t) for s in order for t in order if s != t]
         corr = []
         for attack in attacks:
-            rho, p = spearmanr([e1["results"][attack][s][t] for s, t in pairs], [sticker.at[s, t] for s, t in pairs])
-            corr.append({"attack": attack, "spearman_vs_sticker": round(rho, 3), "p": round(p, 5), "pairs": len(pairs)})
+            noise = {(s, t): e1["results"][attack][s][t] for s, t in pairs}
+            stick = {(s, t): sticker.at[s, t] for s, t in pairs}
+            rho, lo, hi = spearman_ci_by_source(pairs, noise, stick, lambda st: st[0], f"e1:{attack}")
+            corr.append({"attack": attack, "spearman_vs_sticker": round(rho, 3), "ci_low": round(lo, 3),
+                         "ci_high": round(hi, 3), "pairs": len(pairs), "source_models": len(order)})
         pd.DataFrame(corr).to_csv(TABLE_DIR / "e1_noise_vs_sticker.csv", index=False)
 
 
@@ -588,27 +615,92 @@ def fig_e6_defenses() -> None:
     table.columns = ["transfer_success" if not c else "white_box_success" for c in table.columns]
     table["clean_top1"] = [clean[d] for d in defenses]
     (100 * table).round(1).to_csv(TABLE_DIR / "e6_defenses.csv")
-    # Which stickers survive? Share of each sticker's spectral power in the upper half of its frequencies (above
-    # P/4 cycles per side) against its white-box success under each defense, over the 21 stickers.
-    from scipy.stats import spearmanr
+    # Which stickers survive? Each sticker's high-frequency share (the same definition as E4: spectral power above a
+    # quarter of the highest frequency) against its white-box success under each defense, over the 21 stickers.
+    from advpatch.patch import high_frequency_share, load_patch
 
-    from advpatch.patch import load_patch, radial_power_spectrum
-
-    hf = {}
-    for pid in e6["patches"]:
-        spectrum = radial_power_spectrum(load_patch(REPO_ROOT / pid / "patch.pt")[0])
-        hf[pid] = spectrum[len(spectrum) // 2:].sum() / spectrum[1:].sum()
+    # The upper-half cutoff is a sensitivity check: the conclusion for JPEG depends on the definition.
+    patches = {pid: load_patch(REPO_ROOT / pid / "patch.pt")[0] for pid in e6["patches"]}
+    source_of = {pid: entry["meta"]["sources"][0] for pid, entry in e6["patches"].items()}
     wb = df[df["white_box"]]
     freq = []
-    for d in defenses[1:]:
-        sub = wb[wb["defense"] == d]
-        rho, p = spearmanr(sub["patch"].map(hf), sub["success"])
-        freq.append({"defense": d, "spearman_highfreq_vs_success": round(rho, 3), "p": round(p, 5), "stickers": len(sub)})
+    for cutoff in (0.25, 0.5):
+        hf = {pid: high_frequency_share(t, cutoff) for pid, t in patches.items()}
+        for d in defenses[1:]:
+            sub = wb[wb["defense"] == d]
+            success = dict(zip(sub["patch"], sub["success"]))
+            key = f"e6:{d}" if cutoff == 0.25 else f"e6:{d}:cutoff{cutoff}"
+            rho, lo, hi = spearman_ci_by_source(list(success), hf, success, source_of.get, key)
+            freq.append({"defense": d, "cutoff": cutoff, "spearman_highfreq_vs_success": round(rho, 3),
+                         "ci_low": round(lo, 3), "ci_high": round(hi, 3), "stickers": len(sub),
+                         "source_models": sub["source"].nunique()})
     pd.DataFrame(freq).to_csv(TABLE_DIR / "e6_frequency_vs_survival.csv", index=False)
-    per_source = df[df["white_box"]].pivot_table(index="source", columns="defense", values="success", aggfunc="mean")
-    (100 * per_source.reindex(index=[m for m in ORDER if m in per_source.index], columns=defenses)).round(1).to_csv(
-        TABLE_DIR / "e6_white_box_by_source.csv")
+    per_source = 100 * wb.pivot_table(index="source", columns="defense", values="success", aggfunc="mean")
+    per_source = per_source.reindex(index=[m for m in ORDER if m in per_source.index], columns=defenses).round(1)
+    hf = pd.Series({pid: high_frequency_share(t) for pid, t in patches.items()})
+    per_source["hf_share"] = hf.groupby(hf.index.map(source_of)).mean().round(3)
+    per_source.to_csv(TABLE_DIR / "e6_white_box_by_source.csv")
 
+
+GALLERY_STICKERS = ["resnet50", "densenet121", "effnet_b0", "convnext_t", "swin_t", "deit_s", "vit_b16", "resnet50_a1"]
+
+
+def fig_gallery() -> None:
+    """What the stickers look like: three test images with the ResNet-50 sticker (seed 0) at their first evaluation
+    placement, labelled with the predictions saved by the evaluation (no model is run here), and the seed-0
+    sticker of eight sources."""
+    import numpy as np
+    from matplotlib.gridspec import GridSpec
+    from timm.data import ImageNetInfo
+
+    from advpatch.data import IMAGE_DIR, TOASTER, load_splits, preprocess
+    from advpatch.evaluate import EVAL_SEED, fixed_placements
+    from advpatch.patch import apply_patch, load_patch
+
+    pid = "runs/patches/e3/resnet50_s0.10_full_seed0"
+    npz_path = EVAL_DIR / "e3.npz"
+    if not npz_path.exists() or not (REPO_ROOT / pid / "patch.pt").exists():
+        print("skip: gallery needs runs/eval/e3.npz and the ResNet-50 seed-0 sticker")
+        return
+    preds = np.load(npz_path)
+    labels = preds["labels"]
+    test = [(rel, y) for rel, y in load_splits()["test"] if y != TOASTER]
+    n = len(test)
+    assert n == len(labels) and all(y == labels[i] for i, (_, y) in enumerate(test))
+    own = preds[f"{pid}/resnet50"][0]  # placement 0 of every image
+    other = preds[f"{pid}/vit_b16"][0]
+    # skip tench (class 0): its photos usually show the angler's face
+    hits_own = np.flatnonzero((own == TOASTER) & (labels != 0))
+    # two images where the sticker also fools ViT-B/16 and one where it does not
+    picks = [*hits_own[other[hits_own] == TOASTER][:2], *hits_own[other[hits_own] != TOASTER][:1]]
+    patch, _ = load_patch(REPO_ROOT / pid / "patch.pt")
+    placement = fixed_placements(n, 2, 0.10, EVAL_SEED, 22.5)
+    info = ImageNetInfo()
+    name = lambda c: info.index_to_description(int(c)).split(",")[0]
+
+    fig = plt.figure(figsize=(6.4, 2.3))
+    left = GridSpec(1, 3, left=0.005, right=0.655, top=0.9, bottom=0.17, wspace=0.05)
+    for k, i in enumerate(picks):
+        x = preprocess(IMAGE_DIR / test[i][0]).float().unsqueeze(0) / 255
+        patched = apply_patch(x, patch, placement[i:i + 1])[0].permute(1, 2, 0).clamp(0, 1).numpy()
+        ax = fig.add_subplot(left[0, k])
+        ax.imshow(patched)
+        ax.set_xticks([])
+        ax.set_yticks([])
+        ax.set_title(f"true class: {name(labels[i])}", fontsize=6.5, loc="left", pad=2)
+        ax.set_xlabel(f"ResNet-50: {name(own[i])}\nViT-B/16: {name(other[i])}", fontsize=6.5, loc="left", labelpad=2)
+    right = GridSpec(3, 3, left=0.68, right=0.995, top=0.93, bottom=0.07, wspace=0.08, hspace=0.38)
+    for k, src in enumerate(GALLERY_STICKERS):
+        folder = "recipe" if src.startswith("resnet50_") else "e3"
+        path = REPO_ROOT / f"runs/patches/{folder}/{src}_s0.10_full_seed0/patch.png"
+        if not path.exists():
+            continue
+        ax = fig.add_subplot(right[k // 3, k % 3])
+        ax.imshow(plt.imread(path), interpolation="nearest")
+        ax.set_xticks([])
+        ax.set_yticks([])
+        ax.set_title(DISPLAY[src], fontsize=6, pad=1.5)
+    save(fig, "sticker_gallery")
 
 def main() -> None:
     table_clean()
@@ -621,6 +713,7 @@ def main() -> None:
     fig_transfer_all()
     fig_zoo()
     fig_ensembles()
+    fig_gallery()
 
 
 if __name__ == "__main__":
